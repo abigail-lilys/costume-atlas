@@ -3,7 +3,6 @@
 ## 1. Repository Purpose
 本仓库是一个基于 **Markdown + YAML Frontmatter** 的成人同人本情趣服装结构化图鉴与检索库。
 - 仅在仓库内保存**纯文本元数据、剪裁解构分析、视觉材质特征与多语标签**。
-- **严禁**提交或建议提交任何露骨图片文件至 Git（`images/` 目录已在 `.gitignore` 中忽略）。
 
 ## 2. Source of Truth
 1. **标签字典**：`schemas/tags.yaml`（所有 `tags.*` 字段必须使用此文件中定义的规范化 `id`，如 `cut.highleg`、`mat.pvc`，禁止自造同义词）。
