@@ -16,7 +16,7 @@ sys.path.insert(0, str(SCRIPTS))
 from build_index import build_search_blob  # noqa: E402
 
 STRUCTURE_FIELDS = ("tags_silhouette", "tags_opening", "tags_closure", "tags_connection")
-EXPECTED_VERSION = "3.2.0"
+EXPECTED_VERSION = "3.3.0"
 
 
 def read_entry(path):

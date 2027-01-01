@@ -35,7 +35,9 @@
    python3 -m pip install -r requirements.txt
    python3 scripts/validate.py
    python3 scripts/build_index.py
-   python3 scripts/query_atlas.py "奶牛纹比基尼"
+      python3 scripts/query_atlas.py "奶牛纹比基尼" --form form.bikini --theme theme.cow_print --context context.swimwear --mode AND
+   python3 scripts/query_atlas.py --path-from "比基尼" --path-to "泳装" --max-depth 2
+   python3 scripts/audit_semantics.py
    python3 -m unittest discover -s tests -v
    python3 scripts/audit_images.py
    python3 scripts/build_asset_manifest.py
@@ -43,7 +45,7 @@
 
 5. 构建产物：
    - `web/data.js`：供 `web/index.html` 本地加载；
-   - `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.2.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段；
+   - `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.3.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议；
    - `dist/asset_manifest.json`：配图覆盖率与文件状态清单。
 
 ## 4. Machine-Readable Rules
@@ -59,5 +61,9 @@
 - 生命周期默认 `active`；`deprecated` 可在迁移期继续使用但会警告，`retired` 禁止出现在当前词条中。
 - 关系边必须引用已注册节点、带有 rationale，且 `narrower_than` 不得形成循环。
 - `conflicts_with` 只产生人工复核提示，不自动拒绝，以兼容拼贴/混合材质设计。
-- 语义检索是词典别名 + 一跳关系图的确定性扩展，不是向量嵌入检索。
+- 语义检索是词典别名 + 一跳关系图的确定性扩展，不是内置向量嵌入检索。
+- 多维过滤字段通过 `--form`、`--theme`、`--context`、`--structure-tag`、`--material` 等组合；`--mode AND|OR` 控制筛选语义。
+- 关系路径查询使用 `--path-from` 与 `--path-to`；多义别名必须保留候选并显示歧义，不能静默挑选。
+- `schemas/relations.yaml` 每条关系必须声明 `evidence_basis` 与 `review_status`；未经审核的编辑假设不得标记为已验证。
+- 外部向量服务只通过 `scripts/retrieval_backends.py::VectorSearchBackend` 注入；不将模型、密钥或向量数据库写入仓库。没有适配器时必须回退到确定性检索。
 - 校验失败时不得覆盖既有 `web/data.js` 或 `dist/atlas_ai.json`。

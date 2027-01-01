@@ -489,6 +489,9 @@ governance:
   - term: 泳池海滩穿搭
     locale: zh-Hans
     target: context.swimwear
+  - term: 泳装
+    locale: zh-Hans
+    target: context.swimwear
   - term: 高开叉
     locale: zh-Hans
     target: sil.highleg

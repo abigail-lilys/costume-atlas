@@ -7,10 +7,10 @@
 - 结构标签：35 个兼容旧标签 + 10 个 P2 规范结构标签（3 轮廓构型、5 开口、1 闭合、1 连接）
 - 三维分类：48 个注册值（15 个服装形态、20 个风格主题、13 个使用语境）
 - 校验：使用 `jsonschema.Draft202012Validator` 执行 Draft 2020-12；22/22 词条通过
-- P3 语义网络：93 个节点、40 条显式别名、351 个规范化检索词条、16 条关系边；支持 active/deprecated/retired 生命周期和冲突人工复核
-- 索引：schema_version 3.2.0；所有原有标签、facet、语义别名和结构描述进入检索字段，附关系图与扩展证据
+- P3/P4 语义网络：93 个节点、41 条显式别名、352 个规范化检索词项、12 组多义别名、16 条关系边（当前均为待审核编辑假设）；支持 active/deprecated/retired 生命周期
+- 索引：schema_version 3.3.0；所有原有标签、facet、语义别名和结构描述进入检索字段，附关系图与扩展证据
 - 构建门禁：校验失败时终止，且不覆盖已有索引
-- 自动化测试：P0 + P1 + P2 + P3 共 28 项测试；P3 专项 11 项通过
+- 自动化测试：P0 + P1 + P2 + P3 + P4 共 40 项自动化测试；P4 专项 12 项通过
 
 ## 配图资产状态
 
@@ -22,13 +22,15 @@
 
 - 配图覆盖率：3 / 22（13.6%）
 - 待补配图：19
-- P2、P3 均未修改图像资产；P3 与 P2 归档逐项比对哈希一致。
+- P2、P3、P4 均未修改图像资产；P4 保留此前资产基线。
 
 ## 重要设计约定
 
 - `category` 是兼容旧 ID、目录和历史检索的 legacy 字段，不再被视为完整、互斥的语义分类。
 - `garment_forms` 描述物理服装形态，`style_themes` 描述主题/设计语言，`wearing_contexts` 描述穿着语境；三个维度均可多选。
-- `schemas/tags.yaml` 管理旧目录分类、结构标签、迁移映射、别名与生命周期；`schemas/facets.yaml` 管理三维分类注册值；`schemas/relations.yaml` 管理关系图。
+- `schemas/tags.yaml` 管理旧目录分类、结构标签、迁移映射、别名与生命周期；`schemas/facets.yaml` 管理三维分类注册值；`schemas/relations.yaml` 管理关系图及证据/审核状态。
+- 目前 12 组规范化别名存在多义映射，检索保留候选并提示通过维度筛选消歧；不静默选取。
+- 16 条关系均标记 `editorial_hypothesis` / `needs_review`，是可解释探索提示，不是已验证知识。
 - 详细映射矩阵与迁移原则见 `docs/P1_FACETS_MIGRATION.md`；语义治理规则见 `docs/P3_SEMANTIC_NETWORK.md`。
 
 ## 构建命令
@@ -37,7 +39,9 @@
 python3 -m pip install -r requirements.txt
 python3 scripts/validate.py
 python3 scripts/build_index.py
-python3 scripts/query_atlas.py "奶牛纹比基尼"
+python3 scripts/query_atlas.py "奶牛纹比基尼" --form form.bikini --theme theme.cow_print --context context.swimwear --mode AND
+python3 scripts/query_atlas.py --path-from "比基尼" --path-to "泳装" --max-depth 2
+python3 scripts/audit_semantics.py
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
 python3 -m unittest discover -s tests -v
@@ -45,7 +49,7 @@ python3 -m unittest discover -s tests -v
 
 ## 下一步
 
-1. 对 40 条显式别名和 16 条关系边进行专业人工复核，并逐步补充日文同义词。
-2. 在不改变现有 ID 的前提下，评估新增词条与关系图覆盖。
-3. 研究可选向量检索适配层；保持当前确定性检索可独立运行。
+1. 人工复核 12 组多义别名与 16 条待审核关系，并逐步补充日文同义词。
+2. 如有实际数据/资源，再接入经过评估的 embedding 模型与向量后端；保持确定性检索独立可用。
+3. 在不改变现有 ID 的前提下，扩大词条与关系图覆盖。
 4. 按配图规范补齐 19 张缺失图像，并持续运行资产清单检查。

@@ -231,6 +231,12 @@ def main():
             errors.append(f"[CONFIG] 关系不能指向自身: {source}")
         if not str(edge.get("rationale", "")).strip():
             errors.append(f"[CONFIG] 关系缺少 rationale: {source} {relation_id} {target}")
+        if edge.get("evidence_basis") not in {"editorial_hypothesis", "curatorial_definition", "corpus_observation", "external_source"}:
+            errors.append(f"[CONFIG] 关系 evidence_basis 无效或缺失: {source} {relation_id} {target}")
+        if edge.get("review_status") not in {"needs_review", "verified", "rejected"}:
+            errors.append(f"[CONFIG] 关系 review_status 无效或缺失: {source} {relation_id} {target}")
+        if edge.get("review_status") == "verified" and edge.get("evidence_basis") == "editorial_hypothesis":
+            errors.append(f"[CONFIG] 编辑假设不得标记为 verified: {source} {relation_id} {target}")
         config = relation_types[relation_id]
         pair = tuple(sorted((str(source), str(target)))) if config.get("symmetric") else (source, target)
         signature = (relation_id, pair)
@@ -393,7 +399,9 @@ def main():
         f"旧目录分类: {len(categories)} | 标签: {len(registered_tags)} | "
         f"三维分类值: {registered_facet_count} | 结构标签: {sum(len(x) for x in registered_structure_tags.values())}"
     )
-    print(f"  -> P3 语义别名: {len(explicit_aliases)} | 关系边: {len(relations_doc.get('relations', []) or [])} | 生命周期覆盖: {len(overrides)}")
+    relation_edges = relations_doc.get("relations", []) or []
+    needs_review_edges = sum(1 for edge in relation_edges if edge.get("review_status") == "needs_review")
+    print(f"  -> P3 语义别名: {len(explicit_aliases)} | 关系边: {len(relation_edges)} | 待审核关系: {needs_review_edges} | 生命周期覆盖: {len(overrides)}")
     if warnings:
         print(f"\nWARNINGS: {len(warnings)} 条人工复核提示:")
         for warning in warnings:

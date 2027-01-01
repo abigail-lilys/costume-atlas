@@ -1,5 +1,5 @@
 window.ATLAS_DATA = {
-  "schema_version": "3.2.0",
+  "schema_version": "3.3.0",
   "registry_versions": {
     "entry_schema": "3.1.0",
     "structure_tags": "1.0.0",
@@ -7,7 +7,7 @@ window.ATLAS_DATA = {
     "facets": "1.0.0",
     "legacy_tags": "2.1.0",
     "semantic_governance": "1.0.0",
-    "relations": "1.0.0"
+    "relations": "1.1.0"
   },
   "facet_definitions": {
     "garment_forms": [
@@ -2652,6 +2652,7 @@ window.ATLAS_DATA = {
         "context.swimwear",
         "swimwear",
         "泳池海滩穿搭",
+        "泳装",
         "泳装场景"
       ],
       "context.roleplay": [
@@ -3565,6 +3566,9 @@ window.ATLAS_DATA = {
       "泳池海滩穿搭": [
         "context.swimwear"
       ],
+      "泳装": [
+        "context.swimwear"
+      ],
       "泳装场景": [
         "context.swimwear"
       ],
@@ -3772,7 +3776,57 @@ window.ATLAS_DATA = {
         "sil.highleg"
       ]
     },
-    "relation_version": "1.0.0",
+    "alias_collisions": {
+      "body harness": [
+        "acc.harness",
+        "form.harness"
+      ],
+      "fishnet": [
+        "mat.fishnet",
+        "theme.fishnet"
+      ],
+      "keyhole cutout": [
+        "cut.keyhole",
+        "opening.keyhole"
+      ],
+      "latex": [
+        "mat.latex",
+        "theme.latex"
+      ],
+      "lingerie": [
+        "context.lingerie",
+        "theme.lingerie"
+      ],
+      "ハイレグ": [
+        "cut.highleg",
+        "sil.highleg"
+      ],
+      "ホルターネック": [
+        "cut.halterneck",
+        "sil.halterneck"
+      ],
+      "前拉链": [
+        "closure.front_zip",
+        "cut.front_zip"
+      ],
+      "大露背": [
+        "cut.backless",
+        "opening.backless"
+      ],
+      "挂脖": [
+        "cut.halterneck",
+        "sil.halterneck"
+      ],
+      "金属圆环连接": [
+        "connection.o_ring",
+        "cut.o_ring"
+      ],
+      "高开叉": [
+        "cut.highleg",
+        "sil.highleg"
+      ]
+    },
+    "relation_version": "1.1.0",
     "relation_types": {
       "narrower_than": {
         "zh": "下位概念",
@@ -3815,97 +3869,129 @@ window.ATLAS_DATA = {
         "source": "theme.cow_print",
         "type": "narrower_than",
         "target": "theme.animal_motif",
-        "rationale": "奶牛斑纹是动物拟态主题中的一种具体图案主题。"
+        "rationale": "奶牛斑纹是动物拟态主题中的一种具体图案主题。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "form.catsuit",
         "type": "narrower_than",
         "target": "form.bodysuit",
-        "rationale": "两者都是贴身连体结构；catsuit 的覆盖范围通常延伸至四肢，因此可作为更具体的全身型变体检索。"
+        "rationale": "两者都是贴身连体结构；catsuit 的覆盖范围通常延伸至四肢，因此可作为更具体的全身型变体检索。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "form.bikini",
         "type": "commonly_combined_with",
         "target": "context.swimwear",
-        "rationale": "比基尼通常用于泳装场景，但泳装语境也包含其他服装形态。"
+        "rationale": "比基尼通常用于泳装场景，但泳装语境也包含其他服装形态。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "form.qipao",
         "type": "commonly_combined_with",
         "target": "theme.east_asian_traditional",
-        "rationale": "旗袍常与东亚传统服饰主题共同出现，但现代改编款不必然采用传统主题。"
+        "rationale": "旗袍常与东亚传统服饰主题共同出现，但现代改编款不必然采用传统主题。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "form.corset",
         "type": "commonly_combined_with",
         "target": "theme.corset",
-        "rationale": "束身胸衣形态常与束腰塑形主题共同出现，但主题也可以出现在其他服装形态上。"
+        "rationale": "束身胸衣形态常与束腰塑形主题共同出现，但主题也可以出现在其他服装形态上。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "form.harness",
         "type": "commonly_combined_with",
         "target": "theme.bondage",
-        "rationale": "绑带穿戴结构常与束缚主题组合，但两者并非同义概念。"
+        "rationale": "绑带穿戴结构常与束缚主题组合，但两者并非同义概念。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "mat.latex",
         "type": "commonly_combined_with",
         "target": "theme.latex",
-        "rationale": "乳胶材料常构成乳胶视觉主题，但材料本身不自动决定整套设计主题。"
+        "rationale": "乳胶材料常构成乳胶视觉主题，但材料本身不自动决定整套设计主题。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "mat.fishnet",
         "type": "commonly_combined_with",
         "target": "theme.fishnet",
-        "rationale": "网眼织物常支撑网衣主题，但网状视觉也可由其他材料或结构实现。"
+        "rationale": "网眼织物常支撑网衣主题，但网状视觉也可由其他材料或结构实现。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "form.sweater",
         "type": "commonly_combined_with",
         "target": "theme.viral_knitwear",
-        "rationale": "毛衣形态常承载网络流行针织主题，但普通毛衣不必然属于流行主题。"
+        "rationale": "毛衣形态常承载网络流行针织主题，但普通毛衣不必然属于流行主题。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "connection.o_ring",
         "type": "commonly_combined_with",
         "target": "theme.hardware_accent",
-        "rationale": "O 形环常作为显著五金装饰节点，但五金主题还可以由其他连接件构成。"
+        "rationale": "O 形环常作为显著五金装饰节点，但五金主题还可以由其他连接件构成。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "theme.lingerie",
         "type": "commonly_combined_with",
         "target": "context.lingerie",
-        "rationale": "内衣视觉主题常对应贴身内衣语境，但外穿式内衣风格可能用于其他场景。"
+        "rationale": "内衣视觉主题常对应贴身内衣语境，但外穿式内衣风格可能用于其他场景。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "theme.office_wear",
         "type": "commonly_combined_with",
         "target": "context.office_fashion",
-        "rationale": "职场服饰主题常用于职场穿搭语境，但职场语境也包含其他风格。"
+        "rationale": "职场服饰主题常用于职场穿搭语境，但职场语境也包含其他风格。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "theme.medical_uniform",
         "type": "commonly_combined_with",
         "target": "context.occupational_roleplay",
-        "rationale": "医疗制服主题常用于职业情境扮演，但真实制服或舞台造型也可能采用该主题。"
+        "rationale": "医疗制服主题常用于职业情境扮演，但真实制服或舞台造型也可能采用该主题。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "sil.halterneck",
         "type": "commonly_combined_with",
         "target": "opening.backless",
-        "rationale": "挂脖构型常与露背开口组合，以便由颈后固定衣身并开放背部区域。"
+        "rationale": "挂脖构型常与露背开口组合，以便由颈后固定衣身并开放背部区域。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "theme.minimalist_swimwear",
         "type": "commonly_combined_with",
         "target": "context.swimwear",
-        "rationale": "极简泳装主题通常对应泳装语境，但主题判断仍需结合设计意图。"
+        "rationale": "极简泳装主题通常对应泳装语境，但主题判断仍需结合设计意图。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       },
       {
         "source": "mat.latex",
         "type": "conflicts_with",
         "target": "mat.ribbed_knit",
-        "rationale": "两个标签分别描述高反光乳胶表面与针织纹理；若同一词条并用，可能是拼接设计，也可能是材质标注混淆，应人工确认。"
+        "rationale": "两个标签分别描述高反光乳胶表面与针织纹理；若同一词条并用，可能是拼接设计，也可能是材质标注混淆，应人工确认。",
+        "evidence_basis": "editorial_hypothesis",
+        "review_status": "needs_review"
       }
     ],
     "legacy_cut_migrations": {
@@ -3952,10 +4038,36 @@ window.ATLAS_DATA = {
     }
   },
   "retrieval": {
-    "method": "alias-aware-lexical-plus-one-hop-relation-expansion",
-    "note": "Deterministic ontology expansion; this export does not contain vector embeddings."
+    "method": "alias-aware-lexical-plus-faceted-filters-plus-explainable-graph-paths",
+    "supported_filters": [
+      "garment_forms",
+      "style_themes",
+      "wearing_contexts",
+      "tags_silhouette",
+      "tags_opening",
+      "tags_closure",
+      "tags_connection",
+      "tags_cut",
+      "tags_material",
+      "tags_accessory",
+      "tags_state",
+      "category"
+    ],
+    "filter_modes": [
+      "AND",
+      "OR"
+    ],
+    "graph_path_max_depth_default": 3,
+    "vector_adapter": {
+      "available": false,
+      "contract": "scripts/retrieval_backends.py::VectorSearchBackend",
+      "embeddings_included": false,
+      "provider": null,
+      "note": "Provider-neutral injection point only; deterministic ontology retrieval remains the offline baseline."
+    },
+    "note": "Deterministic alias/lexical retrieval with multi-facet filters and explainable graph paths; no embeddings are bundled."
   },
-  "generated_at": "2027-01-01T18:31:34.817454+00:00",
+  "generated_at": "2027-01-01T18:48:50.965660+00:00",
   "total_entries": 22,
   "entries": [
     {
@@ -4492,6 +4604,7 @@ window.ATLAS_DATA = {
         "挂脖构型",
         "比基尼",
         "泳池海滩穿搭",
+        "泳装",
         "泳装场景",
         "缎面/丝绸",
         "角色扮演",
@@ -4524,7 +4637,7 @@ window.ATLAS_DATA = {
         "颈后承担上身固定",
         "颈后系带承重"
       ],
-      "search_blob": "ani-03 奶牛比基尼 牛柄ビキニ cow print bikini ani 花纹主题比基尼 乳牛纹泳装 cow_print bikini cow_ears bell choker cow_horns 黑白不规则乳牛斑纹搭配项圈铃铛，常见于主题活动或丰满体型角色造型。 acc.bell acc.choker animal motif bell bikini bovine print choker context.cosplay context.swimwear cosplay cow print cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.satin satin sil.halterneck sil.highleg st.intact swimwear theme.animal_motif theme.cow_print サテン / シルク チョーカー ハイレグ ハイレグライン ホルターネック 动物拟态主题 动物纹样 奶牛斑纹 奶牛斑纹主题 奶牛纹 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装场景 缎面/丝绸 角色扮演 鈴 铃铛 项圈/choker 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a design organized around an animal identity or animal-inspired visual cues. a two-piece swimwear construction with separate upper and lower pieces. costume use for portraying a character or recognizable fictional archetype. cow-pattern markings used as the main visual motif. pool, beach or other swimwear-oriented use. 丝滑流动渐变高光 强调髋部弧线 拉长腿部视觉比例 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 颈后承担上身固定 颈后系带承重 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin acc.choker acc.bell st.intact form.bikini theme.animal_motif theme.cow_print context.swimwear context.cosplay"
+      "search_blob": "ani-03 奶牛比基尼 牛柄ビキニ cow print bikini ani 花纹主题比基尼 乳牛纹泳装 cow_print bikini cow_ears bell choker cow_horns 黑白不规则乳牛斑纹搭配项圈铃铛，常见于主题活动或丰满体型角色造型。 acc.bell acc.choker animal motif bell bikini bovine print choker context.cosplay context.swimwear cosplay cow print cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.satin satin sil.halterneck sil.highleg st.intact swimwear theme.animal_motif theme.cow_print サテン / シルク チョーカー ハイレグ ハイレグライン ホルターネック 动物拟态主题 动物纹样 奶牛斑纹 奶牛斑纹主题 奶牛纹 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装 泳装场景 缎面/丝绸 角色扮演 鈴 铃铛 项圈/choker 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a design organized around an animal identity or animal-inspired visual cues. a two-piece swimwear construction with separate upper and lower pieces. costume use for portraying a character or recognizable fictional archetype. cow-pattern markings used as the main visual motif. pool, beach or other swimwear-oriented use. 丝滑流动渐变高光 强调髋部弧线 拉长腿部视觉比例 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 颈后承担上身固定 颈后系带承重 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin acc.choker acc.bell st.intact form.bikini theme.animal_motif theme.cow_print context.swimwear context.cosplay"
     },
     {
       "id": "UNI-01",
@@ -5683,6 +5796,7 @@ window.ATLAS_DATA = {
         "极简泳装主题",
         "比基尼",
         "泳池海滩穿搭",
+        "泳装",
         "泳装场景",
         "湿透贴身",
         "漆皮",
@@ -5716,7 +5830,7 @@ window.ATLAS_DATA = {
         "颈后系带承重",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-01 微型比基尼 マイクロビキニ micro bikini swm 极简泳装 极小比基尼 micro_bikini string_bikini halterneck 上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。 bikini context.swimwear cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear satin sil.halterneck sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サテン / シルク ハイレグ ハイレグライン ホルターネック 亮面皮 完好/标准穿着 挂脖 挂脖构型 极简泳装主题 比基尼 泳池海滩穿搭 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 反光集中于曲率最大处 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin mat.pvc st.intact st.wet form.bikini theme.minimalist_swimwear context.swimwear"
+      "search_blob": "swm-01 微型比基尼 マイクロビキニ micro bikini swm 极简泳装 极小比基尼 micro_bikini string_bikini halterneck 上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。 bikini context.swimwear cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear satin sil.halterneck sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サテン / シルク ハイレグ ハイレグライン ホルターネック 亮面皮 完好/标准穿着 挂脖 挂脖构型 极简泳装主题 比基尼 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 反光集中于曲率最大处 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin mat.pvc st.intact st.wet form.bikini theme.minimalist_swimwear context.swimwear"
     },
     {
       "id": "SWM-02",
@@ -5840,6 +5954,7 @@ window.ATLAS_DATA = {
         "极简泳装主题",
         "横乳",
         "泳池海滩穿搭",
+        "泳装",
         "泳装场景",
         "湿透贴身",
         "漆皮",
@@ -5882,7 +5997,7 @@ window.ATLAS_DATA = {
         "轻薄垂坠",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-02 弹弓泳装（v字泳装） スリングショット水着 slingshot swimsuit swm 极简连体 v字泳衣 slingshot_swimsuit highleg sideboob backless 仅由两条自裆部向上经胸前绕肩的 v 字窄布带组成，无横向围带结构。 backless context.swimwear cut.backless cut.highleg cut.sideboob form.one_piece_swimsuit high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear one-piece swimsuit open back open-back opening.backless opening.sideboob satin side-bust opening sideboob sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サイドカットアウト サテン / シルク ハイレグ ハイレグライン バックレス 亮面皮 侧向胸部开口 侧胸开口 侧胸镂空 大露背 完好/标准穿着 极简泳装主题 横乳 泳池海滩穿搭 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 背中開き 连体泳装 露侧乳 露背 露背开口 高开叉 高开叉轮廓 高腿剪裁 高腿口 a one-piece garment designed in a swimwear construction. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易形成密集细褶 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 袖窿或侧片向下延伸 袖窿深开 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 高对比硬边高光 cut.highleg cut.sideboob cut.backless sil.highleg opening.sideboob opening.backless mat.pvc mat.satin st.intact st.wet form.one_piece_swimsuit theme.minimalist_swimwear context.swimwear"
+      "search_blob": "swm-02 弹弓泳装（v字泳装） スリングショット水着 slingshot swimsuit swm 极简连体 v字泳衣 slingshot_swimsuit highleg sideboob backless 仅由两条自裆部向上经胸前绕肩的 v 字窄布带组成，无横向围带结构。 backless context.swimwear cut.backless cut.highleg cut.sideboob form.one_piece_swimsuit high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear one-piece swimsuit open back open-back opening.backless opening.sideboob satin side-bust opening sideboob sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サイドカットアウト サテン / シルク ハイレグ ハイレグライン バックレス 亮面皮 侧向胸部开口 侧胸开口 侧胸镂空 大露背 完好/标准穿着 极简泳装主题 横乳 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 背中開き 连体泳装 露侧乳 露背 露背开口 高开叉 高开叉轮廓 高腿剪裁 高腿口 a one-piece garment designed in a swimwear construction. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易形成密集细褶 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 袖窿或侧片向下延伸 袖窿深开 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 高对比硬边高光 cut.highleg cut.sideboob cut.backless sil.highleg opening.sideboob opening.backless mat.pvc mat.satin st.intact st.wet form.one_piece_swimsuit theme.minimalist_swimwear context.swimwear"
     },
     {
       "id": "SWM-03",
@@ -6011,6 +6126,7 @@ window.ATLAS_DATA = {
         "挂脖构型",
         "比基尼",
         "泳池海滩穿搭",
+        "泳装",
         "泳装场景",
         "漆皮",
         "漆皮/PVC",
@@ -6048,7 +6164,7 @@ window.ATLAS_DATA = {
         "颈后系带承重",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-03 o环金属比基尼 oリングビキニ o-ring bikini swm 五金结构泳装 圆环泳装 o_ring_bikini o_ring bikini metal_ring 胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。 o-ring connector oリング oリング接続 o形环 o形环连接 o形金属环连接 acc.choker bikini choker connection.o_ring context.swimwear cut.halterneck cut.highleg cut.o_ring form.bikini halter neckline halterneck hardware accent high leg cut high-leg cut highleg intact leather mat.leather mat.pvc o-ring sil.halterneck sil.highleg st.intact swimwear theme.hardware_accent vinyl エナメル チョーカー ハイレグ ハイレグライン ホルターネック レザー 五金结构主题 亮面皮 哑光皮革 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装场景 漆皮 漆皮/pvc 金属圆环连接 项圈/choker 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. rings or metal connectors are prominent visual and structural features. 产生放射状褶皱 厚度明显 反光集中于曲率最大处 圆环作为连接节点 多条布片或织带在环处汇合 布片在胸中/腰侧通过金属环衔接 常配合金属扣件与铆钉 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 柔和低频高光 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 通过金属圆环连接两片或多片衣料、织带或绳带。 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.o_ring cut.halterneck cut.highleg sil.halterneck sil.highleg connection.o_ring mat.pvc mat.leather acc.choker st.intact form.bikini theme.hardware_accent context.swimwear"
+      "search_blob": "swm-03 o环金属比基尼 oリングビキニ o-ring bikini swm 五金结构泳装 圆环泳装 o_ring_bikini o_ring bikini metal_ring 胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。 o-ring connector oリング oリング接続 o形环 o形环连接 o形金属环连接 acc.choker bikini choker connection.o_ring context.swimwear cut.halterneck cut.highleg cut.o_ring form.bikini halter neckline halterneck hardware accent high leg cut high-leg cut highleg intact leather mat.leather mat.pvc o-ring sil.halterneck sil.highleg st.intact swimwear theme.hardware_accent vinyl エナメル チョーカー ハイレグ ハイレグライン ホルターネック レザー 五金结构主题 亮面皮 哑光皮革 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装 泳装场景 漆皮 漆皮/pvc 金属圆环连接 项圈/choker 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. rings or metal connectors are prominent visual and structural features. 产生放射状褶皱 厚度明显 反光集中于曲率最大处 圆环作为连接节点 多条布片或织带在环处汇合 布片在胸中/腰侧通过金属环衔接 常配合金属扣件与铆钉 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 柔和低频高光 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 通过金属圆环连接两片或多片衣料、织带或绳带。 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.o_ring cut.halterneck cut.highleg sil.halterneck sil.highleg connection.o_ring mat.pvc mat.leather acc.choker st.intact form.bikini theme.hardware_accent context.swimwear"
     },
     {
       "id": "SWM-04",
@@ -6175,6 +6291,7 @@ window.ATLAS_DATA = {
         "大露背",
         "拉链拉开",
         "泳池海滩穿搭",
+        "泳装",
         "泳装场景",
         "湿透贴身",
         "漆皮",
@@ -6216,7 +6333,7 @@ window.ATLAS_DATA = {
         "镜面级连续高光",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-04 前拉链高开叉泳装 前ファスナー競泳水着 front-zip competition swimsuit swm 运动系变体 拉链竞泳 competition_swimsuit front_zipper highleg wet_clothes 高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。 backless center front zipper center-front zipper closure.front_zip context.swimwear cut.backless cut.front_zip cut.highleg form.one_piece_swimsuit front_zipper high leg cut high-leg cut highleg latex mat.latex mat.pvc one-piece swimsuit open back open-back opening.backless sil.highleg sports technical st.unzipped st.wet swimwear theme.sport_technical unzipped vinyl wet_clothes エナメル ハイレグ ハイレグライン バックレス フロントファスナー ラテックス / ラバー 乳胶 乳胶面料 亮面皮 前ファスナー 前中拉链 前拉链 大露背 拉链拉开 泳池海滩穿搭 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 背中開き 运动机能主题 连体泳装 露背 露背开口 高开叉 高开叉轮廓 高腿剪裁 高腿口 a one-piece garment designed in a swimwear construction. athletic or technical sportswear language and construction. pool, beach or other swimwear-oriented use. 位于前中线、用于穿脱或调节开合程度的拉链。 前中线可见拉链齿或拉头 反光集中于曲率最大处 可控制露出进度 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉链两侧布边相接 拉长腿部视觉比例 极致贴合无多余松量 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 躯干中线金属/塑胶拉链 边缘轻微紧绷 镜面级连续高光 高对比硬边高光 cut.front_zip cut.highleg cut.backless sil.highleg opening.backless closure.front_zip mat.pvc mat.latex st.unzipped st.wet form.one_piece_swimsuit theme.sport_technical context.swimwear"
+      "search_blob": "swm-04 前拉链高开叉泳装 前ファスナー競泳水着 front-zip competition swimsuit swm 运动系变体 拉链竞泳 competition_swimsuit front_zipper highleg wet_clothes 高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。 backless center front zipper center-front zipper closure.front_zip context.swimwear cut.backless cut.front_zip cut.highleg form.one_piece_swimsuit front_zipper high leg cut high-leg cut highleg latex mat.latex mat.pvc one-piece swimsuit open back open-back opening.backless sil.highleg sports technical st.unzipped st.wet swimwear theme.sport_technical unzipped vinyl wet_clothes エナメル ハイレグ ハイレグライン バックレス フロントファスナー ラテックス / ラバー 乳胶 乳胶面料 亮面皮 前ファスナー 前中拉链 前拉链 大露背 拉链拉开 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 背中開き 运动机能主题 连体泳装 露背 露背开口 高开叉 高开叉轮廓 高腿剪裁 高腿口 a one-piece garment designed in a swimwear construction. athletic or technical sportswear language and construction. pool, beach or other swimwear-oriented use. 位于前中线、用于穿脱或调节开合程度的拉链。 前中线可见拉链齿或拉头 反光集中于曲率最大处 可控制露出进度 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉链两侧布边相接 拉长腿部视觉比例 极致贴合无多余松量 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 躯干中线金属/塑胶拉链 边缘轻微紧绷 镜面级连续高光 高对比硬边高光 cut.front_zip cut.highleg cut.backless sil.highleg opening.backless closure.front_zip mat.pvc mat.latex st.unzipped st.wet form.one_piece_swimsuit theme.sport_technical context.swimwear"
     },
     {
       "id": "LIN-01",

@@ -41,9 +41,9 @@ class P3RegistryTests(unittest.TestCase):
         cls.relations = yaml.safe_load((ROOT / "schemas" / "relations.yaml").read_text(encoding="utf-8"))
 
     def test_index_exports_semantic_registry_versions_and_node_inventory(self):
-        self.assertEqual(self.payload["schema_version"], "3.2.0")
+        self.assertEqual(self.payload["schema_version"], "3.3.0")
         self.assertEqual(self.payload["registry_versions"]["semantic_governance"], "1.0.0")
-        self.assertEqual(self.payload["registry_versions"]["relations"], "1.0.0")
+        self.assertEqual(self.payload["registry_versions"]["relations"], "1.1.0")
         self.assertEqual(len(self.registry["nodes"]), 93)
         self.assertGreater(len(self.registry["alias_index"]), 250)
         self.assertEqual(len(self.registry["relations"]), 16)

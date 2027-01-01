@@ -120,7 +120,7 @@ def main():
             tag_definitions[field] = dimension.get("items", [])
 
     payload = {
-        "schema_version": "3.2.0",
+        "schema_version": "3.3.0",
         "registry_versions": {
             "entry_schema": "3.1.0",
             "structure_tags": str(tags_doc.get("structure_version", "unknown")),
@@ -134,8 +134,22 @@ def main():
         "tag_definitions": tag_definitions,
         "semantic_registry": semantic_registry,
         "retrieval": {
-            "method": "alias-aware-lexical-plus-one-hop-relation-expansion",
-            "note": "Deterministic ontology expansion; this export does not contain vector embeddings.",
+            "method": "alias-aware-lexical-plus-faceted-filters-plus-explainable-graph-paths",
+            "supported_filters": [
+                "garment_forms", "style_themes", "wearing_contexts",
+                "tags_silhouette", "tags_opening", "tags_closure", "tags_connection",
+                "tags_cut", "tags_material", "tags_accessory", "tags_state", "category",
+            ],
+            "filter_modes": ["AND", "OR"],
+            "graph_path_max_depth_default": 3,
+            "vector_adapter": {
+                "available": False,
+                "contract": "scripts/retrieval_backends.py::VectorSearchBackend",
+                "embeddings_included": False,
+                "provider": None,
+                "note": "Provider-neutral injection point only; deterministic ontology retrieval remains the offline baseline.",
+            },
+            "note": "Deterministic alias/lexical retrieval with multi-facet filters and explainable graph paths; no embeddings are bundled.",
         },
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "total_entries": len(entries),
@@ -154,7 +168,7 @@ def main():
     print(f"OK: 已构建 {len(entries)} 个词条")
     print(f"  -> AI 索引: {DIST_AI_JSON}")
     print(f"  -> Web 数据: {WEB_DATA_JS}")
-    print(f"  -> 语义节点: {len(semantic_registry['nodes'])} | 别名索引: {len(semantic_registry['alias_index'])} | 关系边: {len(semantic_registry['relations'])}")
+    print(f"  -> 语义节点: {len(semantic_registry['nodes'])} | 别名索引: {len(semantic_registry['alias_index'])} | 多义别名: {len(semantic_registry['alias_collisions'])} | 关系边: {len(semantic_registry['relations'])}")
 
 if __name__ == "__main__":
     main()

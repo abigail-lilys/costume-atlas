@@ -44,6 +44,9 @@
   .chip:hover { color: var(--text); border-color: #414b63; }
   .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
   .mode-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .path-panel { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 8px; }
+  .path-panel label { display:block; color:var(--muted); font-size:11px; margin:2px 0 5px; }
+  .path-result { font-size:11px; color:#cbd4e6; min-height:28px; white-space:pre-wrap; word-break:break-word; }
   .btn {
     background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 10px;
     border-radius: 7px; font-size: 12px; cursor: pointer;
@@ -120,6 +123,15 @@
       <button class="btn" id="resetBtn">重置筛选</button>
     </div>
     <div id="facets"></div>
+    <div class="path-panel">
+      <div class="group-title">知识关系路径 (P4)</div>
+      <label for="pathFrom">起点概念 / 节点 ID</label>
+      <input id="pathFrom" type="text" placeholder="例如：比基尼 / form.bikini" />
+      <label for="pathTo">终点概念 / 节点 ID</label>
+      <input id="pathTo" type="text" placeholder="例如：泳装 / context.swimwear" />
+      <button class="btn" id="pathBtn">查找最短关系路径</button>
+      <pre class="path-result" id="pathResult">输入两个概念，查看可解释的关系路径。</pre>
+    </div>
   </aside>
 
   <main>
@@ -233,6 +245,58 @@
       return { direct, expanded };
     }
 
+    function findAliasAmbiguities(query) {
+      const normalized = normalizeSemanticTerm(query);
+      const collisions = SEMANTIC_REGISTRY.alias_collisions || {};
+      return Object.entries(collisions).filter(([term]) => term.length >= 2 && normalized.includes(term));
+    }
+
+    function findGraphPath(start, end, maxDepth = 3) {
+      const nodes = SEMANTIC_REGISTRY.nodes || {};
+      const types = SEMANTIC_REGISTRY.relation_types || {};
+      const adjacency = new Map();
+      const add = (from, to, edge) => {
+        if (!adjacency.has(from)) adjacency.set(from, []);
+        adjacency.get(from).push({ to, edge });
+      };
+      (SEMANTIC_REGISTRY.relations || []).forEach(edge => {
+        const config = types[edge.type] || {};
+        add(edge.source, edge.target, { ...edge, traversal_type: edge.type });
+        if (config.inverse && edge.source !== edge.target) {
+          add(edge.target, edge.source, { ...edge, source: edge.target, target: edge.source, traversal_type: config.inverse });
+        }
+      });
+      if (!nodes[start] || !nodes[end]) return null;
+      const queue = [{ node: start, path: [start], edges: [] }];
+      while (queue.length) {
+        const current = queue.shift();
+        if (current.node === end) return current;
+        if (current.edges.length >= maxDepth) continue;
+        (adjacency.get(current.node) || []).sort((a,b) => a.to.localeCompare(b.to)).forEach(next => {
+          if (current.path.includes(next.to)) return;
+          queue.push({
+            node: next.to,
+            path: [...current.path, next.to],
+            edges: [...current.edges, {
+              type: next.edge.traversal_type,
+              rationale: next.edge.rationale,
+              evidence_basis: next.edge.evidence_basis || "unspecified",
+              review_status: next.edge.review_status || "needs_review"
+            }]
+          });
+        });
+      }
+      return null;
+    }
+
+    function resolveNodeInput(value) {
+      const raw = String(value || "").trim();
+      const nodes = SEMANTIC_REGISTRY.nodes || {};
+      if (nodes[raw]) return [raw];
+      const normalized = normalizeSemanticTerm(raw);
+      return (SEMANTIC_REGISTRY.alias_index || {})[normalized] || [];
+    }
+
     function facetLabel(field, id) {
       const item = ((FACET_DEFINITIONS[field] || []).concat(TAG_DEFINITIONS[field] || []))
         .find(x => x.id === id);
@@ -319,7 +383,11 @@
 
     function render() {
       const list = filteredEntries();
-      document.getElementById("stats").textContent = `当前显示 ${list.length} / ${DATA.length} 个词条` + (window.ATLAS_DATA ? "（已连接 data.js）" : "（内置示范数据）");
+      const queryText = document.getElementById("q").value.trim();
+      const ambiguityCount = queryText ? findAliasAmbiguities(queryText).length : 0;
+      document.getElementById("stats").textContent = `当前显示 ${list.length} / ${DATA.length} 个词条` +
+        (window.ATLAS_DATA ? "（已连接 data.js）" : "（内置示范数据）") +
+        (ambiguityCount ? ` · 检测到 ${ambiguityCount} 个多义别名，请结合维度筛选` : "");
       const grid = document.getElementById("grid");
       grid.innerHTML = list.map(e => `
         <div class="card" data-id="${e.id}">
@@ -383,7 +451,8 @@
             const target = nodes[edge.target] || {};
             const sourceName = source.zh || edge.source;
             const targetName = target.zh || edge.target;
-            return `${sourceName} — ${types[edge.type]?.zh || edge.type} → ${targetName}\n依据：${edge.rationale}`;
+            const review = edge.review_status === "needs_review" ? "待审核编辑假设" : (edge.review_status || "状态未知");
+            return `${sourceName} — ${types[edge.type]?.zh || edge.type} → ${targetName}\n审核状态：${review}\n依据：${edge.rationale}`;
           }).join("\n\n");
         })()}</pre>
         <div style="display:flex; gap:8px; margin:12px 0;">
@@ -413,6 +482,35 @@
     document.getElementById("resetBtn").onclick = () => {
       selectedTags.clear(); document.getElementById("q").value = ""; document.getElementById("cat").value = "";
       buildFacets(); render();
+    };
+    document.getElementById("pathBtn").onclick = () => {
+      const fromRaw = document.getElementById("pathFrom").value;
+      const toRaw = document.getElementById("pathTo").value;
+      const starts = resolveNodeInput(fromRaw);
+      const ends = resolveNodeInput(toRaw);
+      const output = document.getElementById("pathResult");
+      if (!starts.length || !ends.length) {
+        output.textContent = "未找到起点或终点。请使用注册节点 ID，或输入已登记别名。";
+        return;
+      }
+      const paths = [];
+      starts.forEach(start => ends.forEach(end => {
+        const path = findGraphPath(start, end, 3);
+        if (path) paths.push({ start, end, path });
+      }));
+      if (!paths.length) {
+        output.textContent = "在 3 条关系边以内没有找到路径。";
+        return;
+      }
+      const nodes = SEMANTIC_REGISTRY.nodes || {};
+      output.textContent = paths.slice(0, 5).map(({start, end, path}) => {
+        const route = path.path.map(id => `${nodes[id]?.zh || id} (${id})`).join(" → ");
+        const details = path.edges.map(edge => {
+          const status = edge.review_status === "needs_review" ? "待审核假设" : edge.review_status;
+          return `  [${edge.type} · ${status}] ${edge.rationale}`;
+        }).join("\n");
+        return `${route}\n${details}`;
+      }).join("\n\n") + ((starts.length > 1 || ends.length > 1) ? "\n\n注意：输入别名存在多义，以上展示候选路径。" : "");
     };
     document.getElementById("exportBtn").onclick = () => {
       const blob = new Blob([JSON.stringify(filteredEntries(), null, 2)], { type: "application/json" });

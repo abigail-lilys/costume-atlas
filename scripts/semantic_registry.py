@@ -103,6 +103,9 @@ def build_semantic_registry(tags_doc: dict, facets_doc: dict, relations_doc: dic
         for term, targets in sorted(alias_targets.items())
         if targets
     }
+    alias_collisions = {
+        term: targets for term, targets in alias_index.items() if len(targets) > 1
+    }
     relations = relations_doc.get("relations", []) or []
     return {
         "version": str(governance.get("version", "unknown")),
@@ -111,6 +114,7 @@ def build_semantic_registry(tags_doc: dict, facets_doc: dict, relations_doc: dic
         "nodes": nodes,
         "node_terms": {key: sorted(values) for key, values in node_terms.items()},
         "alias_index": alias_index,
+        "alias_collisions": alias_collisions,
         "relation_version": str(relations_doc.get("version", "unknown")),
         "relation_types": relations_doc.get("relation_types", {}) or {},
         "relations": relations,
@@ -180,17 +184,93 @@ def resolve_query_nodes(query: str, registry: dict) -> tuple[list[str], list[str
     return sorted(direct), sorted(expanded), sorted(set(matched_terms))
 
 
-def semantic_search(query: str, payload: dict, limit: int = 10, expand_relations: bool = True) -> list[dict]:
-    """Rank entries with direct aliases first and explicit relation expansions second."""
+def diagnose_query_aliases(query: str, registry: dict) -> list[dict[str, Any]]:
+    """Return matched aliases that point to multiple concepts; never guess silently."""
+    normalized_query = normalize_term(query)
+    alias_index = registry.get("alias_index", {})
+    nodes = registry.get("nodes", {})
+    diagnostics = []
+    for term, targets in sorted(
+        registry.get("alias_collisions", {}).items(),
+        key=lambda item: (-len(item[0]), item[0]),
+    ):
+        if len(term) < 2 or term not in normalized_query:
+            continue
+        diagnostics.append({
+            "term": term,
+            "candidates": [
+                {
+                    "id": node_id,
+                    "kind": nodes.get(node_id, {}).get("kind", "unknown"),
+                    "label": nodes.get(node_id, {}).get("zh") or node_id,
+                }
+                for node_id in targets
+            ],
+            "recommendation": "添加服装形态、风格主题、使用语境或结构标签筛选条件以消歧。",
+        })
+    return diagnostics
+
+
+def _matches_filters(
+    entry: dict,
+    filters: dict[str, list[str]] | None,
+    mode: str = "AND",
+    category: str | None = None,
+) -> bool:
+    if category and entry.get("category") != category:
+        return False
+    filters = filters or {}
+    selected: list[tuple[str, set[str]]] = []
+    for field, values in filters.items():
+        wanted = {str(value) for value in (values or []) if value}
+        if wanted:
+            selected.append((field, wanted))
+    if not selected:
+        return True
+    mode = str(mode).upper()
+    if mode not in {"AND", "OR"}:
+        raise ValueError("filter mode must be AND or OR")
+
+    # `tags_any` is a convenience filter for CLI callers who only know a tag ID.
+    all_tag_values: set[str] = set()
+    for field in TAG_FIELDS:
+        all_tag_values.update(str(value) for value in entry.get(field, []) or [])
+
+    checks = []
+    for field, wanted in selected:
+        if field == "tags_any":
+            present = all_tag_values
+        else:
+            present = {str(value) for value in entry.get(field, []) or []}
+        if mode == "AND":
+            checks.extend(value in present for value in wanted)
+        else:
+            checks.append(bool(wanted & present))
+    return all(checks) if mode == "AND" else any(checks)
+
+
+def semantic_search(
+    query: str,
+    payload: dict,
+    limit: int = 10,
+    expand_relations: bool = True,
+    filters: dict[str, list[str]] | None = None,
+    filter_mode: str = "AND",
+    category: str | None = None,
+) -> list[dict]:
+    """Rank semantic matches, optionally intersected with multi-dimensional filters."""
     registry = payload.get("semantic_registry", {})
     direct, expanded, matched_terms = resolve_query_nodes(query, registry)
     if not expand_relations:
         expanded = []
     direct_set, expanded_set = set(direct), set(expanded)
     normalized_query = normalize_term(query)
+    ambiguous_terms = diagnose_query_aliases(query, registry)
     results = []
 
     for entry in payload.get("entries", []):
+        if not _matches_filters(entry, filters, filter_mode, category):
+            continue
         entry_nodes = set(entry.get("semantic_node_ids", []))
         direct_hits = sorted(entry_nodes & direct_set)
         expanded_hits = sorted(entry_nodes & expanded_set)
@@ -215,6 +295,8 @@ def semantic_search(query: str, payload: dict, limit: int = 10, expand_relations
                         "source": source,
                         "target": target,
                         "rationale": edge.get("rationale", ""),
+                        "evidence_basis": edge.get("evidence_basis", "unspecified"),
+                        "review_status": edge.get("review_status", "needs_review"),
                     })
             for legacy_id, migration in registry.get("legacy_cut_migrations", {}).items():
                 if (legacy_id in direct_set and migration.get("id") in expanded_set
@@ -224,6 +306,8 @@ def semantic_search(query: str, payload: dict, limit: int = 10, expand_relations
                         "source": legacy_id,
                         "target": migration.get("id"),
                         "rationale": "旧版 tags_cut 兼容字段映射到 P2 规范结构标签。",
+                        "evidence_basis": "schema_migration",
+                        "review_status": "approved",
                     })
             results.append({
                 "id": entry.get("id"),
@@ -234,9 +318,83 @@ def semantic_search(query: str, payload: dict, limit: int = 10, expand_relations
                 "direct_matches": direct_hits,
                 "related_matches": expanded_hits,
                 "matched_terms": matched_terms,
+                "ambiguous_terms": ambiguous_terms,
+                "applied_filters": filters or {},
+                "filter_mode": filter_mode,
                 "expansion_evidence": expansion_evidence,
                 "source_file": entry.get("source_file"),
             })
 
     results.sort(key=lambda item: (-item["score"], item["id"] or ""))
     return results[:max(1, limit)]
+
+
+def resolve_node_reference(value: str, registry: dict) -> list[str]:
+    """Resolve a canonical ID or alias; ambiguous aliases intentionally return many IDs."""
+    raw = str(value or "").strip()
+    nodes = registry.get("nodes", {})
+    if raw in nodes:
+        return [raw]
+    normalized = normalize_term(raw)
+    return list(registry.get("alias_index", {}).get(normalized, []))
+
+
+def find_relation_path(
+    registry: dict,
+    start: str,
+    end: str,
+    max_depth: int = 3,
+) -> dict | None:
+    """Find a shortest explainable path, respecting declared inverse/symmetric semantics."""
+    if max_depth < 1:
+        raise ValueError("max_depth must be >= 1")
+    nodes = registry.get("nodes", {})
+    if start not in nodes or end not in nodes:
+        return None
+    if start == end:
+        return {"nodes": [start], "edges": [], "depth": 0}
+
+    relation_types = registry.get("relation_types", {})
+    adjacency: dict[str, list[tuple[str, dict]]] = defaultdict(list)
+    for edge in registry.get("relations", []):
+        source, target = edge.get("source"), edge.get("target")
+        relation_id = edge.get("type")
+        config = relation_types.get(relation_id, {})
+        if source not in nodes or target not in nodes:
+            continue
+        forward = dict(edge)
+        forward["traversal_type"] = relation_id
+        adjacency[source].append((target, forward))
+        inverse = config.get("inverse")
+        if inverse and (target, source) != (source, target):
+            reverse = dict(edge)
+            reverse["traversal_type"] = inverse
+            reverse["source"], reverse["target"] = target, source
+            adjacency[target].append((source, reverse))
+
+    queue = [(start, [start], [])]
+    visited_depth = {start: 0}
+    while queue:
+        current, path_nodes, path_edges = queue.pop(0)
+        depth = len(path_edges)
+        if depth >= max_depth:
+            continue
+        for neighbor, edge in sorted(adjacency.get(current, []), key=lambda pair: (pair[0], pair[1].get("traversal_type", ""))):
+            if neighbor in path_nodes:
+                continue
+            next_nodes = path_nodes + [neighbor]
+            next_edges = path_edges + [{
+                "source": current,
+                "target": neighbor,
+                "type": edge.get("traversal_type", edge.get("type")),
+                "rationale": edge.get("rationale", ""),
+                "evidence_basis": edge.get("evidence_basis", "unspecified"),
+                "review_status": edge.get("review_status", "needs_review"),
+            }]
+            if neighbor == end:
+                return {"nodes": next_nodes, "edges": next_edges, "depth": len(next_edges)}
+            next_depth = len(next_edges)
+            if next_depth < visited_depth.get(neighbor, max_depth + 1):
+                visited_depth[neighbor] = next_depth
+                queue.append((neighbor, next_nodes, next_edges))
+    return None
