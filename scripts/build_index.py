@@ -9,9 +9,15 @@ import yaml
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from semantic_registry import build_semantic_registry, entry_semantics  # noqa: E402
+
 DATA_DIR = ROOT / "data"
 WEB_DATA_JS = ROOT / "web" / "data.js"
 DIST_AI_JSON = ROOT / "dist" / "atlas_ai.json"
+FACETS_PATH = ROOT / "schemas" / "facets.yaml"
+TAGS_PATH = ROOT / "schemas" / "tags.yaml"
+RELATIONS_PATH = ROOT / "schemas" / "relations.yaml"
 
 SEARCH_TAG_FIELDS = (
     "tags_cut",
@@ -58,6 +64,8 @@ def build_search_blob(meta: dict) -> str:
         " ".join(str(value) for value in meta.get("aliases", []) if value),
         " ".join(str(value) for value in meta.get("danbooru_tags", []) if value),
         str(meta.get("summary", "")),
+        " ".join(str(value) for value in meta.get("semantic_terms", []) if value),
+        " ".join(str(value) for value in meta.get("semantic_descriptions", []) if value),
     ]
     for field in (*SEARCH_TAG_FIELDS, *SEARCH_FACET_FIELDS):
         values = meta.get(field, [])
@@ -75,6 +83,11 @@ def ensure_validation_passes() -> None:
 
 def main():
     ensure_validation_passes()
+    facets_doc = yaml.safe_load(FACETS_PATH.read_text(encoding="utf-8"))
+    tags_doc = yaml.safe_load(TAGS_PATH.read_text(encoding="utf-8"))
+    relations_doc = yaml.safe_load(RELATIONS_PATH.read_text(encoding="utf-8"))
+    semantic_registry = build_semantic_registry(tags_doc, facets_doc, relations_doc)
+
     entries = []
     if DATA_DIR.exists():
         for md_file in sorted(DATA_DIR.rglob("*.md")):
@@ -84,11 +97,13 @@ def main():
                 continue
             meta["source_file"] = str(md_file.relative_to(ROOT)).replace("\\", "/")
             meta["body_markdown"] = body
+            node_ids, semantic_terms, semantic_descriptions = entry_semantics(meta, semantic_registry)
+            meta["semantic_node_ids"] = node_ids
+            meta["semantic_terms"] = semantic_terms
+            meta["semantic_descriptions"] = semantic_descriptions
             meta["search_blob"] = build_search_blob(meta)
             entries.append(meta)
 
-    facets_doc = yaml.safe_load((ROOT / "schemas" / "facets.yaml").read_text(encoding="utf-8"))
-    tags_doc = yaml.safe_load((ROOT / "schemas" / "tags.yaml").read_text(encoding="utf-8"))
     facet_definitions = {
         field: config.get("items", [])
         for field, config in facets_doc.get("dimensions", {}).items()
@@ -105,16 +120,23 @@ def main():
             tag_definitions[field] = dimension.get("items", [])
 
     payload = {
-        "schema_version": "3.1.0",
+        "schema_version": "3.2.0",
         "registry_versions": {
             "entry_schema": "3.1.0",
             "structure_tags": str(tags_doc.get("structure_version", "unknown")),
             "tag_migrations": str(tags_doc.get("migrations_version", "unknown")),
             "facets": str(facets_doc.get("version", "unknown")),
             "legacy_tags": str(tags_doc.get("version", "unknown")),
+            "semantic_governance": semantic_registry["version"],
+            "relations": semantic_registry["relation_version"],
         },
         "facet_definitions": facet_definitions,
         "tag_definitions": tag_definitions,
+        "semantic_registry": semantic_registry,
+        "retrieval": {
+            "method": "alias-aware-lexical-plus-one-hop-relation-expansion",
+            "note": "Deterministic ontology expansion; this export does not contain vector embeddings.",
+        },
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "total_entries": len(entries),
         "entries": entries,
@@ -132,6 +154,7 @@ def main():
     print(f"OK: 已构建 {len(entries)} 个词条")
     print(f"  -> AI 索引: {DIST_AI_JSON}")
     print(f"  -> Web 数据: {WEB_DATA_JS}")
+    print(f"  -> 语义节点: {len(semantic_registry['nodes'])} | 别名索引: {len(semantic_registry['alias_index'])} | 关系边: {len(semantic_registry['relations'])}")
 
 if __name__ == "__main__":
     main()

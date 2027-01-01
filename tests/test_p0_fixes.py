@@ -54,6 +54,7 @@ class BuildGateTests(unittest.TestCase):
             (root / "scripts").mkdir()
             shutil.copy2(SCRIPTS / "build_index.py", root / "scripts" / "build_index.py")
             shutil.copy2(SCRIPTS / "validate.py", root / "scripts" / "validate.py")
+            shutil.copy2(SCRIPTS / "semantic_registry.py", root / "scripts" / "semantic_registry.py")
             (root / "web").mkdir()
             (root / "dist").mkdir()
             sentinel_web = "KEEP-WEB-INDEX-UNCHANGED"

@@ -13,10 +13,12 @@ DATA_DIR = ROOT / "data"
 SCHEMA_PATH = ROOT / "schemas" / "entry.schema.json"
 TAGS_PATH = ROOT / "schemas" / "tags.yaml"
 FACETS_PATH = ROOT / "schemas" / "facets.yaml"
+RELATIONS_PATH = ROOT / "schemas" / "relations.yaml"
 
 # The frontmatter parser is shared with the index builder to avoid parser drift.
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_index import parse_frontmatter  # noqa: E402
+from semantic_registry import collect_nodes, normalize_term  # noqa: E402
 
 TAG_FIELD_PREFIX = {
     "tags_cut": "cut.",
@@ -50,6 +52,7 @@ def load_yaml(path: Path):
 def load_registries():
     tags_doc = load_yaml(TAGS_PATH)
     facets_doc = load_yaml(FACETS_PATH)
+    relations_doc = load_yaml(RELATIONS_PATH)
 
     categories = {
         str(item.get("id"))
@@ -85,7 +88,8 @@ def load_registries():
         for item in tags_doc.get("dimensions", {}).get("cut", {}).get("items", [])
         if isinstance(item, dict) and item.get("id")
     }
-    return categories, registered_tags, registered_facets, registered_structure_tags, legacy_cut_migrations, legacy_cut_tags
+    return (categories, registered_tags, registered_facets, registered_structure_tags,
+            legacy_cut_migrations, legacy_cut_tags, tags_doc, facets_doc, relations_doc)
 
 
 def format_path(parts):
@@ -94,13 +98,15 @@ def format_path(parts):
 
 def main():
     errors = []
+    warnings = []
     seen_ids = {}
+    entry_semantic_nodes = []
 
     try:
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         (categories, registered_tags, registered_facets, registered_structure_tags,
-         legacy_cut_migrations, legacy_cut_tags) = load_registries()
+         legacy_cut_migrations, legacy_cut_tags, tags_doc, facets_doc, relations_doc) = load_registries()
     except (OSError, json.JSONDecodeError, ValueError, FileNotFoundError) as exc:
         print(f"CONFIG ERROR: {exc}")
         sys.exit(2)
@@ -139,6 +145,119 @@ def main():
             errors.append(f"[CONFIG] {legacy_id} 的迁移目标字段无效: {field}")
         elif target_id not in registered_structure_tags.get(field, set()):
             errors.append(f"[CONFIG] {legacy_id} 的迁移目标未注册: {field}={target_id}")
+
+    # P3: validate controlled vocabulary aliases, lifecycle metadata and relation graph.
+    try:
+        nodes = collect_nodes(tags_doc, facets_doc)
+    except ValueError as exc:
+        nodes = {}
+        errors.append(f"[CONFIG] 语义节点注册错误: {exc}")
+
+    governance = tags_doc.get("governance", {}) or {}
+    lifecycle = governance.get("lifecycle", {}) or {}
+    default_status = lifecycle.get("default_status", "active")
+    overrides = lifecycle.get("overrides", {}) or {}
+    valid_statuses = {"active", "deprecated", "retired"}
+    if default_status not in valid_statuses:
+        errors.append(f"[CONFIG] 无效的标签默认生命周期状态: {default_status}")
+    for node_id, config in overrides.items():
+        if node_id not in nodes:
+            errors.append(f"[CONFIG] 生命周期状态引用未注册节点: {node_id}")
+            continue
+        config = config or {}
+        status = config.get("status", "")
+        if status not in valid_statuses:
+            errors.append(f"[CONFIG] {node_id} 的生命周期状态无效: {status}")
+        if status in {"deprecated", "retired"} and not str(config.get("reason", "")).strip():
+            errors.append(f"[CONFIG] {node_id} 进入 {status} 状态时必须填写 reason")
+        replacement = config.get("replacement")
+        if replacement and replacement not in nodes:
+            errors.append(f"[CONFIG] {node_id} 的 replacement 未注册: {replacement}")
+        elif replacement:
+            replacement_status = (overrides.get(replacement, {}) or {}).get("status", default_status)
+            if replacement_status != "active":
+                errors.append(f"[CONFIG] {node_id} 的 replacement 必须为 active: {replacement} ({replacement_status})")
+        if replacement == node_id:
+            errors.append(f"[CONFIG] {node_id} 不能替换为自身")
+
+    explicit_aliases = governance.get("aliases", []) or []
+    explicit_alias_terms = {}
+    for alias in explicit_aliases:
+        term = str(alias.get("term", "")).strip()
+        target = str(alias.get("target", ""))
+        locale = alias.get("locale")
+        normalized = normalize_term(term)
+        if not normalized:
+            errors.append("[CONFIG] 标签别名不能为空")
+            continue
+        if target not in nodes:
+            errors.append(f"[CONFIG] 别名 {term!r} 指向未注册节点: {target}")
+        if locale not in {"zh-Hans", "zh-Hant", "ja", "en", "und"}:
+            errors.append(f"[CONFIG] 别名 {term!r} 的 locale 无效: {locale}")
+        if normalized in explicit_alias_terms and explicit_alias_terms[normalized] != target:
+            errors.append(
+                f"[CONFIG] 显式别名存在歧义: {term!r} -> "
+                f"{explicit_alias_terms[normalized]} / {target}"
+            )
+        explicit_alias_terms[normalized] = target
+        if target in overrides and (overrides[target] or {}).get("status") == "retired":
+            errors.append(f"[CONFIG] 别名 {term!r} 不得指向 retired 节点: {target}")
+
+    relation_types = relations_doc.get("relation_types", {}) or {}
+    allowed_expansion_modes = {"none", "target", "neighbor"}
+    for relation_id, config in relation_types.items():
+        if config.get("query_expansion", "none") not in allowed_expansion_modes:
+            errors.append(f"[CONFIG] 关系类型 {relation_id} 的 query_expansion 无效")
+        inverse = config.get("inverse")
+        if inverse and inverse not in relation_types:
+            errors.append(f"[CONFIG] 关系类型 {relation_id} 的 inverse 未定义: {inverse}")
+        elif inverse and relation_types.get(inverse, {}).get("inverse") != relation_id:
+            errors.append(f"[CONFIG] 关系类型 {relation_id} 与 inverse={inverse} 未互相声明")
+        if config.get("symmetric") and inverse != relation_id:
+            errors.append(f"[CONFIG] 对称关系 {relation_id} 的 inverse 必须指向自身")
+
+    seen_relations = set()
+    narrower_graph = {}
+    for edge in relations_doc.get("relations", []) or []:
+        source, relation_id, target = edge.get("source"), edge.get("type"), edge.get("target")
+        if relation_id not in relation_types:
+            errors.append(f"[CONFIG] 未注册关系类型: {relation_id}")
+            continue
+        if source not in nodes:
+            errors.append(f"[CONFIG] 关系 source 未注册: {source}")
+        if target not in nodes:
+            errors.append(f"[CONFIG] 关系 target 未注册: {target}")
+        if source == target:
+            errors.append(f"[CONFIG] 关系不能指向自身: {source}")
+        if not str(edge.get("rationale", "")).strip():
+            errors.append(f"[CONFIG] 关系缺少 rationale: {source} {relation_id} {target}")
+        config = relation_types[relation_id]
+        pair = tuple(sorted((str(source), str(target)))) if config.get("symmetric") else (source, target)
+        signature = (relation_id, pair)
+        if signature in seen_relations:
+            errors.append(f"[CONFIG] 重复关系边: {source} {relation_id} {target}")
+        seen_relations.add(signature)
+        if relation_id == "narrower_than":
+            narrower_graph.setdefault(source, set()).add(target)
+
+    # A taxonomy hierarchy must be acyclic.
+    visiting, visited = set(), set()
+    def visit_node(node_id):
+        if node_id in visiting:
+            return True
+        if node_id in visited:
+            return False
+        visiting.add(node_id)
+        for neighbor in narrower_graph.get(node_id, set()):
+            if visit_node(neighbor):
+                return True
+        visiting.remove(node_id)
+        visited.add(node_id)
+        return False
+    for node_id in list(narrower_graph):
+        if visit_node(node_id):
+            errors.append("[CONFIG] narrower_than 关系存在循环")
+            break
 
     validator = Draft202012Validator(schema)
     md_files = sorted(DATA_DIR.rglob("*.md")) if DATA_DIR.exists() else []
@@ -234,19 +353,58 @@ def main():
                         f"[{rel}] 旧标签尚未迁移: {legacy_id} -> {target_field}:{target_id}"
                     )
 
+        # P3 lifecycle: retired terms are forbidden for current entries; deprecated terms warn.
+        current_nodes = set()
+        for field in (*TAG_FIELD_PREFIX, *FACET_FIELD_PREFIX, *STRUCTURE_TAG_FIELD_PREFIX):
+            values = meta.get(field, [])
+            if isinstance(values, list):
+                current_nodes.update(str(value) for value in values if value)
+        entry_semantic_nodes.append((rel, entry_id, current_nodes))
+        for node_id in current_nodes:
+            status_config = overrides.get(node_id, {}) or {}
+            status = status_config.get("status", default_status)
+            if status == "retired":
+                errors.append(
+                    f"[{rel}] 使用了 retired 标签: {node_id}; "
+                    f"replacement={status_config.get('replacement') or '未指定'}"
+                )
+            elif status == "deprecated":
+                warnings.append(
+                    f"[{rel}] 仍在使用 deprecated 标签: {node_id}; "
+                    f"replacement={status_config.get('replacement') or '未指定'}"
+                )
+
+    # Conflicts are advisory, not hard errors: patchwork/mixed-material designs may be valid.
+    for edge in relations_doc.get("relations", []) or []:
+        relation_config = relation_types.get(edge.get("type"), {})
+        if edge.get("type") != "conflicts_with" or not relation_config.get("symmetric"):
+            continue
+        source, target = edge.get("source"), edge.get("target")
+        for rel, entry_id, values in entry_semantic_nodes:
+            if source in values and target in values:
+                warnings.append(
+                    f"[{rel}] {entry_id} 同时使用冲突提示标签 {source} + {target}: "
+                    f"{edge.get('rationale', '')}"
+                )
+
     registered_facet_count = sum(len(values) for values in registered_facets.values())
     print(
         f"已扫描词条: {len(md_files)} 个 | Draft: 2020-12 | "
         f"旧目录分类: {len(categories)} | 标签: {len(registered_tags)} | "
         f"三维分类值: {registered_facet_count} | 结构标签: {sum(len(x) for x in registered_structure_tags.values())}"
     )
+    print(f"  -> P3 语义别名: {len(explicit_aliases)} | 关系边: {len(relations_doc.get('relations', []) or [])} | 生命周期覆盖: {len(overrides)}")
+    if warnings:
+        print(f"\nWARNINGS: {len(warnings)} 条人工复核提示:")
+        for warning in warnings:
+            print("  -", warning)
     if errors:
         print(f"\nFAILED: 发现 {len(errors)} 个错误:")
         for error in errors:
             print("  -", error)
         sys.exit(1)
 
-    print("PASS: 所有词条均通过 Draft 2020-12 Schema 与注册表校验。")
+    print("PASS: 所有词条均通过 Draft 2020-12 Schema、注册表与 P3 语义关系校验。")
 
 
 if __name__ == "__main__":

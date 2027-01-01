@@ -7,7 +7,9 @@
 - 22 个服装词条，7 个兼容目录分类
 - 35 个旧版结构标签 + 10 个规范化结构标签 + 48 个三维分类值（服装形态 / 风格主题 / 使用语境）
 - Draft 2020-12 JSON Schema / 标签与三维分类注册表校验
-- 本地 Web 图鉴与 AI JSON 索引
+- P3 语义治理：93 个节点、40 条显式别名、351 个规范化检索词条、16 条关系边
+- 别名与关系图扩展的可解释检索（非向量嵌入）
+- 本地 Web 图鉴与 AI JSON 索引（schema_version 3.2.0）
 - WebP 服装参考图资产（持续补齐中）
 
 ## 快速开始
@@ -24,6 +26,7 @@ python3 -m pip install -r requirements.txt
 python3 scripts/migrate_structure_tags.py  # 可重复运行：从旧 tags_cut 补齐规范结构字段
 python3 scripts/validate.py
 python3 scripts/build_index.py  # 内部会再次执行校验；失败时不会覆盖旧索引
+python3 scripts/query_atlas.py "奶牛纹比基尼" --limit 5  # 别名与关系图扩展检索
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
 python3 -m unittest discover -s tests -v
@@ -40,8 +43,10 @@ python3 -m unittest discover -s tests -v
 - `schemas/entry.schema.json`：词条字段规范
 - `schemas/tags.yaml`：旧目录分类、兼容结构标签、P2 结构标签及迁移映射注册表
 - `schemas/facets.yaml`：服装形态、风格主题、使用语境的正交分类注册表
+- `schemas/relations.yaml`：语义关系类型、节点关系边与解释理由
 - `docs/P1_FACETS_MIGRATION.md`：P1 Schema 与三维分类迁移记录
 - `docs/P2_STRUCTURE_TAGS.md`：P2 结构标签拆分与兼容迁移记录
+- `docs/P3_SEMANTIC_NETWORK.md`：P3 别名、生命周期、关系图与可解释检索契约
 
 ## 约束
 

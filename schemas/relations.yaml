@@ -1,0 +1,115 @@
+version: "1.0.0"
+
+# Relation semantics are explicit and machine-readable.
+relation_types:
+  narrower_than:
+    zh: 下位概念
+    inverse: broader_than
+    symmetric: false
+    query_expansion: target
+    description: Source is a more specific concept than target; query expansion may add the broader target.
+  broader_than:
+    zh: 上位概念
+    inverse: narrower_than
+    symmetric: false
+    query_expansion: none
+    description: Source is a broader concept than target; this inverse is reserved for explicit graph exports.
+  commonly_combined_with:
+    zh: 常见组合
+    inverse: commonly_combined_with
+    symmetric: true
+    query_expansion: neighbor
+    description: The two concepts frequently co-occur in a design, but neither implies the other.
+  structurally_similar_to:
+    zh: 结构相似
+    inverse: structurally_similar_to
+    symmetric: true
+    query_expansion: neighbor
+    description: The concepts share a structural feature; they are not interchangeable.
+  conflicts_with:
+    zh: 需要复核的冲突
+    inverse: conflicts_with
+    symmetric: true
+    query_expansion: none
+    description: Co-occurrence should trigger human review, not automatic rejection or query expansion.
+
+relations:
+  - source: theme.cow_print
+    type: narrower_than
+    target: theme.animal_motif
+    rationale: 奶牛斑纹是动物拟态主题中的一种具体图案主题。
+
+  - source: form.catsuit
+    type: narrower_than
+    target: form.bodysuit
+    rationale: 两者都是贴身连体结构；catsuit 的覆盖范围通常延伸至四肢，因此可作为更具体的全身型变体检索。
+
+  - source: form.bikini
+    type: commonly_combined_with
+    target: context.swimwear
+    rationale: 比基尼通常用于泳装场景，但泳装语境也包含其他服装形态。
+
+  - source: form.qipao
+    type: commonly_combined_with
+    target: theme.east_asian_traditional
+    rationale: 旗袍常与东亚传统服饰主题共同出现，但现代改编款不必然采用传统主题。
+
+  - source: form.corset
+    type: commonly_combined_with
+    target: theme.corset
+    rationale: 束身胸衣形态常与束腰塑形主题共同出现，但主题也可以出现在其他服装形态上。
+
+  - source: form.harness
+    type: commonly_combined_with
+    target: theme.bondage
+    rationale: 绑带穿戴结构常与束缚主题组合，但两者并非同义概念。
+
+  - source: mat.latex
+    type: commonly_combined_with
+    target: theme.latex
+    rationale: 乳胶材料常构成乳胶视觉主题，但材料本身不自动决定整套设计主题。
+
+  - source: mat.fishnet
+    type: commonly_combined_with
+    target: theme.fishnet
+    rationale: 网眼织物常支撑网衣主题，但网状视觉也可由其他材料或结构实现。
+
+  - source: form.sweater
+    type: commonly_combined_with
+    target: theme.viral_knitwear
+    rationale: 毛衣形态常承载网络流行针织主题，但普通毛衣不必然属于流行主题。
+
+  - source: connection.o_ring
+    type: commonly_combined_with
+    target: theme.hardware_accent
+    rationale: O 形环常作为显著五金装饰节点，但五金主题还可以由其他连接件构成。
+
+  - source: theme.lingerie
+    type: commonly_combined_with
+    target: context.lingerie
+    rationale: 内衣视觉主题常对应贴身内衣语境，但外穿式内衣风格可能用于其他场景。
+
+  - source: theme.office_wear
+    type: commonly_combined_with
+    target: context.office_fashion
+    rationale: 职场服饰主题常用于职场穿搭语境，但职场语境也包含其他风格。
+
+  - source: theme.medical_uniform
+    type: commonly_combined_with
+    target: context.occupational_roleplay
+    rationale: 医疗制服主题常用于职业情境扮演，但真实制服或舞台造型也可能采用该主题。
+
+  - source: sil.halterneck
+    type: commonly_combined_with
+    target: opening.backless
+    rationale: 挂脖构型常与露背开口组合，以便由颈后固定衣身并开放背部区域。
+
+  - source: theme.minimalist_swimwear
+    type: commonly_combined_with
+    target: context.swimwear
+    rationale: 极简泳装主题通常对应泳装语境，但主题判断仍需结合设计意图。
+
+  - source: mat.latex
+    type: conflicts_with
+    target: mat.ribbed_knit
+    rationale: 两个标签分别描述高反光乳胶表面与针织纹理；若同一词条并用，可能是拼接设计，也可能是材质标注混淆，应人工确认。

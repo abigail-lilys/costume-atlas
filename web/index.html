@@ -102,7 +102,7 @@
 <body>
   <aside>
     <h1>Costume Atlas</h1>
-    <div class="sub">多维标签图鉴 · AI 友好型本地索引</div>
+    <div class="sub">多维标签图鉴 · 别名与关系图扩展检索</div>
     <input id="q" type="text" placeholder="搜索 ID / 中日英 / 别名 / Tag..." />
     <div class="group-title">兼容目录分类（保留旧 ID 分组）</div>
     <select id="cat">
@@ -200,6 +200,38 @@
 
     const FACET_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.facet_definitions) || {};
     const TAG_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.tag_definitions) || {};
+    const SEMANTIC_REGISTRY = (window.ATLAS_DATA && window.ATLAS_DATA.semantic_registry) || {};
+
+    function normalizeSemanticTerm(value) {
+      return String(value || "").normalize("NFKC").toLowerCase().replace(/[_-]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function resolveSemanticQuery(query) {
+      const normalized = normalizeSemanticTerm(query);
+      const aliasIndex = SEMANTIC_REGISTRY.alias_index || {};
+      const direct = new Set();
+      const expanded = new Set();
+      Object.keys(aliasIndex).sort((a, b) => b.length - a.length).forEach(term => {
+        if (term.length >= 2 && normalized.includes(term)) {
+          (aliasIndex[term] || []).forEach(id => direct.add(id));
+        }
+      });
+      const migrations = SEMANTIC_REGISTRY.legacy_cut_migrations || {};
+      Array.from(direct).forEach(id => {
+        if (migrations[id] && migrations[id].id) expanded.add(migrations[id].id);
+      });
+      const types = SEMANTIC_REGISTRY.relation_types || {};
+      (SEMANTIC_REGISTRY.relations || []).forEach(edge => {
+        const config = types[edge.type] || {};
+        if (config.query_expansion === "target" && direct.has(edge.source)) expanded.add(edge.target);
+        if (config.query_expansion === "neighbor") {
+          if (direct.has(edge.source)) expanded.add(edge.target);
+          if (config.symmetric && direct.has(edge.target)) expanded.add(edge.source);
+        }
+      });
+      direct.forEach(id => expanded.delete(id));
+      return { direct, expanded };
+    }
 
     function facetLabel(field, id) {
       const item = ((FACET_DEFINITIONS[field] || []).concat(TAG_DEFINITIONS[field] || []))
@@ -254,11 +286,15 @@
       const q = document.getElementById("q").value.trim().toLowerCase();
       const cat = document.getElementById("cat").value;
       const need = Array.from(selectedTags);
-      return DATA.filter(e => {
+      const semanticQuery = q ? resolveSemanticQuery(q) : { direct: new Set(), expanded: new Set() };
+      const queryNodes = new Set([...semanticQuery.direct, ...semanticQuery.expanded]);
+      const filtered = DATA.filter(e => {
         if (cat && e.category !== cat) return false;
         if (q) {
           const blob = (e.search_blob || [e.id, e.name_zh, e.name_ja, e.name_en, ...(e.danbooru_tags || []), e.summary].join(" ")).toLowerCase();
-          if (!blob.includes(q)) return false;
+          const ownNodes = new Set(e.semantic_node_ids || []);
+          const semanticHit = Array.from(queryNodes).some(id => ownNodes.has(id));
+          if (!semanticHit && !blob.includes(q)) return false;
         }
         if (need.length) {
           const own = new Set(DIM_KEYS.flatMap(dim => e[dim.key] || []));
@@ -266,6 +302,19 @@
         }
         return true;
       });
+      if (q && queryNodes.size) {
+        filtered.sort((a, b) => {
+          const score = e => {
+            const own = new Set(e.semantic_node_ids || []);
+            let value = 0;
+            semanticQuery.direct.forEach(id => { if (own.has(id)) value += 5; });
+            semanticQuery.expanded.forEach(id => { if (own.has(id)) value += 2; });
+            return value;
+          };
+          return score(b) - score(a) || String(a.id).localeCompare(String(b.id));
+        });
+      }
+      return filtered;
     }
 
     function render() {
@@ -322,6 +371,21 @@
           ["闭合与固定", e.tags_closure || []],
           ["连接与五金", e.tags_connection || []]
         ].map(([label, values]) => `${label}：${values.map(id => `${facetLabel(label === "轮廓与穿着构型" ? "tags_silhouette" : label === "开口与镂空" ? "tags_opening" : label === "闭合与固定" ? "tags_closure" : "tags_connection", id)} (${id})`).join("、") || "未标注"}`).join("\n")}</pre>
+        <div class="group-title">语义关联网络（P3）</div>
+        <pre>${(() => {
+          const own = new Set(e.semantic_node_ids || []);
+          const nodes = SEMANTIC_REGISTRY.nodes || {};
+          const types = SEMANTIC_REGISTRY.relation_types || {};
+          const related = (SEMANTIC_REGISTRY.relations || []).filter(edge => own.has(edge.source) || own.has(edge.target)).slice(0, 12);
+          if (!related.length) return "暂无已登记的语义关系";
+          return related.map(edge => {
+            const source = nodes[edge.source] || {};
+            const target = nodes[edge.target] || {};
+            const sourceName = source.zh || edge.source;
+            const targetName = target.zh || edge.target;
+            return `${sourceName} — ${types[edge.type]?.zh || edge.type} → ${targetName}\n依据：${edge.rationale}`;
+          }).join("\n\n");
+        })()}</pre>
         <div style="display:flex; gap:8px; margin:12px 0;">
           <button class="btn primary" id="copyTagsBtn">复制 Danbooru Tags</button>
           <button class="btn" id="copyJsonBtn">复制 AI JSON</button>

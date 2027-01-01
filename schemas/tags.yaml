@@ -1,219 +1,262 @@
-version: "2.1.0"
-
+version: 2.1.0
 categories:
-  - id: ANI
-    dir: 01-animal
-    zh: 动物拟态与看板娘系
-    en: Animal & Mascot
-  - id: UNI
-    dir: 02-uniform
-    zh: 制服与职业改编系
-    en: Uniform & Occupation
-  - id: SWM
-    dir: 03-swimwear
-    zh: 泳装与极简布料系
-    en: Swimwear & Minimal
-  - id: LIN
-    dir: 04-lingerie
-    zh: 内衣与贴身衣物系
-    en: Lingerie & Intimates
-  - id: FAN
-    dir: 05-fantasy
-    zh: 幻想与科幻系
-    en: Fantasy & Sci-Fi
-  - id: BND
-    dir: 06-bondage
-    zh: 束缚与材质癖好系
-    en: Bondage & Material Fetish
-  - id: TRD
-    dir: 07-trend
-    zh: 流行梗与针织变体系
-    en: Viral & Knitwear
-
+- id: ANI
+  dir: 01-animal
+  zh: 动物拟态与看板娘系
+  en: Animal & Mascot
+- id: UNI
+  dir: 02-uniform
+  zh: 制服与职业改编系
+  en: Uniform & Occupation
+- id: SWM
+  dir: 03-swimwear
+  zh: 泳装与极简布料系
+  en: Swimwear & Minimal
+- id: LIN
+  dir: 04-lingerie
+  zh: 内衣与贴身衣物系
+  en: Lingerie & Intimates
+- id: FAN
+  dir: 05-fantasy
+  zh: 幻想与科幻系
+  en: Fantasy & Sci-Fi
+- id: BND
+  dir: 06-bondage
+  zh: 束缚与材质癖好系
+  en: Bondage & Material Fetish
+- id: TRD
+  dir: 07-trend
+  zh: 流行梗与针织变体系
+  en: Viral & Knitwear
 dimensions:
   cut:
     zh: 剪裁与结构
     items:
-      - id: cut.highleg
-        zh: 高开叉
-        ja: ハイレグ
-        en: highleg
-        visual_cues: ["裤脚线高于胯骨", "拉长腿部视觉比例", "强调髋部弧线"]
-      - id: cut.keyhole
-        zh: 胸前钥匙孔/镂空
-        ja: 胸元カットアウト
-        en: keyhole_cutout
-        aliases: ["开胸毛衣", "水滴镂空", "心形开洞"]
-        visual_cues: ["领口以下闭合局部开口", "常见水滴/心形/倒三角"]
-      - id: cut.backless
-        zh: 大露背
-        ja: 背中開き
-        en: backless
-        visual_cues: ["肩胛骨至腰窝大面积暴露", "常用交叉细带或系带固定"]
-      - id: cut.sideboob
-        zh: 露侧乳
-        ja: 横乳
-        en: sideboob
-        visual_cues: ["袖窿深开", "侧面可见胸部外缘轮廓"]
-      - id: cut.underboob
-        zh: 露下乳
-        ja: 下乳
-        en: underboob
-        visual_cues: ["上衣下摆短于胸下线", "强调抬手或挺胸时的立体阴影"]
-      - id: cut.halterneck
-        zh: 挂脖
-        ja: ホルターネック
-        en: halterneck
-        visual_cues: ["颈后系带承重", "肩头与锁骨完全暴露"]
-      - id: cut.strapless
-        zh: 抹胸/无肩带
-        ja: チューブトップ
-        en: strapless
-        visual_cues: ["依靠上缘松紧或鱼骨支撑", "易呈现轻微勒痕"]
-      - id: cut.crotchless
-        zh: 开裆/功能性开口
-        ja: 穴あき / オープンクロッチ
-        en: crotchless
-        visual_cues: ["底部预留开口或系带分片"]
-      - id: cut.front_zip
-        zh: 前拉链
-        ja: 前ファスナー
-        en: front_zipper
-        visual_cues: ["躯干中线金属/塑胶拉链", "可控制露出进度"]
-      - id: cut.o_ring
-        zh: 金属圆环连接
-        ja: Oリング
-        en: o-ring
-        visual_cues: ["布片在胸中/腰侧通过金属环衔接", "产生放射状褶皱"]
-
+    - id: cut.highleg
+      zh: 高开叉
+      ja: ハイレグ
+      en: highleg
+      visual_cues:
+      - 裤脚线高于胯骨
+      - 拉长腿部视觉比例
+      - 强调髋部弧线
+    - id: cut.keyhole
+      zh: 胸前钥匙孔/镂空
+      ja: 胸元カットアウト
+      en: keyhole_cutout
+      aliases:
+      - 开胸毛衣
+      - 水滴镂空
+      - 心形开洞
+      visual_cues:
+      - 领口以下闭合局部开口
+      - 常见水滴/心形/倒三角
+    - id: cut.backless
+      zh: 大露背
+      ja: 背中開き
+      en: backless
+      visual_cues:
+      - 肩胛骨至腰窝大面积暴露
+      - 常用交叉细带或系带固定
+    - id: cut.sideboob
+      zh: 露侧乳
+      ja: 横乳
+      en: sideboob
+      visual_cues:
+      - 袖窿深开
+      - 侧面可见胸部外缘轮廓
+    - id: cut.underboob
+      zh: 露下乳
+      ja: 下乳
+      en: underboob
+      visual_cues:
+      - 上衣下摆短于胸下线
+      - 强调抬手或挺胸时的立体阴影
+    - id: cut.halterneck
+      zh: 挂脖
+      ja: ホルターネック
+      en: halterneck
+      visual_cues:
+      - 颈后系带承重
+      - 肩头与锁骨完全暴露
+    - id: cut.strapless
+      zh: 抹胸/无肩带
+      ja: チューブトップ
+      en: strapless
+      visual_cues:
+      - 依靠上缘松紧或鱼骨支撑
+      - 易呈现轻微勒痕
+    - id: cut.crotchless
+      zh: 开裆/功能性开口
+      ja: 穴あき / オープンクロッチ
+      en: crotchless
+      visual_cues:
+      - 底部预留开口或系带分片
+    - id: cut.front_zip
+      zh: 前拉链
+      ja: 前ファスナー
+      en: front_zipper
+      visual_cues:
+      - 躯干中线金属/塑胶拉链
+      - 可控制露出进度
+    - id: cut.o_ring
+      zh: 金属圆环连接
+      ja: Oリング
+      en: o-ring
+      visual_cues:
+      - 布片在胸中/腰侧通过金属环衔接
+      - 产生放射状褶皱
   material:
     zh: 材质与光影物理
     items:
-      - id: mat.pvc
-        zh: 漆皮/PVC
-        ja: エナメル
-        en: vinyl
-        aliases: ["亮面皮", "漆皮"]
-        visual_cues: ["高对比硬边高光", "反光集中于曲率最大处", "折痕生硬锐利"]
-        synergy: ["acc.fishnets", "cut.highleg"]
-      - id: mat.latex
-        zh: 乳胶
-        ja: ラテックス / ラバー
-        en: latex
-        visual_cues: ["镜面级连续高光", "极致贴合无多余松量", "边缘轻微紧绷"]
-      - id: mat.leather
-        zh: 哑光皮革
-        ja: レザー
-        en: leather
-        visual_cues: ["柔和低频高光", "厚度明显", "常配合金属扣件与铆钉"]
-      - id: mat.satin
-        zh: 缎面/丝绸
-        ja: サテン / シルク
-        en: satin
-        visual_cues: ["丝滑流动渐变高光", "轻薄垂坠", "易形成密集细褶"]
-      - id: mat.sheer
-        zh: 薄纱/透视
-        ja: シースルー
-        en: see-through
-        aliases: ["透肉", "欧根纱", "雪纺"]
-        visual_cues: ["叠加处不透明度高", "边缘半透呈现肤色透出"]
-      - id: mat.lace
-        zh: 蕾丝
-        ja: レース
-        en: lace
-        visual_cues: ["规律花卉/藤蔓镂空边缘", "常用于领口/袖口/底裤饰边"]
-      - id: mat.ribbed_knit
-        zh: 粗针织/毛衣
-        ja: リブニット
-        en: ribbed_knit
-        visual_cues: ["纵向罗纹起伏", "拉伸处纹理变宽且微透", "毛茸边缘感"]
-      - id: mat.fishnet
-        zh: 网眼织物
-        ja: 網
-        en: fishnet
-        visual_cues: ["菱形网格随身体曲面拉伸畸变", "易产生勒肉微凹"]
-
+    - id: mat.pvc
+      zh: 漆皮/PVC
+      ja: エナメル
+      en: vinyl
+      aliases:
+      - 亮面皮
+      - 漆皮
+      visual_cues:
+      - 高对比硬边高光
+      - 反光集中于曲率最大处
+      - 折痕生硬锐利
+      synergy:
+      - acc.fishnets
+      - cut.highleg
+    - id: mat.latex
+      zh: 乳胶
+      ja: ラテックス / ラバー
+      en: latex
+      visual_cues:
+      - 镜面级连续高光
+      - 极致贴合无多余松量
+      - 边缘轻微紧绷
+    - id: mat.leather
+      zh: 哑光皮革
+      ja: レザー
+      en: leather
+      visual_cues:
+      - 柔和低频高光
+      - 厚度明显
+      - 常配合金属扣件与铆钉
+    - id: mat.satin
+      zh: 缎面/丝绸
+      ja: サテン / シルク
+      en: satin
+      visual_cues:
+      - 丝滑流动渐变高光
+      - 轻薄垂坠
+      - 易形成密集细褶
+    - id: mat.sheer
+      zh: 薄纱/透视
+      ja: シースルー
+      en: see-through
+      aliases:
+      - 透肉
+      - 欧根纱
+      - 雪纺
+      visual_cues:
+      - 叠加处不透明度高
+      - 边缘半透呈现肤色透出
+    - id: mat.lace
+      zh: 蕾丝
+      ja: レース
+      en: lace
+      visual_cues:
+      - 规律花卉/藤蔓镂空边缘
+      - 常用于领口/袖口/底裤饰边
+    - id: mat.ribbed_knit
+      zh: 粗针织/毛衣
+      ja: リブニット
+      en: ribbed_knit
+      visual_cues:
+      - 纵向罗纹起伏
+      - 拉伸处纹理变宽且微透
+      - 毛茸边缘感
+    - id: mat.fishnet
+      zh: 网眼织物
+      ja: 網
+      en: fishnet
+      visual_cues:
+      - 菱形网格随身体曲面拉伸畸变
+      - 易产生勒肉微凹
   accessory:
     zh: 核心配件系统
     items:
-      - id: acc.bunny_ears
-        zh: 兔耳发箍
-        ja: ウサ耳
-        en: bunny_ears
-      - id: acc.bowtie
-        zh: 领结/领圈
-        ja: 蝶ネクタイ
-        en: bowtie
-      - id: acc.wrist_cuffs
-        zh: 假袖口
-        ja: カフス
-        en: wrist_cuffs
-      - id: acc.garter
-        zh: 吊袜带
-        ja: ガーターベルト
-        en: garter_belt
-        visual_cues: ["腰带延伸竖带至袜口扣夹", "大腿处勒出轻微肉感"]
-      - id: acc.thighhighs
-        zh: 过膝袜
-        ja: ニーソックス
-        en: thighhighs
-      - id: acc.fishnets
-        zh: 渔网袜
-        ja: 網タイツ
-        en: fishnet_stockings
-      - id: acc.pantyhose
-        zh: 连裤袜
-        ja: パンスト
-        en: pantyhose
-      - id: acc.choker
-        zh: 项圈/Choker
-        ja: チョーカー
-        en: choker
-      - id: acc.bell
-        zh: 铃铛
-        ja: 鈴
-        en: bell
-      - id: acc.opera_gloves
-        zh: 过肘长手套
-        ja: オペラグローブ
-        en: opera_gloves
-      - id: acc.thigh_boots
-        zh: 过膝长靴
-        ja: サイハイブーツ
-        en: thigh_boots
-      - id: acc.harness
-        zh: 皮革绑带
-        ja: ハーネス
-        en: body_harness
-
+    - id: acc.bunny_ears
+      zh: 兔耳发箍
+      ja: ウサ耳
+      en: bunny_ears
+    - id: acc.bowtie
+      zh: 领结/领圈
+      ja: 蝶ネクタイ
+      en: bowtie
+    - id: acc.wrist_cuffs
+      zh: 假袖口
+      ja: カフス
+      en: wrist_cuffs
+    - id: acc.garter
+      zh: 吊袜带
+      ja: ガーターベルト
+      en: garter_belt
+      visual_cues:
+      - 腰带延伸竖带至袜口扣夹
+      - 大腿处勒出轻微肉感
+    - id: acc.thighhighs
+      zh: 过膝袜
+      ja: ニーソックス
+      en: thighhighs
+    - id: acc.fishnets
+      zh: 渔网袜
+      ja: 網タイツ
+      en: fishnet_stockings
+    - id: acc.pantyhose
+      zh: 连裤袜
+      ja: パンスト
+      en: pantyhose
+    - id: acc.choker
+      zh: 项圈/Choker
+      ja: チョーカー
+      en: choker
+    - id: acc.bell
+      zh: 铃铛
+      ja: 鈴
+      en: bell
+    - id: acc.opera_gloves
+      zh: 过肘长手套
+      ja: オペラグローブ
+      en: opera_gloves
+    - id: acc.thigh_boots
+      zh: 过膝长靴
+      ja: サイハイブーツ
+      en: thigh_boots
+    - id: acc.harness
+      zh: 皮革绑带
+      ja: ハーネス
+      en: body_harness
   state:
     zh: 动态着装状态
     items:
-      - id: st.intact
-        zh: 完好/标准穿着
-        en: intact
-      - id: st.disheveled
-        zh: 凌乱/半脱
-        ja: 着崩れ
-        en: disheveled
-      - id: st.unzipped
-        zh: 拉链拉开
-        en: unzipped
-      - id: st.torn
-        zh: 破损/撕裂
-        ja: 破れ
-        en: torn_clothes
-      - id: st.wet
-        zh: 湿透贴身
-        ja: 濡れ透け
-        en: wet_clothes
-
-
-structure_version: "1.0.0"
-migrations_version: "1.0.0"
-
-# Canonical structure facets split from the legacy dimensions.cut namespace.
-# Keep dimensions.cut intact for backward compatibility.
+    - id: st.intact
+      zh: 完好/标准穿着
+      en: intact
+    - id: st.disheveled
+      zh: 凌乱/半脱
+      ja: 着崩れ
+      en: disheveled
+    - id: st.unzipped
+      zh: 拉链拉开
+      en: unzipped
+    - id: st.torn
+      zh: 破损/撕裂
+      ja: 破れ
+      en: torn_clothes
+    - id: st.wet
+      zh: 湿透贴身
+      ja: 濡れ透け
+      en: wet_clothes
+structure_version: 1.0.0
+migrations_version: 1.0.0
 structure_dimensions:
   silhouette:
     zh: 轮廓与穿着构型
@@ -221,94 +264,258 @@ structure_dimensions:
     field: tags_silhouette
     prefix: sil.
     items:
-      - id: sil.highleg
-        zh: 高开叉轮廓
-        ja: ハイレグライン
-        en: high-leg cut
-        description: 裤脚线高于胯骨，改变腿口与髋部外轮廓。
-        visual_cues: [裤脚线高于胯骨, 腿口向腰侧上扬]
-      - id: sil.halterneck
-        zh: 挂脖构型
-        ja: ホルターネック
-        en: halter neckline
-        description: 肩带绕颈或在颈后固定，肩部与锁骨区域开放。
-        visual_cues: [肩带向颈后汇合, 颈后承担上身固定]
-      - id: sil.strapless
-        zh: 无肩带构型
-        ja: ストラップレス
-        en: strapless construction
-        description: 上身没有肩带，主要由上缘、内衬或结构支撑固定。
-        visual_cues: [肩部无承重肩带, 上缘横向环绕躯干]
+    - id: sil.highleg
+      zh: 高开叉轮廓
+      ja: ハイレグライン
+      en: high-leg cut
+      description: 裤脚线高于胯骨，改变腿口与髋部外轮廓。
+      visual_cues:
+      - 裤脚线高于胯骨
+      - 腿口向腰侧上扬
+    - id: sil.halterneck
+      zh: 挂脖构型
+      ja: ホルターネック
+      en: halter neckline
+      description: 肩带绕颈或在颈后固定，肩部与锁骨区域开放。
+      visual_cues:
+      - 肩带向颈后汇合
+      - 颈后承担上身固定
+    - id: sil.strapless
+      zh: 无肩带构型
+      ja: ストラップレス
+      en: strapless construction
+      description: 上身没有肩带，主要由上缘、内衬或结构支撑固定。
+      visual_cues:
+      - 肩部无承重肩带
+      - 上缘横向环绕躯干
   opening:
     zh: 开口与镂空
     en: Openings & Cut-outs
     field: tags_opening
     prefix: opening.
     items:
-      - id: opening.keyhole
-        zh: 钥匙孔镂空
-        ja: キーホールカットアウト
-        en: keyhole cut-out
-        description: 由衣料围合、边界相对明确的局部开口。
-        visual_cues: [领口或胸前局部开洞, 开口边缘由衣料包围]
-      - id: opening.backless
-        zh: 露背开口
-        ja: バックレス
-        en: open-back
-        description: 背部大面积不覆盖，形成连续的背部负空间。
-        visual_cues: [肩胛骨至腰部区域大面积裸露, 由侧缝或系带维持衣身]
-      - id: opening.sideboob
-        zh: 侧向胸部开口
-        ja: サイドカットアウト
-        en: side-bust opening
-        description: 侧胸区域因袖窿或侧片裁切而开放。
-        visual_cues: [侧胸外缘可见, 袖窿或侧片向下延伸]
-      - id: opening.underboob
-        zh: 下缘胸部开口
-        ja: アンダーバストカット
-        en: under-bust opening
-        description: 上衣下缘位于胸下线以上或留下明确的下胸开口。
-        visual_cues: [下胸区域可见, 上衣下缘高于胸下线]
-      - id: opening.crotchless
-        zh: 裆部功能性开口
-        ja: クロッチレス
-        en: crotch opening
-        description: 裆部结构留有开口或由分片、系带形成间隙。
-        visual_cues: [裆部未由连续布片覆盖, 分片或系带形成开口]
+    - id: opening.keyhole
+      zh: 钥匙孔镂空
+      ja: キーホールカットアウト
+      en: keyhole cut-out
+      description: 由衣料围合、边界相对明确的局部开口。
+      visual_cues:
+      - 领口或胸前局部开洞
+      - 开口边缘由衣料包围
+    - id: opening.backless
+      zh: 露背开口
+      ja: バックレス
+      en: open-back
+      description: 背部大面积不覆盖，形成连续的背部负空间。
+      visual_cues:
+      - 肩胛骨至腰部区域大面积裸露
+      - 由侧缝或系带维持衣身
+    - id: opening.sideboob
+      zh: 侧向胸部开口
+      ja: サイドカットアウト
+      en: side-bust opening
+      description: 侧胸区域因袖窿或侧片裁切而开放。
+      visual_cues:
+      - 侧胸外缘可见
+      - 袖窿或侧片向下延伸
+    - id: opening.underboob
+      zh: 下缘胸部开口
+      ja: アンダーバストカット
+      en: under-bust opening
+      description: 上衣下缘位于胸下线以上或留下明确的下胸开口。
+      visual_cues:
+      - 下胸区域可见
+      - 上衣下缘高于胸下线
+    - id: opening.crotchless
+      zh: 裆部功能性开口
+      ja: クロッチレス
+      en: crotch opening
+      description: 裆部结构留有开口或由分片、系带形成间隙。
+      visual_cues:
+      - 裆部未由连续布片覆盖
+      - 分片或系带形成开口
   closure:
     zh: 闭合与固定
     en: Closures & Fastening
     field: tags_closure
     prefix: closure.
     items:
-      - id: closure.front_zip
-        zh: 前中拉链
-        ja: フロントファスナー
-        en: center-front zipper
-        description: 位于前中线、用于穿脱或调节开合程度的拉链。
-        visual_cues: [前中线可见拉链齿或拉头, 拉链两侧布边相接]
+    - id: closure.front_zip
+      zh: 前中拉链
+      ja: フロントファスナー
+      en: center-front zipper
+      description: 位于前中线、用于穿脱或调节开合程度的拉链。
+      visual_cues:
+      - 前中线可见拉链齿或拉头
+      - 拉链两侧布边相接
   connection:
     zh: 连接与五金
     en: Connections & Hardware
     field: tags_connection
     prefix: connection.
     items:
-      - id: connection.o_ring
-        zh: O形金属环连接
-        ja: Oリング接続
-        en: O-ring connector
-        description: 通过金属圆环连接两片或多片衣料、织带或绳带。
-        visual_cues: [圆环作为连接节点, 多条布片或织带在环处汇合]
-
-# Required compatibility map: every legacy cut tag must have a canonical target.
+    - id: connection.o_ring
+      zh: O形金属环连接
+      ja: Oリング接続
+      en: O-ring connector
+      description: 通过金属圆环连接两片或多片衣料、织带或绳带。
+      visual_cues:
+      - 圆环作为连接节点
+      - 多条布片或织带在环处汇合
 legacy_cut_migrations:
-  cut.highleg: {field: tags_silhouette, id: sil.highleg}
-  cut.keyhole: {field: tags_opening, id: opening.keyhole}
-  cut.backless: {field: tags_opening, id: opening.backless}
-  cut.sideboob: {field: tags_opening, id: opening.sideboob}
-  cut.underboob: {field: tags_opening, id: opening.underboob}
-  cut.halterneck: {field: tags_silhouette, id: sil.halterneck}
-  cut.strapless: {field: tags_silhouette, id: sil.strapless}
-  cut.crotchless: {field: tags_opening, id: opening.crotchless}
-  cut.front_zip: {field: tags_closure, id: closure.front_zip}
-  cut.o_ring: {field: tags_connection, id: connection.o_ring}
+  cut.highleg:
+    field: tags_silhouette
+    id: sil.highleg
+  cut.keyhole:
+    field: tags_opening
+    id: opening.keyhole
+  cut.backless:
+    field: tags_opening
+    id: opening.backless
+  cut.sideboob:
+    field: tags_opening
+    id: opening.sideboob
+  cut.underboob:
+    field: tags_opening
+    id: opening.underboob
+  cut.halterneck:
+    field: tags_silhouette
+    id: sil.halterneck
+  cut.strapless:
+    field: tags_silhouette
+    id: sil.strapless
+  cut.crotchless:
+    field: tags_opening
+    id: opening.crotchless
+  cut.front_zip:
+    field: tags_closure
+    id: closure.front_zip
+  cut.o_ring:
+    field: tags_connection
+    id: connection.o_ring
+governance:
+  version: 1.0.0
+  lifecycle:
+    default_status: active
+    overrides: {}
+  aliases:
+  - term: 高腿剪裁
+    locale: zh-Hans
+    target: sil.highleg
+  - term: 高腿口
+    locale: zh-Hans
+    target: sil.highleg
+  - term: high leg cut
+    locale: en
+    target: sil.highleg
+  - term: ハイレグ
+    locale: ja
+    target: sil.highleg
+  - term: 颈后挂带
+    locale: zh-Hans
+    target: sil.halterneck
+  - term: halter neckline
+    locale: en
+    target: sil.halterneck
+  - term: 抹胸式
+    locale: zh-Hans
+    target: sil.strapless
+  - term: 无肩带上身
+    locale: zh-Hans
+    target: sil.strapless
+  - term: 领口钥匙孔
+    locale: zh-Hans
+    target: opening.keyhole
+  - term: keyhole cutout
+    locale: en
+    target: opening.keyhole
+  - term: 大露背
+    locale: zh-Hans
+    target: opening.backless
+  - term: open back
+    locale: en
+    target: opening.backless
+  - term: 侧胸镂空
+    locale: zh-Hans
+    target: opening.sideboob
+  - term: 下胸镂空
+    locale: zh-Hans
+    target: opening.underboob
+  - term: 裆部镂空
+    locale: zh-Hans
+    target: opening.crotchless
+  - term: 前中拉链
+    locale: zh-Hans
+    target: closure.front_zip
+  - term: center front zipper
+    locale: en
+    target: closure.front_zip
+  - term: O形环
+    locale: zh-Hans
+    target: connection.o_ring
+  - term: 金属圆环连接
+    locale: zh-Hans
+    target: connection.o_ring
+  - term: 奶牛纹
+    locale: zh-Hans
+    target: theme.cow_print
+  - term: 奶牛斑纹
+    locale: zh-Hans
+    target: theme.cow_print
+  - term: bovine print
+    locale: en
+    target: theme.cow_print
+  - term: 动物纹样
+    locale: zh-Hans
+    target: theme.animal_motif
+  - term: 女仆装
+    locale: zh-Hans
+    target: theme.maid
+  - term: 护士服
+    locale: zh-Hans
+    target: theme.medical_uniform
+  - term: 网眼织物
+    locale: zh-Hans
+    target: mat.fishnet
+  - term: 乳胶面料
+    locale: zh-Hans
+    target: mat.latex
+  - term: 针织衫
+    locale: zh-Hans
+    target: form.sweater
+  - term: 连身紧身衣
+    locale: zh-Hans
+    target: form.bodysuit
+  - term: 泳池海滩穿搭
+    locale: zh-Hans
+    target: context.swimwear
+  - term: 高开叉
+    locale: zh-Hans
+    target: sil.highleg
+  - term: 挂脖
+    locale: zh-Hans
+    target: sil.halterneck
+  - term: 抹胸
+    locale: zh-Hans
+    target: sil.strapless
+  - term: 钥匙孔镂空
+    locale: zh-Hans
+    target: opening.keyhole
+  - term: 露背
+    locale: zh-Hans
+    target: opening.backless
+  - term: 侧胸开口
+    locale: zh-Hans
+    target: opening.sideboob
+  - term: 下胸开口
+    locale: zh-Hans
+    target: opening.underboob
+  - term: 开裆
+    locale: zh-Hans
+    target: opening.crotchless
+  - term: 前拉链
+    locale: zh-Hans
+    target: closure.front_zip
+  - term: O形环连接
+    locale: zh-Hans
+    target: connection.o_ring
