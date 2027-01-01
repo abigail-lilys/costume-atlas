@@ -14,9 +14,10 @@
 
 ```bash
 python3 scripts/validate.py
-python3 scripts/build_index.py
+python3 scripts/build_index.py  # 内部会再次执行校验；失败时不会覆盖旧索引
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
+python3 -m unittest discover -s tests -v
 ```
 
 本地浏览器打开 `web/index.html` 即可查看图鉴。AI/RAG 工作流可读取 `dist/atlas_ai.json`；配图状态可读取 `dist/asset_manifest.json`。
@@ -26,6 +27,7 @@ python3 scripts/build_asset_manifest.py
 - `AGENTS.md`：AI/自动化协作约定
 - `docs/ASSET_PRODUCTION_SPEC.md`：配图制作与质量验收规范
 - `docs/PROJECT_STATUS.md`：当前项目进度与后续工作
+- `docs/P0_FIXES.md`：Stage03 P0 修复记录与验证结果
 - `schemas/entry.schema.json`：词条字段规范
 - `schemas/tags.yaml`：分类与标签唯一来源
 

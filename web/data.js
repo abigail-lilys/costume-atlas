@@ -1,6 +1,6 @@
 window.ATLAS_DATA = {
   "schema_version": "2.0.0",
-  "generated_at": "2027-01-01T16:39:42.529272+00:00",
+  "generated_at": "2027-01-01T17:21:07.767042+00:00",
   "total_entries": 22,
   "entries": [
     {
@@ -56,7 +56,7 @@ window.ATLAS_DATA = {
       "summary": "高开叉抹胸连体紧身衣搭配标志性兔耳、领结、假袖口与网袜，最具辨识度的经典符号。",
       "source_file": "data/01-animal/ANI-01-classic-bunny.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n紧身抹胸连体衣（Leotard）塑造倒三角腰臀比；颈部领结与腕部假袖口建立礼服感锚点。\n\n## 2. 视觉与绘制要点\n漆皮或缎面的强高光集中于胸腹与髋骨曲率处；渔网袜菱形网格在大腿曲面产生拉伸。",
-      "search_blob": "ani-01 经典兔女郎 バニーガール classic bunny girl 兔女郎 赌场兔女郎 playboy_bunny bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 高开叉抹胸连体紧身衣搭配标志性兔耳、领结、假袖口与网袜，最具辨识度的经典符号。"
+      "search_blob": "ani-01 经典兔女郎 バニーガール classic bunny girl ani 招牌看板娘 兔女郎 赌场兔女郎 playboy_bunny bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 高开叉抹胸连体紧身衣搭配标志性兔耳、领结、假袖口与网袜，最具辨识度的经典符号。 cut.highleg cut.strapless cut.backless mat.pvc mat.satin acc.bunny_ears acc.bowtie acc.wrist_cuffs acc.fishnets st.intact"
     },
     {
       "id": "ANI-02",
@@ -112,7 +112,7 @@ window.ATLAS_DATA = {
       "summary": "对经典兔女郎“遮挡区域”做拓扑反转，保留全部标志性符号配饰，以极简遮挡制造强烈的视觉反差。",
       "source_file": "data/01-animal/ANI-02-reverse-bunny.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n- **保留符号（识别锚点）**：兔耳发箍、立领领结、纽扣假袖口、圆球兔尾、网袜/过膝袜。\n- **反转区域**：传统紧身抹胸连体衣覆盖躯干；逆兔女郎将躯干改为全裸或极细连体绑带，仅在关键部位保留小面积几何贴片或细带。\n\n## 2. 视觉与绘制要点\n- **材质对比**：光面漆皮配饰/高跟鞋的**硬边高光** 与 皮肤的**柔和次表面阴影**形成强烈对比。\n- **符号密度**：虽然躯干布料极少，但颈部（领结）、腕部（袖口）、腿部（网袜）的装饰密度反而更高，视觉重心会自然被引导至面部与躯干中轴线。\n\n## 3. 常见变体矩阵\n| 变体名 | 关键改动 | 推荐追加标签 |\n| :--- | :--- | :--- |\n| 吊带绑带版 | 增加皮质/缎带斜跨躯干 | `acc.harness`, `mat.leather` |\n| 湿润/半脱版 | 领结歪斜、网袜破洞 | `st.disheveled`, `st.torn` |\n| 蕾丝柔化版 | 漆皮替换为蕾丝与薄纱 | `mat.lace`, `mat.sheer` |",
-      "search_blob": "ani-02 逆兔女郎 逆バニー reverse bunny suit 反转兔女郎 镂空兔女郎 reverse_bunny_suit bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 对经典兔女郎“遮挡区域”做拓扑反转，保留全部标志性符号配饰，以极简遮挡制造强烈的视觉反差。"
+      "search_blob": "ani-02 逆兔女郎 逆バニー reverse bunny suit ani 兔女郎衍生变体 反转兔女郎 镂空兔女郎 reverse_bunny_suit bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 对经典兔女郎“遮挡区域”做拓扑反转，保留全部标志性符号配饰，以极简遮挡制造强烈的视觉反差。 cut.highleg cut.backless cut.strapless cut.sideboob mat.pvc mat.fishnet acc.bunny_ears acc.bowtie acc.wrist_cuffs acc.fishnets st.intact"
     },
     {
       "id": "ANI-03",
@@ -161,7 +161,7 @@ window.ATLAS_DATA = {
       "summary": "黑白不规则乳牛斑纹搭配项圈铃铛，常见于主题活动或丰满体型角色造型。",
       "source_file": "data/01-animal/ANI-03-cow-print-bikini.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n三角比基尼结合挂脖细带；颈部金属铃铛项圈强化主题辨识度。\n\n## 2. 视觉与绘制要点\n不规则黑斑随身体曲面起伏产生透视压缩，能直观强化立体体积感。",
-      "search_blob": "ani-03 奶牛比基尼 牛柄ビキニ cow print bikini 乳牛纹泳装 cow_print bikini cow_ears bell choker cow_horns 黑白不规则乳牛斑纹搭配项圈铃铛，常见于主题活动或丰满体型角色造型。"
+      "search_blob": "ani-03 奶牛比基尼 牛柄ビキニ cow print bikini ani 花纹主题比基尼 乳牛纹泳装 cow_print bikini cow_ears bell choker cow_horns 黑白不规则乳牛斑纹搭配项圈铃铛，常见于主题活动或丰满体型角色造型。 cut.halterneck cut.highleg mat.satin acc.choker acc.bell st.intact"
     },
     {
       "id": "UNI-01",
@@ -214,7 +214,7 @@ window.ATLAS_DATA = {
       "summary": "在黑白女仆符号基础上缩短裙长并融入蕾丝、透视围裙与吊袜带的轻量情趣改款。",
       "source_file": "data/02-uniform/UNI-01-french-maid.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n喀秋莎蕾丝头饰、荷叶边围裙、高腰短裙与吊袜带过膝袜构成完整层次。\n\n## 2. 视觉与绘制要点\n多层蕾丝边缘形成繁复剪影，与大腿光滑皮肤及吊袜带勒痕形成松紧对比。",
-      "search_blob": "uni-01 法式情趣女仆 フレンチメイド french maid 短裙女仆 蕾丝女仆 french_maid maid_headdress apron garter_belt thighhighs 在黑白女仆符号基础上缩短裙长并融入蕾丝、透视围裙与吊袜带的轻量情趣改款。"
+      "search_blob": "uni-01 法式情趣女仆 フレンチメイド french maid uni 女仆变体 短裙女仆 蕾丝女仆 french_maid maid_headdress apron garter_belt thighhighs 在黑白女仆符号基础上缩短裙长并融入蕾丝、透视围裙与吊袜带的轻量情趣改款。 cut.backless cut.keyhole mat.lace mat.sheer mat.satin acc.garter acc.thighhighs acc.choker st.intact"
     },
     {
       "id": "UNI-02",
@@ -260,7 +260,7 @@ window.ATLAS_DATA = {
       "summary": "仅穿戴单层围裙而无内搭，依靠侧面与背面的系带结构营造留白张力。",
       "source_file": "data/02-uniform/UNI-02-naked-apron.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n颈后与腰后蝴蝶结系带是唯一支撑点，侧面大面积敞开。\n\n## 2. 视觉与绘制要点\n45° 侧视图与背面系带视角表现力最强，布料随站姿自然垂坠遮挡。",
-      "search_blob": "uni-02 裸体围裙 裸エプロン naked apron 仅围裙 naked_apron frilled_apron backless sideboob 仅穿戴单层围裙而无内搭，依靠侧面与背面的系带结构营造留白张力。"
+      "search_blob": "uni-02 裸体围裙 裸エプロン naked apron uni 居家幻想 仅围裙 naked_apron frilled_apron backless sideboob 仅穿戴单层围裙而无内搭，依靠侧面与背面的系带结构营造留白张力。 cut.backless cut.sideboob cut.halterneck mat.lace st.intact"
     },
     {
       "id": "UNI-03",
@@ -310,7 +310,7 @@ window.ATLAS_DATA = {
       "summary": "贴身前拉链或前排扣短裙，强调洁净职业符号与局部拉开时的反差。",
       "source_file": "data/02-uniform/UNI-03-nurse-uniform.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n护士帽十字徽章、收腰修身裙身、白丝吊带袜构成标准三件套。\n\n## 2. 视觉与绘制要点\n纯白面料上柔和灰蓝阴影是塑形关键，前拉链开口形成纵向视觉引导。",
-      "search_blob": "uni-03 情趣护士服 ナース服 nurse uniform 修身护士装 nurse nurse_cap front_zipper white_thighhighs garter_belt 贴身前拉链或前排扣短裙，强调洁净职业符号与局部拉开时的反差。"
+      "search_blob": "uni-03 情趣护士服 ナース服 nurse uniform uni 医疗职业改编 修身护士装 nurse nurse_cap front_zipper white_thighhighs garter_belt 贴身前拉链或前排扣短裙，强调洁净职业符号与局部拉开时的反差。 cut.front_zip cut.highleg mat.pvc mat.satin acc.garter acc.thighhighs st.unzipped"
     },
     {
       "id": "UNI-04",
@@ -364,7 +364,7 @@ window.ATLAS_DATA = {
       "summary": "保留头纱与十字架等庄重宗教元素，通过胸口镂空与高开叉长袍制造禁欲反差。",
       "source_file": "data/02-uniform/UNI-04-nun-outfit.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n黑白头纱（Veil）、领部白围领与胸前金属十字吊坠是不可缺失的识别锚点。\n\n## 2. 视觉与绘制要点\n大面积沉重黑色与局部高亮度肌肤、金色金属配饰形成强烈明暗对比。",
-      "search_blob": "uni-04 魔改修女服 シスター / 修道女 altered nun habit 高开叉修女 镂空修女 nun habit cross high_slit keyhole_cutout black_pantyhose 保留头纱与十字架等庄重宗教元素，通过胸口镂空与高开叉长袍制造禁欲反差。"
+      "search_blob": "uni-04 魔改修女服 シスター / 修道女 altered nun habit uni 宗教符号反差 高开叉修女 镂空修女 nun habit cross high_slit keyhole_cutout black_pantyhose 保留头纱与十字架等庄重宗教元素，通过胸口镂空与高开叉长袍制造禁欲反差。 cut.keyhole cut.highleg cut.sideboob mat.sheer mat.lace mat.pvc acc.choker acc.garter acc.pantyhose st.intact"
     },
     {
       "id": "UNI-05",
@@ -413,7 +413,7 @@ window.ATLAS_DATA = {
       "summary": "极度克制的日常职场装束，核心张力来自贴身剪裁、微透面料与着装凌乱状态。",
       "source_file": "data/02-uniform/UNI-05-office-lady.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n修身白衬衫、高腰包臀窄裙（Pencil Skirt）与连裤黑丝。\n\n## 2. 视觉与绘制要点\n裙摆与衬衫纽扣处的张力褶皱、黑丝边缘高光渐变是核心质感表达。",
-      "search_blob": "uni-05 ol 秘书职业装 オフィスレディ office lady 紧身套裙 黑丝秘书 office_lady pencil_skirt white_shirt black_pantyhose glasses 极度克制的日常职场装束，核心张力来自贴身剪裁、微透面料与着装凌乱状态。"
+      "search_blob": "uni-05 ol 秘书职业装 オフィスレディ office lady uni 职场反差 紧身套裙 黑丝秘书 office_lady pencil_skirt white_shirt black_pantyhose glasses 极度克制的日常职场装束，核心张力来自贴身剪裁、微透面料与着装凌乱状态。 cut.highleg mat.sheer mat.satin acc.pantyhose st.disheveled st.torn"
     },
     {
       "id": "UNI-06",
@@ -467,7 +467,7 @@ window.ATLAS_DATA = {
       "summary": "立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。",
       "source_file": "data/02-uniform/UNI-06-china-dress.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n立领斜襟盘扣固定上半身，两侧开叉高度直接决定腿部曲线暴露比例。\n\n## 2. 视觉与绘制要点\n丝绸缎面提花纹样随胸腰曲面自然流动，高开叉摆片动态极富韵律。",
-      "search_blob": "uni-06 高开叉旗袍 チャイナドレス china dress / qipao 中华风 镂空旗袍 china_dress qipao high_slit keyhole_cutout sleeveless 立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。"
+      "search_blob": "uni-06 高开叉旗袍 チャイナドレス china dress / qipao uni 东方传统改编 中华风 镂空旗袍 china_dress qipao high_slit keyhole_cutout sleeveless 立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。 cut.highleg cut.keyhole cut.halterneck cut.backless mat.satin mat.lace mat.pvc acc.thighhighs acc.opera_gloves st.intact"
     },
     {
       "id": "SWM-01",
@@ -514,7 +514,7 @@ window.ATLAS_DATA = {
       "summary": "上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。",
       "source_file": "data/03-swimwear/SWM-01-micro-bikini.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n极小三角布片配合细绳颈带、背带与胯侧系结。\n\n## 2. 视觉与绘制要点\n细绳对皮肤的轻微压痕与湿水后的局部半透是常见表现手法。",
-      "search_blob": "swm-01 微型比基尼 マイクロビキニ micro bikini 极小比基尼 micro_bikini string_bikini halterneck 上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。"
+      "search_blob": "swm-01 微型比基尼 マイクロビキニ micro bikini swm 极简泳装 极小比基尼 micro_bikini string_bikini halterneck 上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。 cut.halterneck cut.highleg mat.satin mat.pvc st.intact st.wet"
     },
     {
       "id": "SWM-02",
@@ -561,7 +561,7 @@ window.ATLAS_DATA = {
       "summary": "仅由两条自裆部向上经胸前绕肩的 V 字窄布带组成，无横向围带结构。",
       "source_file": "data/03-swimwear/SWM-02-slingshot-swimsuit.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n弹性布带依靠纵向拉伸张力贴合躯干，两侧完全无遮挡。\n\n## 2. 视觉与绘制要点\n极强的几何对称性与拉伸感，能最大化突出躯干纵向比例。",
-      "search_blob": "swm-02 弹弓泳装（v字泳装） スリングショット水着 slingshot swimsuit v字泳衣 slingshot_swimsuit highleg sideboob backless 仅由两条自裆部向上经胸前绕肩的 v 字窄布带组成，无横向围带结构。"
+      "search_blob": "swm-02 弹弓泳装（v字泳装） スリングショット水着 slingshot swimsuit swm 极简连体 v字泳衣 slingshot_swimsuit highleg sideboob backless 仅由两条自裆部向上经胸前绕肩的 v 字窄布带组成，无横向围带结构。 cut.highleg cut.sideboob cut.backless mat.pvc mat.satin st.intact st.wet"
     },
     {
       "id": "SWM-03",
@@ -610,7 +610,7 @@ window.ATLAS_DATA = {
       "summary": "胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。",
       "source_file": "data/03-swimwear/SWM-03-o-ring-bikini.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n金属圆环作为受力节点，连接多条呈放射状分散的窄布片。\n\n## 2. 视觉与绘制要点\n布料在圆环边缘形成集中放射褶皱，冷硬金属高光与温软肌肤对比鲜明。",
-      "search_blob": "swm-03 o环金属比基尼 oリングビキニ o-ring bikini 圆环泳装 o-ring_bikini o-ring bikini metal_ring 胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。"
+      "search_blob": "swm-03 o环金属比基尼 oリングビキニ o-ring bikini swm 五金结构泳装 圆环泳装 o-ring_bikini o-ring bikini metal_ring 胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。 cut.o_ring cut.halterneck cut.highleg mat.pvc mat.leather acc.choker st.intact"
     },
     {
       "id": "SWM-04",
@@ -658,7 +658,7 @@ window.ATLAS_DATA = {
       "summary": "高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。",
       "source_file": "data/03-swimwear/SWM-04-front-zip-swimsuit.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n宽肩带、高开叉腿口与沿胸骨延伸的拉链头构成核心视觉。\n\n## 2. 视觉与绘制要点\n强弹性面料呈现湿润镜面高光，拉链微拉处布料向两侧自然翻折张开。",
-      "search_blob": "swm-04 前拉链高开叉泳装 前ファスナー競泳水着 front-zip competition swimsuit 拉链竞泳 competition_swimsuit front_zipper highleg wet_clothes 高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。"
+      "search_blob": "swm-04 前拉链高开叉泳装 前ファスナー競泳水着 front-zip competition swimsuit swm 运动系变体 拉链竞泳 competition_swimsuit front_zipper highleg wet_clothes 高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。 cut.front_zip cut.highleg cut.backless mat.pvc mat.latex st.unzipped st.wet"
     },
     {
       "id": "LIN-01",
@@ -708,7 +708,7 @@ window.ATLAS_DATA = {
       "summary": "胸下高腰收褶、下摆蓬松透明的吊带短睡裙，兼具柔和氛围与若隐若现的透视感。",
       "source_file": "data/04-lingerie/LIN-01-babydoll.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n蕾丝杯面承托上部，下接半透明雪纺或网纱短摆。\n\n## 2. 视觉与绘制要点\n薄纱褶皱重叠处透明度下降形成深色层次，单层处透出肤色轮廓。",
-      "search_blob": "lin-01 娃娃装透视睡裙 ベビードール babydoll lingerie 蕾丝睡裙 babydoll see-through lace lingerie nightgown 胸下高腰收褶、下摆蓬松透明的吊带短睡裙，兼具柔和氛围与若隐若现的透视感。"
+      "search_blob": "lin-01 娃娃装透视睡裙 ベビードール babydoll lingerie lin 睡衣情趣化 蕾丝睡裙 babydoll see-through lace lingerie nightgown 胸下高腰收褶、下摆蓬松透明的吊带短睡裙，兼具柔和氛围与若隐若现的透视感。 cut.halterneck cut.backless mat.sheer mat.lace acc.garter st.intact"
     },
     {
       "id": "LIN-02",
@@ -760,7 +760,7 @@ window.ATLAS_DATA = {
       "summary": "带纵向鱼骨支撑与背部交叉绑带的紧身胸衣，配合吊袜带与长筒袜强化古典仪式感。",
       "source_file": "data/04-lingerie/LIN-02-corset-garter.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n纵向骨线收束腰围并托高胸型；下摆垂出 4~6 根吊袜扣带连接袜口。\n\n## 2. 视觉与绘制要点\n袜口与扣夹处的大腿微凹勒肉感，是同人作画中最经典的细节表现点。",
-      "search_blob": "lin-02 鱼骨束腰吊袜套装 コルセット & ガーターベルト corset & garter set 紧身胸衣套装 corset garter_belt thighhighs lace_trim lingerie 带纵向鱼骨支撑与背部交叉绑带的紧身胸衣，配合吊袜带与长筒袜强化古典仪式感。"
+      "search_blob": "lin-02 鱼骨束腰吊袜套装 コルセット & ガーターベルト corset & garter set lin 塑形内衣 紧身胸衣套装 corset garter_belt thighhighs lace_trim lingerie 带纵向鱼骨支撑与背部交叉绑带的紧身胸衣，配合吊袜带与长筒袜强化古典仪式感。 cut.strapless cut.backless mat.lace mat.satin mat.leather acc.garter acc.thighhighs acc.choker st.intact"
     },
     {
       "id": "LIN-03",
@@ -808,7 +808,7 @@ window.ATLAS_DATA = {
       "summary": "从颈肩延伸至足尖的一体式镂空网格/薄纱衣，兼具包裹感与大面积透肉视觉。",
       "source_file": "data/04-lingerie/LIN-03-bodystocking.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n无独立接缝，常在胸前或裆部预留几何开口。\n\n## 2. 视觉与绘制要点\n网格纹理跟随全身三维起伏自然缩放，能够极强地勾勒身体等高线。",
-      "search_blob": "lin-03 连体网衣/全包丝袜衣 ボディストッキング bodystocking 全身网袜 bodystocking fishnet see-through crotchless 从颈肩延伸至足尖的一体式镂空网格/薄纱衣，兼具包裹感与大面积透肉视觉。"
+      "search_blob": "lin-03 连体网衣/全包丝袜衣 ボディストッキング bodystocking lin 连体内衣 全身网袜 bodystocking fishnet see-through crotchless 从颈肩延伸至足尖的一体式镂空网格/薄纱衣，兼具包裹感与大面积透肉视觉。 cut.crotchless cut.keyhole mat.fishnet mat.sheer mat.lace st.intact st.torn"
     },
     {
       "id": "FAN-01",
@@ -861,7 +861,7 @@ window.ATLAS_DATA = {
       "summary": "恶魔角、蝠翼、心形尾搭配漆皮/乳胶紧身衣与长靴，幻想系成人同人的绝对主流。",
       "source_file": "data/05-fantasy/FAN-01-succubus-outfit.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n蝙蝠翼形抹胸边缘、收腰皮质胸衣与过膝尖跟长靴形成凌厉轮廓。\n\n## 2. 视觉与绘制要点\n大面积高反光黑紫材质配鲜红/粉紫边缘反光，轻松营造迷幻夜景氛围。",
-      "search_blob": "fan-01 经典魅魔装 サキュバス衣装 succubus outfit 恶魔装 succubus demon_horns demon_wings heart_tail latex thigh_boots 恶魔角、蝠翼、心形尾搭配漆皮/乳胶紧身衣与长靴，幻想系成人同人的绝对主流。"
+      "search_blob": "fan-01 经典魅魔装 サキュバス衣装 succubus outfit fan 魔物娘招牌 恶魔装 succubus demon_horns demon_wings heart_tail latex thigh_boots 恶魔角、蝠翼、心形尾搭配漆皮/乳胶紧身衣与长靴，幻想系成人同人的绝对主流。 cut.highleg cut.strapless cut.keyhole mat.latex mat.pvc mat.leather acc.choker acc.opera_gloves acc.thigh_boots st.intact"
     },
     {
       "id": "FAN-02",
@@ -911,7 +911,7 @@ window.ATLAS_DATA = {
       "summary": "全包裹零冗余紧身衣，虽露出度低，却通过分区线条与极致光泽强化人体曲线。",
       "source_file": "data/05-fantasy/FAN-02-plugsuit.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n肩部装甲饰件、流线型拼色分割与脊椎/前胸拉链结构。\n\n## 2. 视觉与绘制要点\n全包材质的镜面高光条带沿着肌肉走向自然延伸，雕塑感极强。",
-      "search_blob": "fan-02 科幻紧身战斗服 プラグスーツ / ボディスーツ sci-fi plugsuit / catsuit 驾驶服 科幻紧身衣 plugsuit bodysuit shiny_clothes skintight front_zipper 全包裹零冗余紧身衣，虽露出度低，却通过分区线条与极致光泽强化人体曲线。"
+      "search_blob": "fan-02 科幻紧身战斗服 プラグスーツ / ボディスーツ sci-fi plugsuit / catsuit fan 科幻机能风 驾驶服 科幻紧身衣 plugsuit bodysuit shiny_clothes skintight front_zipper 全包裹零冗余紧身衣，虽露出度低，却通过分区线条与极致光泽强化人体曲线。 cut.front_zip mat.latex mat.pvc acc.thigh_boots st.intact st.unzipped"
     },
     {
       "id": "BND-01",
@@ -961,7 +961,7 @@ window.ATLAS_DATA = {
       "summary": "由纵横交错的窄皮革带与金属环扣构成的几何框架，可外搭于衬衫/内衣或直接穿戴。",
       "source_file": "data/06-bondage/BND-01-body-harness.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n胸围横带、肩部斜带、腰胯环带通过金属 O 环/日字扣联动。\n\n## 2. 视觉与绘制要点\n硬质黑带切割柔和曲线，同时带出清晰的勒压凹凸与五金星点反光。",
-      "search_blob": "bnd-01 皮革绑带拘束具 ボディハーネス body harness 皮带束缚 绑带内衣 body_harness leather_straps o-ring choker bondage_outfit 由纵横交错的窄皮革带与金属环扣构成的几何框架，可外搭于衬衫/内衣或直接穿戴。"
+      "search_blob": "bnd-01 皮革绑带拘束具 ボディハーネス body harness bnd 亚文化配饰 皮带束缚 绑带内衣 body_harness leather_straps o-ring choker bondage_outfit 由纵横交错的窄皮革带与金属环扣构成的几何框架，可外搭于衬衫/内衣或直接穿戴。 cut.o_ring mat.leather mat.pvc acc.harness acc.choker acc.thigh_boots st.intact"
     },
     {
       "id": "BND-02",
@@ -1012,7 +1012,7 @@ window.ATLAS_DATA = {
       "summary": "以镜面级高反光与极度贴合为特征的乳胶连体衣，核心美学聚焦于光影与材质包裹。",
       "source_file": "data/06-bondage/BND-02-latex-catsuit.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n一体剪裁几乎无褶皱，仅在关节弯曲处出现锐利紧凑的短折痕。\n\n## 2. 视觉与绘制要点\n大面积连续强高光与纯黑暗部交替，几乎可用金属/玻璃的菲涅尔反射思路刻画。",
-      "search_blob": "bnd-02 全包乳胶衣 ラテックススーツ latex catsuit 胶衣 橡胶紧身衣 latex catsuit shiny_clothes skintight full_body 以镜面级高反光与极度贴合为特征的乳胶连体衣，核心美学聚焦于光影与材质包裹。"
+      "search_blob": "bnd-02 全包乳胶衣 ラテックススーツ latex catsuit bnd 材质癖好核心 胶衣 橡胶紧身衣 latex catsuit shiny_clothes skintight full_body 以镜面级高反光与极度贴合为特征的乳胶连体衣，核心美学聚焦于光影与材质包裹。 cut.front_zip cut.crotchless mat.latex acc.opera_gloves acc.thigh_boots st.intact st.unzipped"
     },
     {
       "id": "TRD-01",
@@ -1061,7 +1061,7 @@ window.ATLAS_DATA = {
       "summary": "无袖高领粗针织结构，正面保守温暖而背面与侧乳大面积暴露的经典网络流行款。",
       "source_file": "data/07-trend/TRD-01-virgin-killer-sweater.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n高领仅连接前片长条织面，背部依靠腰臀以下环形罗纹固定。\n\n## 2. 视觉与绘制要点\n粗针织罗纹在胸部曲面被拉伸变宽，温暖毛茸质感与大面积裸露反差极强。",
-      "search_blob": "trd-01 童贞杀手毛衣 童貞を殺すセーター virgin killer sweater 露背高领毛衣 virgin_killer_sweater backless sideboob ribbed_sweater sleeveless_turtleneck 无袖高领粗针织结构，正面保守温暖而背面与侧乳大面积暴露的经典网络流行款。"
+      "search_blob": "trd-01 童贞杀手毛衣 童貞を殺すセーター virgin killer sweater trd 网红针织梗 露背高领毛衣 virgin_killer_sweater backless sideboob ribbed_sweater sleeveless_turtleneck 无袖高领粗针织结构，正面保守温暖而背面与侧乳大面积暴露的经典网络流行款。 cut.backless cut.sideboob cut.halterneck mat.ribbed_knit acc.thighhighs st.intact"
     },
     {
       "id": "TRD-02",
@@ -1109,7 +1109,7 @@ window.ATLAS_DATA = {
       "summary": "常规日常高领紧身毛衣仅在胸前开出钥匙孔、水滴或心形镂空，集中强化聚拢视觉。",
       "source_file": "data/07-trend/TRD-02-keyhole-turtleneck.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n高领与长袖完整包裹手臂与脖颈，全衣唯一开口聚焦于胸中。\n\n## 2. 视觉与绘制要点\n纵向针织条纹围绕开口向两侧弧形绕开，强化立体膨出感。",
-      "search_blob": "trd-02 胸前开洞高领毛衣 穴あきタートルネック keyhole turtleneck sweater 开胸毛衣 心形开洞毛衣 keyhole_cutout turtleneck_sweater ribbed_sweater cleavage_cutout 常规日常高领紧身毛衣仅在胸前开出钥匙孔、水滴或心形镂空，集中强化聚拢视觉。"
+      "search_blob": "trd-02 胸前开洞高领毛衣 穴あきタートルネック keyhole turtleneck sweater trd 网红针织梗 开胸毛衣 心形开洞毛衣 keyhole_cutout turtleneck_sweater ribbed_sweater cleavage_cutout 常规日常高领紧身毛衣仅在胸前开出钥匙孔、水滴或心形镂空，集中强化聚拢视觉。 cut.keyhole mat.ribbed_knit acc.pantyhose st.intact"
     }
   ]
 };
