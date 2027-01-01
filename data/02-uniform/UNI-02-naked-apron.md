@@ -12,6 +12,10 @@ wearing_contexts: [context.domestic_roleplay]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.backless, cut.sideboob, cut.halterneck]
+tags_silhouette: [sil.halterneck]
+tags_opening: [opening.backless, opening.sideboob]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.lace]
 tags_accessory: []
 tags_state: [st.intact]

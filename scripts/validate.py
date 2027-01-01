@@ -29,6 +29,12 @@ FACET_FIELD_PREFIX = {
     "style_themes": "theme.",
     "wearing_contexts": "context.",
 }
+STRUCTURE_TAG_FIELD_PREFIX = {
+    "tags_silhouette": "sil.",
+    "tags_opening": "opening.",
+    "tags_closure": "closure.",
+    "tags_connection": "connection.",
+}
 FORBIDDEN_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 
 
@@ -64,7 +70,22 @@ def load_registries():
             if isinstance(item, dict) and item.get("id")
         }
 
-    return categories, registered_tags, registered_facets
+    registered_structure_tags = {}
+    for dimension in tags_doc.get("structure_dimensions", {}).values():
+        field = dimension.get("field")
+        if field:
+            registered_structure_tags[field] = {
+                str(item.get("id"))
+                for item in dimension.get("items", [])
+                if isinstance(item, dict) and item.get("id")
+            }
+    legacy_cut_migrations = tags_doc.get("legacy_cut_migrations", {})
+    legacy_cut_tags = {
+        str(item.get("id"))
+        for item in tags_doc.get("dimensions", {}).get("cut", {}).get("items", [])
+        if isinstance(item, dict) and item.get("id")
+    }
+    return categories, registered_tags, registered_facets, registered_structure_tags, legacy_cut_migrations, legacy_cut_tags
 
 
 def format_path(parts):
@@ -78,7 +99,8 @@ def main():
     try:
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        categories, registered_tags, registered_facets = load_registries()
+        (categories, registered_tags, registered_facets, registered_structure_tags,
+         legacy_cut_migrations, legacy_cut_tags) = load_registries()
     except (OSError, json.JSONDecodeError, ValueError, FileNotFoundError) as exc:
         print(f"CONFIG ERROR: {exc}")
         sys.exit(2)
@@ -96,6 +118,27 @@ def main():
             continue
         if any(not value.startswith(prefix) for value in registered_facets[field]):
             errors.append(f"[CONFIG] facets.yaml 中 {field} 存在错误前缀，应为 {prefix}")
+
+    for field, prefix in STRUCTURE_TAG_FIELD_PREFIX.items():
+        if field not in registered_structure_tags:
+            errors.append(f"[CONFIG] tags.yaml 缺少结构维度: {field}")
+            continue
+        if any(not value.startswith(prefix) for value in registered_structure_tags[field]):
+            errors.append(f"[CONFIG] tags.yaml 中 {field} 存在错误前缀，应为 {prefix}")
+
+    if set(legacy_cut_migrations) != legacy_cut_tags:
+        errors.append(
+            "[CONFIG] legacy_cut_migrations 必须覆盖全部旧 cut 标签: "
+            f"missing={sorted(legacy_cut_tags - set(legacy_cut_migrations))}, "
+            f"extra={sorted(set(legacy_cut_migrations) - legacy_cut_tags)}"
+        )
+    for legacy_id, target in legacy_cut_migrations.items():
+        field = target.get("field") if isinstance(target, dict) else None
+        target_id = target.get("id") if isinstance(target, dict) else None
+        if field not in STRUCTURE_TAG_FIELD_PREFIX:
+            errors.append(f"[CONFIG] {legacy_id} 的迁移目标字段无效: {field}")
+        elif target_id not in registered_structure_tags.get(field, set()):
+            errors.append(f"[CONFIG] {legacy_id} 的迁移目标未注册: {field}={target_id}")
 
     validator = Draft202012Validator(schema)
     md_files = sorted(DATA_DIR.rglob("*.md")) if DATA_DIR.exists() else []
@@ -166,11 +209,36 @@ def main():
                 if facet.startswith(prefix) and facet not in allowed:
                     errors.append(f"[{rel}] {field} 使用了未注册分类维度值: {facet}")
 
+        # Canonical structural dimensions are validated independently; the legacy cut field remains intact.
+        for field, prefix in STRUCTURE_TAG_FIELD_PREFIX.items():
+            values = meta.get(field, [])
+            if not isinstance(values, list):
+                continue  # A type error has already been reported by JSON Schema.
+            allowed = registered_structure_tags.get(field, set())
+            for tag in values:
+                tag = str(tag)
+                if tag.startswith(prefix) and tag not in allowed:
+                    errors.append(f"[{rel}] {field} 使用了未注册结构标签: {tag}")
+
+        # Every legacy cut tag must be represented by its registered canonical replacement.
+        legacy_values = meta.get("tags_cut", [])
+        if isinstance(legacy_values, list):
+            for legacy_id in legacy_values:
+                target = legacy_cut_migrations.get(str(legacy_id))
+                if not target:
+                    errors.append(f"[{rel}] tags_cut 缺少迁移映射: {legacy_id}")
+                    continue
+                target_field, target_id = target.get("field"), target.get("id")
+                if target_id not in meta.get(target_field, []):
+                    errors.append(
+                        f"[{rel}] 旧标签尚未迁移: {legacy_id} -> {target_field}:{target_id}"
+                    )
+
     registered_facet_count = sum(len(values) for values in registered_facets.values())
     print(
         f"已扫描词条: {len(md_files)} 个 | Draft: 2020-12 | "
         f"旧目录分类: {len(categories)} | 标签: {len(registered_tags)} | "
-        f"三维分类值: {registered_facet_count}"
+        f"三维分类值: {registered_facet_count} | 结构标签: {sum(len(x) for x in registered_structure_tags.values())}"
     )
     if errors:
         print(f"\nFAILED: 发现 {len(errors)} 个错误:")

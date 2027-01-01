@@ -5,7 +5,7 @@
 ## 当前规模
 
 - 22 个服装词条，7 个兼容目录分类
-- 35 个结构标签 + 48 个三维分类值（服装形态 / 风格主题 / 使用语境）
+- 35 个旧版结构标签 + 10 个规范化结构标签 + 48 个三维分类值（服装形态 / 风格主题 / 使用语境）
 - Draft 2020-12 JSON Schema / 标签与三维分类注册表校验
 - 本地 Web 图鉴与 AI JSON 索引
 - WebP 服装参考图资产（持续补齐中）
@@ -21,6 +21,7 @@ python3 -m pip install -r requirements.txt
 再执行：
 
 ```bash
+python3 scripts/migrate_structure_tags.py  # 可重复运行：从旧 tags_cut 补齐规范结构字段
 python3 scripts/validate.py
 python3 scripts/build_index.py  # 内部会再次执行校验；失败时不会覆盖旧索引
 python3 scripts/audit_images.py
@@ -37,9 +38,10 @@ python3 -m unittest discover -s tests -v
 - `docs/PROJECT_STATUS.md`：当前项目进度与后续工作
 - `docs/P0_FIXES.md`：Stage03 P0 修复记录与验证结果
 - `schemas/entry.schema.json`：词条字段规范
-- `schemas/tags.yaml`：旧目录分类与结构标签注册表
+- `schemas/tags.yaml`：旧目录分类、兼容结构标签、P2 结构标签及迁移映射注册表
 - `schemas/facets.yaml`：服装形态、风格主题、使用语境的正交分类注册表
 - `docs/P1_FACETS_MIGRATION.md`：P1 Schema 与三维分类迁移记录
+- `docs/P2_STRUCTURE_TAGS.md`：P2 结构标签拆分与兼容迁移记录
 
 ## 约束
 

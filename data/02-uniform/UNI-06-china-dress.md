@@ -12,6 +12,10 @@ wearing_contexts: [context.formal_fashion, context.cosplay]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.highleg, cut.keyhole, cut.halterneck, cut.backless]
+tags_silhouette: [sil.highleg, sil.halterneck]
+tags_opening: [opening.keyhole, opening.backless]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.satin, mat.lace, mat.pvc]
 tags_accessory: [acc.thighhighs, acc.opera_gloves]
 tags_state: [st.intact]

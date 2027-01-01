@@ -12,6 +12,10 @@ wearing_contexts: [context.casual_fashion, context.trend_fashion]
 exposure_level: 4
 rating: 5
 tags_cut: [cut.backless, cut.sideboob, cut.halterneck]
+tags_silhouette: [sil.halterneck]
+tags_opening: [opening.backless, opening.sideboob]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.ribbed_knit]
 tags_accessory: [acc.thighhighs]
 tags_state: [st.intact]

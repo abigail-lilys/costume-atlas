@@ -12,6 +12,10 @@ wearing_contexts: [context.fetishwear]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.o_ring]
+tags_silhouette: []
+tags_opening: []
+tags_closure: []
+tags_connection: [connection.o_ring]
 tags_material: [mat.leather, mat.pvc]
 tags_accessory: [acc.harness, acc.choker, acc.thigh_boots]
 tags_state: [st.intact]

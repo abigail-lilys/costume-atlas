@@ -12,6 +12,10 @@ wearing_contexts: [context.casual_fashion, context.trend_fashion]
 exposure_level: 2
 rating: 5
 tags_cut: [cut.keyhole]
+tags_silhouette: []
+tags_opening: [opening.keyhole]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.ribbed_knit]
 tags_accessory: [acc.pantyhose]
 tags_state: [st.intact]

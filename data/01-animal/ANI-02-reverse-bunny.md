@@ -12,6 +12,10 @@ wearing_contexts: [context.performance_costume, context.cosplay]
 exposure_level: 5
 rating: 5
 tags_cut: [cut.highleg, cut.backless, cut.strapless, cut.sideboob]
+tags_silhouette: [sil.highleg, sil.strapless]
+tags_opening: [opening.backless, opening.sideboob]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.pvc, mat.fishnet]
 tags_accessory: [acc.bunny_ears, acc.bowtie, acc.wrist_cuffs, acc.fishnets]
 tags_state: [st.intact]

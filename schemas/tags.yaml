@@ -1,4 +1,4 @@
-version: "2.0.0"
+version: "2.1.0"
 
 categories:
   - id: ANI
@@ -207,3 +207,108 @@ dimensions:
         zh: 湿透贴身
         ja: 濡れ透け
         en: wet_clothes
+
+
+structure_version: "1.0.0"
+migrations_version: "1.0.0"
+
+# Canonical structure facets split from the legacy dimensions.cut namespace.
+# Keep dimensions.cut intact for backward compatibility.
+structure_dimensions:
+  silhouette:
+    zh: 轮廓与穿着构型
+    en: Silhouette & Wearing Configuration
+    field: tags_silhouette
+    prefix: sil.
+    items:
+      - id: sil.highleg
+        zh: 高开叉轮廓
+        ja: ハイレグライン
+        en: high-leg cut
+        description: 裤脚线高于胯骨，改变腿口与髋部外轮廓。
+        visual_cues: [裤脚线高于胯骨, 腿口向腰侧上扬]
+      - id: sil.halterneck
+        zh: 挂脖构型
+        ja: ホルターネック
+        en: halter neckline
+        description: 肩带绕颈或在颈后固定，肩部与锁骨区域开放。
+        visual_cues: [肩带向颈后汇合, 颈后承担上身固定]
+      - id: sil.strapless
+        zh: 无肩带构型
+        ja: ストラップレス
+        en: strapless construction
+        description: 上身没有肩带，主要由上缘、内衬或结构支撑固定。
+        visual_cues: [肩部无承重肩带, 上缘横向环绕躯干]
+  opening:
+    zh: 开口与镂空
+    en: Openings & Cut-outs
+    field: tags_opening
+    prefix: opening.
+    items:
+      - id: opening.keyhole
+        zh: 钥匙孔镂空
+        ja: キーホールカットアウト
+        en: keyhole cut-out
+        description: 由衣料围合、边界相对明确的局部开口。
+        visual_cues: [领口或胸前局部开洞, 开口边缘由衣料包围]
+      - id: opening.backless
+        zh: 露背开口
+        ja: バックレス
+        en: open-back
+        description: 背部大面积不覆盖，形成连续的背部负空间。
+        visual_cues: [肩胛骨至腰部区域大面积裸露, 由侧缝或系带维持衣身]
+      - id: opening.sideboob
+        zh: 侧向胸部开口
+        ja: サイドカットアウト
+        en: side-bust opening
+        description: 侧胸区域因袖窿或侧片裁切而开放。
+        visual_cues: [侧胸外缘可见, 袖窿或侧片向下延伸]
+      - id: opening.underboob
+        zh: 下缘胸部开口
+        ja: アンダーバストカット
+        en: under-bust opening
+        description: 上衣下缘位于胸下线以上或留下明确的下胸开口。
+        visual_cues: [下胸区域可见, 上衣下缘高于胸下线]
+      - id: opening.crotchless
+        zh: 裆部功能性开口
+        ja: クロッチレス
+        en: crotch opening
+        description: 裆部结构留有开口或由分片、系带形成间隙。
+        visual_cues: [裆部未由连续布片覆盖, 分片或系带形成开口]
+  closure:
+    zh: 闭合与固定
+    en: Closures & Fastening
+    field: tags_closure
+    prefix: closure.
+    items:
+      - id: closure.front_zip
+        zh: 前中拉链
+        ja: フロントファスナー
+        en: center-front zipper
+        description: 位于前中线、用于穿脱或调节开合程度的拉链。
+        visual_cues: [前中线可见拉链齿或拉头, 拉链两侧布边相接]
+  connection:
+    zh: 连接与五金
+    en: Connections & Hardware
+    field: tags_connection
+    prefix: connection.
+    items:
+      - id: connection.o_ring
+        zh: O形金属环连接
+        ja: Oリング接続
+        en: O-ring connector
+        description: 通过金属圆环连接两片或多片衣料、织带或绳带。
+        visual_cues: [圆环作为连接节点, 多条布片或织带在环处汇合]
+
+# Required compatibility map: every legacy cut tag must have a canonical target.
+legacy_cut_migrations:
+  cut.highleg: {field: tags_silhouette, id: sil.highleg}
+  cut.keyhole: {field: tags_opening, id: opening.keyhole}
+  cut.backless: {field: tags_opening, id: opening.backless}
+  cut.sideboob: {field: tags_opening, id: opening.sideboob}
+  cut.underboob: {field: tags_opening, id: opening.underboob}
+  cut.halterneck: {field: tags_silhouette, id: sil.halterneck}
+  cut.strapless: {field: tags_silhouette, id: sil.strapless}
+  cut.crotchless: {field: tags_opening, id: opening.crotchless}
+  cut.front_zip: {field: tags_closure, id: closure.front_zip}
+  cut.o_ring: {field: tags_connection, id: connection.o_ring}

@@ -12,6 +12,10 @@ wearing_contexts: [context.cosplay]
 exposure_level: 1
 rating: 5
 tags_cut: [cut.front_zip]
+tags_silhouette: []
+tags_opening: []
+tags_closure: [closure.front_zip]
+tags_connection: []
 tags_material: [mat.latex, mat.pvc]
 tags_accessory: [acc.thigh_boots]
 tags_state: [st.intact, st.unzipped]

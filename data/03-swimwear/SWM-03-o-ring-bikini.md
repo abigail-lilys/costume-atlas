@@ -12,6 +12,10 @@ wearing_contexts: [context.swimwear]
 exposure_level: 4
 rating: 4
 tags_cut: [cut.o_ring, cut.halterneck, cut.highleg]
+tags_silhouette: [sil.halterneck, sil.highleg]
+tags_opening: []
+tags_closure: []
+tags_connection: [connection.o_ring]
 tags_material: [mat.pvc, mat.leather]
 tags_accessory: [acc.choker]
 tags_state: [st.intact]

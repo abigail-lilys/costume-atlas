@@ -12,6 +12,10 @@ wearing_contexts: [context.swimwear]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.halterneck, cut.highleg]
+tags_silhouette: [sil.halterneck, sil.highleg]
+tags_opening: []
+tags_closure: []
+tags_connection: []
 tags_material: [mat.satin, mat.pvc]
 tags_accessory: []
 tags_state: [st.intact, st.wet]

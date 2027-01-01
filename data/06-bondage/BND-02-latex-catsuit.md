@@ -12,6 +12,10 @@ wearing_contexts: [context.fetishwear, context.cosplay]
 exposure_level: 1
 rating: 5
 tags_cut: [cut.front_zip, cut.crotchless]
+tags_silhouette: []
+tags_opening: [opening.crotchless]
+tags_closure: [closure.front_zip]
+tags_connection: []
 tags_material: [mat.latex]
 tags_accessory: [acc.opera_gloves, acc.thigh_boots]
 tags_state: [st.intact, st.unzipped]

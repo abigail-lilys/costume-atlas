@@ -12,6 +12,10 @@ wearing_contexts: [context.roleplay, context.cosplay]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.backless, cut.keyhole]
+tags_silhouette: []
+tags_opening: [opening.backless, opening.keyhole]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.lace, mat.sheer, mat.satin]
 tags_accessory: [acc.garter, acc.thighhighs, acc.choker]
 tags_state: [st.intact]

@@ -97,8 +97,8 @@ class FacetMigrationTests(unittest.TestCase):
 
     def test_index_search_blob_contains_all_three_facet_dimensions(self):
         payload = json.loads((PROJECT_ROOT / "dist" / "atlas_ai.json").read_text(encoding="utf-8"))
-        self.assertEqual(payload["schema_version"], "3.0.0")
-        self.assertEqual(payload["registry_versions"]["entry_schema"], "3.0.0")
+        self.assertEqual(payload["schema_version"], "3.1.0")
+        self.assertEqual(payload["registry_versions"]["entry_schema"], "3.1.0")
         self.assertEqual(payload["registry_versions"]["facets"], "1.0.0")
         self.assertEqual(payload["total_entries"], 22)
         by_id = {entry["id"]: entry for entry in payload["entries"]}

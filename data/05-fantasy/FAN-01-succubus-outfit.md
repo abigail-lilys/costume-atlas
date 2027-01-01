@@ -12,6 +12,10 @@ wearing_contexts: [context.cosplay, context.roleplay]
 exposure_level: 4
 rating: 5
 tags_cut: [cut.highleg, cut.strapless, cut.keyhole]
+tags_silhouette: [sil.highleg, sil.strapless]
+tags_opening: [opening.keyhole]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.latex, mat.pvc, mat.leather]
 tags_accessory: [acc.choker, acc.opera_gloves, acc.thigh_boots]
 tags_state: [st.intact]

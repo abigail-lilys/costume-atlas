@@ -188,16 +188,22 @@
       { key: "garment_forms", label: "服装形态 (form)" },
       { key: "style_themes", label: "风格主题 (theme)" },
       { key: "wearing_contexts", label: "使用语境 (context)" },
-      { key: "tags_cut", label: "剪裁与结构 (cut)" },
+      { key: "tags_silhouette", label: "轮廓与穿着构型 (sil)" },
+      { key: "tags_opening", label: "开口与镂空 (opening)" },
+      { key: "tags_closure", label: "闭合与固定 (closure)" },
+      { key: "tags_connection", label: "连接与五金 (connection)" },
+      { key: "tags_cut", label: "旧版剪裁标签（兼容） (cut)" },
       { key: "tags_material", label: "材质与物理 (mat)" },
       { key: "tags_accessory", label: "核心配件 (acc)" },
       { key: "tags_state", label: "动态状态 (st)" }
     ];
 
     const FACET_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.facet_definitions) || {};
+    const TAG_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.tag_definitions) || {};
 
     function facetLabel(field, id) {
-      const item = (FACET_DEFINITIONS[field] || []).find(x => x.id === id);
+      const item = ((FACET_DEFINITIONS[field] || []).concat(TAG_DEFINITIONS[field] || []))
+        .find(x => x.id === id);
       return item ? item.zh : (id.split(".")[1] || id);
     }
 
@@ -279,7 +285,9 @@
             <div class="title-sub">${(e.garment_forms || []).map(id => facetLabel("garment_forms", id)).join("、")}</div>
             <div class="summary">${e.summary || ""}</div>
             <div class="tag-row">
-              ${(e.tags_cut || []).slice(0,2).map(t => `<span class="pill cut">${t.split('.')[1]}</span>`).join("")}
+              ${(e.tags_silhouette || []).slice(0,1).map(t => `<span class="pill cut">${facetLabel("tags_silhouette", t)}</span>`).join("")}
+              ${(e.tags_opening || []).slice(0,1).map(t => `<span class="pill cut">${facetLabel("tags_opening", t)}</span>`).join("")}
+              ${(e.tags_cut || []).slice(0,1).map(t => `<span class="pill cut" title="旧版兼容标签">${t.split('.')[1]}</span>`).join("")}
               ${(e.tags_material || []).slice(0,2).map(t => `<span class="pill mat">${t.split('.')[1]}</span>`).join("")}
               ${(e.tags_accessory || []).slice(0,2).map(t => `<span class="pill acc">${t.split('.')[1]}</span>`).join("")}
             </div>
@@ -307,6 +315,13 @@
         <p style="font-size:13px; color:#cbd4e6; line-height:1.6;">${e.summary || ""}</p>
         <div class="group-title">三维分类映射</div>
         <pre>${facetSummary(e)}</pre>
+        <div class="group-title">服装结构拆解（P2）</div>
+        <pre>${[
+          ["轮廓与穿着构型", e.tags_silhouette || []],
+          ["开口与镂空", e.tags_opening || []],
+          ["闭合与固定", e.tags_closure || []],
+          ["连接与五金", e.tags_connection || []]
+        ].map(([label, values]) => `${label}：${values.map(id => `${facetLabel(label === "轮廓与穿着构型" ? "tags_silhouette" : label === "开口与镂空" ? "tags_opening" : label === "闭合与固定" ? "tags_closure" : "tags_connection", id)} (${id})`).join("、") || "未标注"}`).join("\n")}</pre>
         <div style="display:flex; gap:8px; margin:12px 0;">
           <button class="btn primary" id="copyTagsBtn">复制 Danbooru Tags</button>
           <button class="btn" id="copyJsonBtn">复制 AI JSON</button>

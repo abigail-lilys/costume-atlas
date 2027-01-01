@@ -12,6 +12,10 @@ wearing_contexts: [context.sleepwear, context.lingerie]
 exposure_level: 3
 rating: 4
 tags_cut: [cut.halterneck, cut.backless]
+tags_silhouette: [sil.halterneck]
+tags_opening: [opening.backless]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.sheer, mat.lace]
 tags_accessory: [acc.garter]
 tags_state: [st.intact]

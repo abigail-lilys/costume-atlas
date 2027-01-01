@@ -12,6 +12,10 @@ wearing_contexts: [context.swimwear]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.highleg, cut.sideboob, cut.backless]
+tags_silhouette: [sil.highleg]
+tags_opening: [opening.sideboob, opening.backless]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.pvc, mat.satin]
 tags_accessory: []
 tags_state: [st.intact, st.wet]

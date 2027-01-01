@@ -12,6 +12,10 @@ wearing_contexts: [context.office_fashion, context.roleplay]
 exposure_level: 1
 rating: 5
 tags_cut: [cut.highleg]
+tags_silhouette: [sil.highleg]
+tags_opening: []
+tags_closure: []
+tags_connection: []
 tags_material: [mat.sheer, mat.satin]
 tags_accessory: [acc.pantyhose]
 tags_state: [st.disheveled, st.torn]

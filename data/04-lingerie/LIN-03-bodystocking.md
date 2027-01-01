@@ -12,6 +12,10 @@ wearing_contexts: [context.lingerie]
 exposure_level: 4
 rating: 4
 tags_cut: [cut.crotchless, cut.keyhole]
+tags_silhouette: []
+tags_opening: [opening.crotchless, opening.keyhole]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.fishnet, mat.sheer, mat.lace]
 tags_accessory: []
 tags_state: [st.intact, st.torn]

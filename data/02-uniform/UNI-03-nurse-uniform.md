@@ -12,6 +12,10 @@ wearing_contexts: [context.occupational_roleplay, context.cosplay]
 exposure_level: 2
 rating: 4
 tags_cut: [cut.front_zip, cut.highleg]
+tags_silhouette: [sil.highleg]
+tags_opening: []
+tags_closure: [closure.front_zip]
+tags_connection: []
 tags_material: [mat.pvc, mat.satin]
 tags_accessory: [acc.garter, acc.thighhighs]
 tags_state: [st.unzipped]

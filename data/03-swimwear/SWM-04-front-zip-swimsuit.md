@@ -12,6 +12,10 @@ wearing_contexts: [context.swimwear]
 exposure_level: 2
 rating: 5
 tags_cut: [cut.front_zip, cut.highleg, cut.backless]
+tags_silhouette: [sil.highleg]
+tags_opening: [opening.backless]
+tags_closure: [closure.front_zip]
+tags_connection: []
 tags_material: [mat.pvc, mat.latex]
 tags_accessory: []
 tags_state: [st.unzipped, st.wet]

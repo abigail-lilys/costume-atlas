@@ -12,6 +12,10 @@ wearing_contexts: [context.swimwear, context.cosplay]
 exposure_level: 4
 rating: 4
 tags_cut: [cut.halterneck, cut.highleg]
+tags_silhouette: [sil.halterneck, sil.highleg]
+tags_opening: []
+tags_closure: []
+tags_connection: []
 tags_material: [mat.satin]
 tags_accessory: [acc.choker, acc.bell]
 tags_state: [st.intact]

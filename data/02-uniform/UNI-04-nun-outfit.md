@@ -12,6 +12,10 @@ wearing_contexts: [context.roleplay, context.cosplay]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.keyhole, cut.highleg, cut.sideboob]
+tags_silhouette: [sil.highleg]
+tags_opening: [opening.keyhole, opening.sideboob]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.sheer, mat.lace, mat.pvc]
 tags_accessory: [acc.choker, acc.garter, acc.pantyhose]
 tags_state: [st.intact]

@@ -15,6 +15,10 @@ DIST_AI_JSON = ROOT / "dist" / "atlas_ai.json"
 
 SEARCH_TAG_FIELDS = (
     "tags_cut",
+    "tags_silhouette",
+    "tags_opening",
+    "tags_closure",
+    "tags_connection",
     "tags_material",
     "tags_accessory",
     "tags_state",
@@ -89,15 +93,28 @@ def main():
         field: config.get("items", [])
         for field, config in facets_doc.get("dimensions", {}).items()
     }
+    tag_definitions = {
+        "tags_cut": tags_doc.get("dimensions", {}).get("cut", {}).get("items", []),
+        "tags_material": tags_doc.get("dimensions", {}).get("material", {}).get("items", []),
+        "tags_accessory": tags_doc.get("dimensions", {}).get("accessory", {}).get("items", []),
+        "tags_state": tags_doc.get("dimensions", {}).get("state", {}).get("items", []),
+    }
+    for dimension in tags_doc.get("structure_dimensions", {}).values():
+        field = dimension.get("field")
+        if field:
+            tag_definitions[field] = dimension.get("items", [])
 
     payload = {
-        "schema_version": "3.0.0",
+        "schema_version": "3.1.0",
         "registry_versions": {
-            "entry_schema": "3.0.0",
+            "entry_schema": "3.1.0",
+            "structure_tags": str(tags_doc.get("structure_version", "unknown")),
+            "tag_migrations": str(tags_doc.get("migrations_version", "unknown")),
             "facets": str(facets_doc.get("version", "unknown")),
             "legacy_tags": str(tags_doc.get("version", "unknown")),
         },
         "facet_definitions": facet_definitions,
+        "tag_definitions": tag_definitions,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "total_entries": len(entries),
         "entries": entries,

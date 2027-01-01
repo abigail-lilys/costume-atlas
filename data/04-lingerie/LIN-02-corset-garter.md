@@ -12,6 +12,10 @@ wearing_contexts: [context.lingerie]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.strapless, cut.backless]
+tags_silhouette: [sil.strapless]
+tags_opening: [opening.backless]
+tags_closure: []
+tags_connection: []
 tags_material: [mat.lace, mat.satin, mat.leather]
 tags_accessory: [acc.garter, acc.thighhighs, acc.choker]
 tags_state: [st.intact]
