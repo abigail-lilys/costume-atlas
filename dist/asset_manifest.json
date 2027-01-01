@@ -1,0 +1,608 @@
+{
+  "manifest_version": "1.0.0",
+  "generated_at": "2027-01-01T16:39:45.492175+00:00",
+  "total_entries": 22,
+  "images_available": 3,
+  "images_missing": 19,
+  "coverage_percent": 13.6,
+  "entries": [
+    {
+      "id": "ANI-01",
+      "name_zh": "经典兔女郎",
+      "name_ja": "バニーガール",
+      "name_en": "Classic Bunny Girl",
+      "category": "ANI",
+      "subtype": "招牌看板娘",
+      "image_path": "../images/01-animal/ANI-01.webp",
+      "image_status": "available",
+      "image_size_bytes": 312814,
+      "tags_cut": [
+        "cut.highleg",
+        "cut.strapless",
+        "cut.backless"
+      ],
+      "tags_material": [
+        "mat.pvc",
+        "mat.satin"
+      ],
+      "tags_accessory": [
+        "acc.bunny_ears",
+        "acc.bowtie",
+        "acc.wrist_cuffs",
+        "acc.fishnets"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/01-animal/ANI-01-classic-bunny.md"
+    },
+    {
+      "id": "ANI-02",
+      "name_zh": "逆兔女郎",
+      "name_ja": "逆バニー",
+      "name_en": "Reverse Bunny Suit",
+      "category": "ANI",
+      "subtype": "兔女郎衍生变体",
+      "image_path": "../images/01-animal/ANI-02.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.highleg",
+        "cut.backless",
+        "cut.strapless",
+        "cut.sideboob"
+      ],
+      "tags_material": [
+        "mat.pvc",
+        "mat.fishnet"
+      ],
+      "tags_accessory": [
+        "acc.bunny_ears",
+        "acc.bowtie",
+        "acc.wrist_cuffs",
+        "acc.fishnets"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/01-animal/ANI-02-reverse-bunny.md"
+    },
+    {
+      "id": "ANI-03",
+      "name_zh": "奶牛比基尼",
+      "name_ja": "牛柄ビキニ",
+      "name_en": "Cow Print Bikini",
+      "category": "ANI",
+      "subtype": "花纹主题比基尼",
+      "image_path": "../images/01-animal/ANI-03.webp",
+      "image_status": "available",
+      "image_size_bytes": 298728,
+      "tags_cut": [
+        "cut.halterneck",
+        "cut.highleg"
+      ],
+      "tags_material": [
+        "mat.satin"
+      ],
+      "tags_accessory": [
+        "acc.choker",
+        "acc.bell"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/01-animal/ANI-03-cow-print-bikini.md"
+    },
+    {
+      "id": "UNI-01",
+      "name_zh": "法式情趣女仆",
+      "name_ja": "フレンチメイド",
+      "name_en": "French Maid",
+      "category": "UNI",
+      "subtype": "女仆变体",
+      "image_path": "../images/02-uniform/UNI-01.webp",
+      "image_status": "available",
+      "image_size_bytes": 365698,
+      "tags_cut": [
+        "cut.backless",
+        "cut.keyhole"
+      ],
+      "tags_material": [
+        "mat.lace",
+        "mat.sheer",
+        "mat.satin"
+      ],
+      "tags_accessory": [
+        "acc.garter",
+        "acc.thighhighs",
+        "acc.choker"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/02-uniform/UNI-01-french-maid.md"
+    },
+    {
+      "id": "UNI-02",
+      "name_zh": "裸体围裙",
+      "name_ja": "裸エプロン",
+      "name_en": "Naked Apron",
+      "category": "UNI",
+      "subtype": "居家幻想",
+      "image_path": "../images/02-uniform/UNI-02.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.backless",
+        "cut.sideboob",
+        "cut.halterneck"
+      ],
+      "tags_material": [
+        "mat.lace"
+      ],
+      "tags_accessory": [],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/02-uniform/UNI-02-naked-apron.md"
+    },
+    {
+      "id": "UNI-03",
+      "name_zh": "情趣护士服",
+      "name_ja": "ナース服",
+      "name_en": "Nurse Uniform",
+      "category": "UNI",
+      "subtype": "医疗职业改编",
+      "image_path": "../images/02-uniform/UNI-03.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.front_zip",
+        "cut.highleg"
+      ],
+      "tags_material": [
+        "mat.pvc",
+        "mat.satin"
+      ],
+      "tags_accessory": [
+        "acc.garter",
+        "acc.thighhighs"
+      ],
+      "tags_state": [
+        "st.unzipped"
+      ],
+      "source_file": "data/02-uniform/UNI-03-nurse-uniform.md"
+    },
+    {
+      "id": "UNI-04",
+      "name_zh": "魔改修女服",
+      "name_ja": "シスター / 修道女",
+      "name_en": "Altered Nun Habit",
+      "category": "UNI",
+      "subtype": "宗教符号反差",
+      "image_path": "../images/02-uniform/UNI-04.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.keyhole",
+        "cut.highleg",
+        "cut.sideboob"
+      ],
+      "tags_material": [
+        "mat.sheer",
+        "mat.lace",
+        "mat.pvc"
+      ],
+      "tags_accessory": [
+        "acc.choker",
+        "acc.garter",
+        "acc.pantyhose"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/02-uniform/UNI-04-nun-outfit.md"
+    },
+    {
+      "id": "UNI-05",
+      "name_zh": "OL 秘书职业装",
+      "name_ja": "オフィスレディ",
+      "name_en": "Office Lady",
+      "category": "UNI",
+      "subtype": "职场反差",
+      "image_path": "../images/02-uniform/UNI-05.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.highleg"
+      ],
+      "tags_material": [
+        "mat.sheer",
+        "mat.satin"
+      ],
+      "tags_accessory": [
+        "acc.pantyhose"
+      ],
+      "tags_state": [
+        "st.disheveled",
+        "st.torn"
+      ],
+      "source_file": "data/02-uniform/UNI-05-office-lady.md"
+    },
+    {
+      "id": "UNI-06",
+      "name_zh": "高开叉旗袍",
+      "name_ja": "チャイナドレス",
+      "name_en": "China Dress / Qipao",
+      "category": "UNI",
+      "subtype": "东方传统改编",
+      "image_path": "../images/02-uniform/UNI-06.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.highleg",
+        "cut.keyhole",
+        "cut.halterneck",
+        "cut.backless"
+      ],
+      "tags_material": [
+        "mat.satin",
+        "mat.lace",
+        "mat.pvc"
+      ],
+      "tags_accessory": [
+        "acc.thighhighs",
+        "acc.opera_gloves"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/02-uniform/UNI-06-china-dress.md"
+    },
+    {
+      "id": "SWM-01",
+      "name_zh": "微型比基尼",
+      "name_ja": "マイクロビキニ",
+      "name_en": "Micro Bikini",
+      "category": "SWM",
+      "subtype": "极简泳装",
+      "image_path": "../images/03-swimwear/SWM-01.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.halterneck",
+        "cut.highleg"
+      ],
+      "tags_material": [
+        "mat.satin",
+        "mat.pvc"
+      ],
+      "tags_accessory": [],
+      "tags_state": [
+        "st.intact",
+        "st.wet"
+      ],
+      "source_file": "data/03-swimwear/SWM-01-micro-bikini.md"
+    },
+    {
+      "id": "SWM-02",
+      "name_zh": "弹弓泳装（V字泳装）",
+      "name_ja": "スリングショット水着",
+      "name_en": "Slingshot Swimsuit",
+      "category": "SWM",
+      "subtype": "极简连体",
+      "image_path": "../images/03-swimwear/SWM-02.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.highleg",
+        "cut.sideboob",
+        "cut.backless"
+      ],
+      "tags_material": [
+        "mat.pvc",
+        "mat.satin"
+      ],
+      "tags_accessory": [],
+      "tags_state": [
+        "st.intact",
+        "st.wet"
+      ],
+      "source_file": "data/03-swimwear/SWM-02-slingshot-swimsuit.md"
+    },
+    {
+      "id": "SWM-03",
+      "name_zh": "O环金属比基尼",
+      "name_ja": "Oリングビキニ",
+      "name_en": "O-Ring Bikini",
+      "category": "SWM",
+      "subtype": "五金结构泳装",
+      "image_path": "../images/03-swimwear/SWM-03.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.o_ring",
+        "cut.halterneck",
+        "cut.highleg"
+      ],
+      "tags_material": [
+        "mat.pvc",
+        "mat.leather"
+      ],
+      "tags_accessory": [
+        "acc.choker"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/03-swimwear/SWM-03-o-ring-bikini.md"
+    },
+    {
+      "id": "SWM-04",
+      "name_zh": "前拉链高开叉泳装",
+      "name_ja": "前ファスナー競泳水着",
+      "name_en": "Front-Zip Competition Swimsuit",
+      "category": "SWM",
+      "subtype": "运动系变体",
+      "image_path": "../images/03-swimwear/SWM-04.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.front_zip",
+        "cut.highleg",
+        "cut.backless"
+      ],
+      "tags_material": [
+        "mat.pvc",
+        "mat.latex"
+      ],
+      "tags_accessory": [],
+      "tags_state": [
+        "st.unzipped",
+        "st.wet"
+      ],
+      "source_file": "data/03-swimwear/SWM-04-front-zip-swimsuit.md"
+    },
+    {
+      "id": "LIN-01",
+      "name_zh": "娃娃装透视睡裙",
+      "name_ja": "ベビードール",
+      "name_en": "Babydoll Lingerie",
+      "category": "LIN",
+      "subtype": "睡衣情趣化",
+      "image_path": "../images/04-lingerie/LIN-01.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.halterneck",
+        "cut.backless"
+      ],
+      "tags_material": [
+        "mat.sheer",
+        "mat.lace"
+      ],
+      "tags_accessory": [
+        "acc.garter"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/04-lingerie/LIN-01-babydoll.md"
+    },
+    {
+      "id": "LIN-02",
+      "name_zh": "鱼骨束腰吊袜套装",
+      "name_ja": "コルセット & ガーターベルト",
+      "name_en": "Corset & Garter Set",
+      "category": "LIN",
+      "subtype": "塑形内衣",
+      "image_path": "../images/04-lingerie/LIN-02.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.strapless",
+        "cut.backless"
+      ],
+      "tags_material": [
+        "mat.lace",
+        "mat.satin",
+        "mat.leather"
+      ],
+      "tags_accessory": [
+        "acc.garter",
+        "acc.thighhighs",
+        "acc.choker"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/04-lingerie/LIN-02-corset-garter.md"
+    },
+    {
+      "id": "LIN-03",
+      "name_zh": "连体网衣/全包丝袜衣",
+      "name_ja": "ボディストッキング",
+      "name_en": "Bodystocking",
+      "category": "LIN",
+      "subtype": "连体内衣",
+      "image_path": "../images/04-lingerie/LIN-03.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.crotchless",
+        "cut.keyhole"
+      ],
+      "tags_material": [
+        "mat.fishnet",
+        "mat.sheer",
+        "mat.lace"
+      ],
+      "tags_accessory": [],
+      "tags_state": [
+        "st.intact",
+        "st.torn"
+      ],
+      "source_file": "data/04-lingerie/LIN-03-bodystocking.md"
+    },
+    {
+      "id": "FAN-01",
+      "name_zh": "经典魅魔装",
+      "name_ja": "サキュバス衣装",
+      "name_en": "Succubus Outfit",
+      "category": "FAN",
+      "subtype": "魔物娘招牌",
+      "image_path": "../images/05-fantasy/FAN-01.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.highleg",
+        "cut.strapless",
+        "cut.keyhole"
+      ],
+      "tags_material": [
+        "mat.latex",
+        "mat.pvc",
+        "mat.leather"
+      ],
+      "tags_accessory": [
+        "acc.choker",
+        "acc.opera_gloves",
+        "acc.thigh_boots"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/05-fantasy/FAN-01-succubus-outfit.md"
+    },
+    {
+      "id": "FAN-02",
+      "name_zh": "科幻紧身战斗服",
+      "name_ja": "プラグスーツ / ボディスーツ",
+      "name_en": "Sci-Fi Plugsuit / Catsuit",
+      "category": "FAN",
+      "subtype": "科幻机能风",
+      "image_path": "../images/05-fantasy/FAN-02.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.front_zip"
+      ],
+      "tags_material": [
+        "mat.latex",
+        "mat.pvc"
+      ],
+      "tags_accessory": [
+        "acc.thigh_boots"
+      ],
+      "tags_state": [
+        "st.intact",
+        "st.unzipped"
+      ],
+      "source_file": "data/05-fantasy/FAN-02-plugsuit.md"
+    },
+    {
+      "id": "BND-01",
+      "name_zh": "皮革绑带拘束具",
+      "name_ja": "ボディハーネス",
+      "name_en": "Body Harness",
+      "category": "BND",
+      "subtype": "亚文化配饰",
+      "image_path": "../images/06-bondage/BND-01.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.o_ring"
+      ],
+      "tags_material": [
+        "mat.leather",
+        "mat.pvc"
+      ],
+      "tags_accessory": [
+        "acc.harness",
+        "acc.choker",
+        "acc.thigh_boots"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/06-bondage/BND-01-body-harness.md"
+    },
+    {
+      "id": "BND-02",
+      "name_zh": "全包乳胶衣",
+      "name_ja": "ラテックススーツ",
+      "name_en": "Latex Catsuit",
+      "category": "BND",
+      "subtype": "材质癖好核心",
+      "image_path": "../images/06-bondage/BND-02.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.front_zip",
+        "cut.crotchless"
+      ],
+      "tags_material": [
+        "mat.latex"
+      ],
+      "tags_accessory": [
+        "acc.opera_gloves",
+        "acc.thigh_boots"
+      ],
+      "tags_state": [
+        "st.intact",
+        "st.unzipped"
+      ],
+      "source_file": "data/06-bondage/BND-02-latex-catsuit.md"
+    },
+    {
+      "id": "TRD-01",
+      "name_zh": "童贞杀手毛衣",
+      "name_ja": "童貞を殺すセーター",
+      "name_en": "Virgin Killer Sweater",
+      "category": "TRD",
+      "subtype": "网红针织梗",
+      "image_path": "../images/07-trend/TRD-01.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.backless",
+        "cut.sideboob",
+        "cut.halterneck"
+      ],
+      "tags_material": [
+        "mat.ribbed_knit"
+      ],
+      "tags_accessory": [
+        "acc.thighhighs"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/07-trend/TRD-01-virgin-killer-sweater.md"
+    },
+    {
+      "id": "TRD-02",
+      "name_zh": "胸前开洞高领毛衣",
+      "name_ja": "穴あきタートルネック",
+      "name_en": "Keyhole Turtleneck Sweater",
+      "category": "TRD",
+      "subtype": "网红针织梗",
+      "image_path": "../images/07-trend/TRD-02.webp",
+      "image_status": "missing",
+      "image_size_bytes": null,
+      "tags_cut": [
+        "cut.keyhole"
+      ],
+      "tags_material": [
+        "mat.ribbed_knit"
+      ],
+      "tags_accessory": [
+        "acc.pantyhose"
+      ],
+      "tags_state": [
+        "st.intact"
+      ],
+      "source_file": "data/07-trend/TRD-02-keyhole-turtleneck.md"
+    }
+  ]
+}
