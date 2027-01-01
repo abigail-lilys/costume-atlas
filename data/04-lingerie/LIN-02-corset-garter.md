@@ -6,6 +6,9 @@ name_en: Corset & Garter Set
 aliases: [紧身胸衣套装]
 category: LIN
 subtype: 塑形内衣
+garment_forms: [form.corset, form.garter_set]
+style_themes: [theme.lingerie, theme.corset]
+wearing_contexts: [context.lingerie]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.strapless, cut.backless]

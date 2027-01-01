@@ -6,6 +6,9 @@ name_en: Front-Zip Competition Swimsuit
 aliases: [拉链竞泳]
 category: SWM
 subtype: 运动系变体
+garment_forms: [form.one_piece_swimsuit]
+style_themes: [theme.sport_technical]
+wearing_contexts: [context.swimwear]
 exposure_level: 2
 rating: 5
 tags_cut: [cut.front_zip, cut.highleg, cut.backless]

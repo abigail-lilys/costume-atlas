@@ -6,6 +6,9 @@ name_en: Office Lady
 aliases: [紧身套裙, 黑丝秘书]
 category: UNI
 subtype: 职场反差
+garment_forms: [form.blouse_skirt_set]
+style_themes: [theme.office_wear]
+wearing_contexts: [context.office_fashion, context.roleplay]
 exposure_level: 1
 rating: 5
 tags_cut: [cut.highleg]

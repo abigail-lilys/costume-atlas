@@ -6,6 +6,9 @@ name_en: Slingshot Swimsuit
 aliases: [V字泳衣]
 category: SWM
 subtype: 极简连体
+garment_forms: [form.one_piece_swimsuit]
+style_themes: [theme.minimalist_swimwear]
+wearing_contexts: [context.swimwear]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.highleg, cut.sideboob, cut.backless]

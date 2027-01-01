@@ -6,6 +6,9 @@ name_en: Sci-Fi Plugsuit / Catsuit
 aliases: [驾驶服, 科幻紧身衣]
 category: FAN
 subtype: 科幻机能风
+garment_forms: [form.catsuit]
+style_themes: [theme.science_fiction]
+wearing_contexts: [context.cosplay]
 exposure_level: 1
 rating: 5
 tags_cut: [cut.front_zip]

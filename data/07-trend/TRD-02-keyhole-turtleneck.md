@@ -6,6 +6,9 @@ name_en: Keyhole Turtleneck Sweater
 aliases: [开胸毛衣, 心形开洞毛衣]
 category: TRD
 subtype: 网红针织梗
+garment_forms: [form.sweater]
+style_themes: [theme.viral_knitwear]
+wearing_contexts: [context.casual_fashion, context.trend_fashion]
 exposure_level: 2
 rating: 5
 tags_cut: [cut.keyhole]

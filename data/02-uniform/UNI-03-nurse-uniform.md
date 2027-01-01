@@ -6,6 +6,9 @@ name_en: Nurse Uniform
 aliases: [修身护士装]
 category: UNI
 subtype: 医疗职业改编
+garment_forms: [form.dress]
+style_themes: [theme.medical_uniform]
+wearing_contexts: [context.occupational_roleplay, context.cosplay]
 exposure_level: 2
 rating: 4
 tags_cut: [cut.front_zip, cut.highleg]

@@ -3,43 +3,47 @@
 ## 当前数据规模
 
 - 词条：22
-- 分类：7（ANI、UNI、SWM、LIN、FAN、BND、TRD）
-- 注册标签：35
-- Schema 与标签校验脚本：通过（当前为手写规则校验，尚未统一调用 JSON Schema 引擎）
-- AI JSON 与 Web 数据索引：可构建；163 次规范化标签引用均已纳入全文搜索字段
+- 兼容目录分类：7（ANI、UNI、SWM、LIN、FAN、BND、TRD），原有 ID 与文件分组保留
+- 结构标签：35
+- 三维分类：48 个注册值（15 个服装形态、20 个风格主题、13 个使用语境）
+- 校验：使用 `jsonschema.Draft202012Validator` 执行 Draft 2020-12；22/22 词条通过
+- 索引：schema_version 3.0.0；163 次原结构标签引用与所有三维分类值均进入 `search_blob`
 - 构建门禁：校验失败时终止，且不覆盖已有索引
-- P0 回归测试：3/3 通过
+- 自动化测试：P0 + P1 测试全部通过（详见测试运行结果）
 
 ## 配图资产状态
 
-本次整合历史批次后，以下 3 张 WebP 已放回仓库标准目录：
-
 | 词条 ID | 分类 | 文件 | 尺寸 |
 |---|---|---|---|
-| ANI-01 | 动物拟态 | `images/01-animal/ANI-01.webp` | 1199 × 1312 |
-| ANI-03 | 动物拟态 | `images/01-animal/ANI-03.webp` | 1312 × 1199 |
-| UNI-01 | 制服职业 | `images/02-uniform/UNI-01.webp` | 1312 × 1199 |
+| ANI-01 | ANI | `images/01-animal/ANI-01.webp` | 1199 × 1312 |
+| ANI-03 | ANI | `images/01-animal/ANI-03.webp` | 1312 × 1199 |
+| UNI-01 | UNI | `images/02-uniform/UNI-01.webp` | 1312 × 1199 |
 
 - 配图覆盖率：3 / 22（13.6%）
 - 待补配图：19
-- 已检查现有 WebP 文件可读取，且词条引用路径匹配。
+- P1 未修改图像资产。
 
-## 下一步顺序
+## 重要设计约定
 
-1. 将手写校验规则与 `schemas/entry.schema.json` 统一，构建时执行 Draft 2020-12 校验。
-2. 建立服装形态、风格主题、使用语境的正交分类映射。
-3. 拆分剪裁、开口、闭合与连接结构标签。
-4. 按 `docs/ASSET_PRODUCTION_SPEC.md` 补齐缺失图像。
-5. 每完成一批，先做人工质量检查，再运行校验脚本和回归测试。
-6. 以 `dist/asset_manifest.json` 作为配图覆盖率和文件状态的机器可读清单。
-7. 最终发布包同时包含源词条、Schema、脚本、Web/AI 索引、manifest 和已完成图片。
+- `category` 是兼容旧 ID、目录和历史检索的 legacy 字段，不再被视为完整、互斥的语义分类。
+- `garment_forms` 描述物理服装形态，`style_themes` 描述主题/设计语言，`wearing_contexts` 描述穿着语境；三个维度均可多选。
+- `schemas/tags.yaml` 管理旧目录分类与结构标签；`schemas/facets.yaml` 管理三维分类注册值。
+- 详细映射矩阵与迁移原则见 `docs/P1_FACETS_MIGRATION.md`。
 
 ## 构建命令
 
 ```bash
+python3 -m pip install -r requirements.txt
 python3 scripts/validate.py
 python3 scripts/build_index.py
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
 python3 -m unittest discover -s tests -v
 ```
+
+## 下一步
+
+1. 将 `tags_cut` 中的剪裁、开口、闭合与连接方式拆成更清晰的独立结构维度。
+2. 为标签与 facet 建立别名、弃用与迁移映射，避免重命名破坏历史检索。
+3. 完善 schema_version 3.0.0 的 AI/RAG 消费说明和导出契约。
+4. 按配图规范补齐 19 张缺失图像，并持续运行资产清单检查。

@@ -104,8 +104,9 @@
     <h1>Costume Atlas</h1>
     <div class="sub">多维标签图鉴 · AI 友好型本地索引</div>
     <input id="q" type="text" placeholder="搜索 ID / 中日英 / 别名 / Tag..." />
+    <div class="group-title">兼容目录分类（保留旧 ID 分组）</div>
     <select id="cat">
-      <option value="">全部分类 (ALL)</option>
+      <option value="">全部目录分类 (ALL)</option>
       <option value="ANI">ANI · 动物拟态与看板娘</option>
       <option value="UNI">UNI · 制服与职业改编</option>
       <option value="SWM">SWM · 泳装与极简布料</option>
@@ -184,11 +185,33 @@
       : FALLBACK.entries;
 
     const DIM_KEYS = [
+      { key: "garment_forms", label: "服装形态 (form)" },
+      { key: "style_themes", label: "风格主题 (theme)" },
+      { key: "wearing_contexts", label: "使用语境 (context)" },
       { key: "tags_cut", label: "剪裁与结构 (cut)" },
       { key: "tags_material", label: "材质与物理 (mat)" },
       { key: "tags_accessory", label: "核心配件 (acc)" },
       { key: "tags_state", label: "动态状态 (st)" }
     ];
+
+    const FACET_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.facet_definitions) || {};
+
+    function facetLabel(field, id) {
+      const item = (FACET_DEFINITIONS[field] || []).find(x => x.id === id);
+      return item ? item.zh : (id.split(".")[1] || id);
+    }
+
+    function facetSummary(entry) {
+      return [
+        { key: "garment_forms", label: "服装形态" },
+        { key: "style_themes", label: "风格主题" },
+        { key: "wearing_contexts", label: "使用语境" }
+      ].map(group => {
+        const values = entry[group.key] || [];
+        const names = values.map(id => `${facetLabel(group.key, id)} (${id})`).join("、") || "未标注";
+        return `${group.label}：${names}`;
+      }).join("\n");
+    }
 
     let selectedTags = new Set();
     let matchMode = "AND";
@@ -208,8 +231,8 @@
         Array.from(vals).sort().forEach(tag => {
           const c = document.createElement("span");
           c.className = "chip" + (selectedTags.has(tag) ? " active" : "");
-          c.textContent = tag.split(".")[1] || tag;
-          c.title = tag;
+          c.textContent = facetLabel(dim.key, tag);
+          c.title = `${facetLabel(dim.key, tag)} · ${tag}`;
           c.onclick = () => {
             selectedTags.has(tag) ? selectedTags.delete(tag) : selectedTags.add(tag);
             buildFacets(); render();
@@ -232,7 +255,7 @@
           if (!blob.includes(q)) return false;
         }
         if (need.length) {
-          const own = new Set([...(e.tags_cut || []), ...(e.tags_material || []), ...(e.tags_accessory || []), ...(e.tags_state || [])]);
+          const own = new Set(DIM_KEYS.flatMap(dim => e[dim.key] || []));
           return matchMode === "AND" ? need.every(t => own.has(t)) : need.some(t => own.has(t));
         }
         return true;
@@ -253,6 +276,7 @@
           <div class="card-body">
             <div class="title-zh">${e.name_zh}</div>
             <div class="title-sub">${e.name_ja} · ${e.name_en}</div>
+            <div class="title-sub">${(e.garment_forms || []).map(id => facetLabel("garment_forms", id)).join("、")}</div>
             <div class="summary">${e.summary || ""}</div>
             <div class="tag-row">
               ${(e.tags_cut || []).slice(0,2).map(t => `<span class="pill cut">${t.split('.')[1]}</span>`).join("")}
@@ -274,13 +298,15 @@
       modal.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:start; gap:12px;">
           <div>
-            <div style="font-size:12px; color:var(--accent); font-family:monospace;">${e.id} · ${e.category} · 露肤度 ${e.exposure_level}/5</div>
+            <div style="font-size:12px; color:var(--accent); font-family:monospace;">${e.id} · 旧目录 ${e.category} · 露肤度 ${e.exposure_level}/5</div>
             <h2 style="margin:4px 0 4px;">${e.name_zh}</h2>
             <div style="color:var(--muted); font-size:13px;">${e.name_ja} / ${e.name_en}</div>
           </div>
           <button class="btn" onclick="document.getElementById('modalBg').classList.remove('open')">关闭</button>
         </div>
         <p style="font-size:13px; color:#cbd4e6; line-height:1.6;">${e.summary || ""}</p>
+        <div class="group-title">三维分类映射</div>
+        <pre>${facetSummary(e)}</pre>
         <div style="display:flex; gap:8px; margin:12px 0;">
           <button class="btn primary" id="copyTagsBtn">复制 Danbooru Tags</button>
           <button class="btn" id="copyJsonBtn">复制 AI JSON</button>

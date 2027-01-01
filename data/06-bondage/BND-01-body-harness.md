@@ -6,13 +6,16 @@ name_en: Body Harness
 aliases: [皮带束缚, 绑带内衣]
 category: BND
 subtype: 亚文化配饰
+garment_forms: [form.harness]
+style_themes: [theme.bondage]
+wearing_contexts: [context.fetishwear]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.o_ring]
 tags_material: [mat.leather, mat.pvc]
 tags_accessory: [acc.harness, acc.choker, acc.thigh_boots]
 tags_state: [st.intact]
-danbooru_tags: [body_harness, leather_straps, o-ring, choker, bondage_outfit]
+danbooru_tags: [body_harness, leather_straps, o_ring, choker, bondage_outfit]
 common_palettes: [哑光黑+银扣, 深红+金扣]
 character_archetypes: [强势/女王, 暗黑风, 反差顺从]
 image_path: ../images/06-bondage/BND-01.webp

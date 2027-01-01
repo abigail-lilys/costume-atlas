@@ -6,6 +6,9 @@ name_en: Reverse Bunny Suit
 aliases: [反转兔女郎, 镂空兔女郎]
 category: ANI
 subtype: 兔女郎衍生变体
+garment_forms: [form.bodysuit]
+style_themes: [theme.bunny_girl]
+wearing_contexts: [context.performance_costume, context.cosplay]
 exposure_level: 5
 rating: 5
 tags_cut: [cut.highleg, cut.backless, cut.strapless, cut.sideboob]

@@ -6,13 +6,16 @@ name_en: Babydoll Lingerie
 aliases: [蕾丝睡裙]
 category: LIN
 subtype: 睡衣情趣化
+garment_forms: [form.sleep_dress]
+style_themes: [theme.lingerie]
+wearing_contexts: [context.sleepwear, context.lingerie]
 exposure_level: 3
 rating: 4
 tags_cut: [cut.halterneck, cut.backless]
 tags_material: [mat.sheer, mat.lace]
 tags_accessory: [acc.garter]
 tags_state: [st.intact]
-danbooru_tags: [babydoll, see-through, lace, lingerie, nightgown]
+danbooru_tags: [babydoll, see_through, lace, lingerie, nightgown]
 common_palettes: [纯白, 淡粉, 酒红, 魅紫]
 character_archetypes: [温柔, 大小姐, 新婚系]
 image_path: ../images/04-lingerie/LIN-01.webp

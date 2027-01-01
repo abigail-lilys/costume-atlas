@@ -6,6 +6,9 @@ name_en: China Dress / Qipao
 aliases: [中华风, 镂空旗袍]
 category: UNI
 subtype: 东方传统改编
+garment_forms: [form.qipao]
+style_themes: [theme.east_asian_traditional]
+wearing_contexts: [context.formal_fashion, context.cosplay]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.highleg, cut.keyhole, cut.halterneck, cut.backless]

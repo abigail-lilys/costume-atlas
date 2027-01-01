@@ -6,6 +6,9 @@ name_en: Virgin Killer Sweater
 aliases: [露背高领毛衣]
 category: TRD
 subtype: 网红针织梗
+garment_forms: [form.sweater]
+style_themes: [theme.viral_knitwear]
+wearing_contexts: [context.casual_fashion, context.trend_fashion]
 exposure_level: 4
 rating: 5
 tags_cut: [cut.backless, cut.sideboob, cut.halterneck]

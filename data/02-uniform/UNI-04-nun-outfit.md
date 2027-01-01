@@ -6,6 +6,9 @@ name_en: Altered Nun Habit
 aliases: [高开叉修女, 镂空修女]
 category: UNI
 subtype: 宗教符号反差
+garment_forms: [form.robe]
+style_themes: [theme.religious_iconography]
+wearing_contexts: [context.roleplay, context.cosplay]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.keyhole, cut.highleg, cut.sideboob]

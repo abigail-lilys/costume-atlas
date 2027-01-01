@@ -6,6 +6,9 @@ name_en: Naked Apron
 aliases: [仅围裙]
 category: UNI
 subtype: 居家幻想
+garment_forms: [form.apron]
+style_themes: [theme.domestic_apron]
+wearing_contexts: [context.domestic_roleplay]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.backless, cut.sideboob, cut.halterneck]

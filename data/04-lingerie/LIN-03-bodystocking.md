@@ -6,13 +6,16 @@ name_en: Bodystocking
 aliases: [全身网袜]
 category: LIN
 subtype: 连体内衣
+garment_forms: [form.bodystocking]
+style_themes: [theme.lingerie, theme.fishnet]
+wearing_contexts: [context.lingerie]
 exposure_level: 4
 rating: 4
 tags_cut: [cut.crotchless, cut.keyhole]
 tags_material: [mat.fishnet, mat.sheer, mat.lace]
 tags_accessory: []
 tags_state: [st.intact, st.torn]
-danbooru_tags: [bodystocking, fishnet, see-through, crotchless]
+danbooru_tags: [bodystocking, fishnet, see_through, crotchless]
 common_palettes: [纯黑, 纯白, 肉色网格]
 character_archetypes: [成熟, 魅惑, 反差系]
 image_path: ../images/04-lingerie/LIN-03.webp

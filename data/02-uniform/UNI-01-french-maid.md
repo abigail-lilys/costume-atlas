@@ -6,6 +6,9 @@ name_en: French Maid
 aliases: [短裙女仆, 蕾丝女仆]
 category: UNI
 subtype: 女仆变体
+garment_forms: [form.dress, form.apron]
+style_themes: [theme.maid]
+wearing_contexts: [context.roleplay, context.cosplay]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.backless, cut.keyhole]

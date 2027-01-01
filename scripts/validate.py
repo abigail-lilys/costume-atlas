@@ -1,28 +1,22 @@
 #!/usr/bin/env python3
-"""
-严格校验脚本（纯 Python 标准库）:
-1. 检查是否有图片误放入 git 仓库跟踪目录 (data/ 或仓库根目录)
-2. 解析 schemas/tags.yaml 中已注册的 category 与 tag ID
-3. 校验 data/**/*.md 的必填字段、ID 唯一性、ID 格式、标签白名单
-退出码: 0 通过, 1 失败
-"""
+"""Validate entry frontmatter with JSON Schema Draft 2020-12 plus registry rules."""
+import json
 import re
 import sys
 from pathlib import Path
 
+import yaml
+from jsonschema import Draft202012Validator
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-TAGS_YAML = ROOT / "schemas" / "tags.yaml"
+SCHEMA_PATH = ROOT / "schemas" / "entry.schema.json"
+TAGS_PATH = ROOT / "schemas" / "tags.yaml"
+FACETS_PATH = ROOT / "schemas" / "facets.yaml"
 
-# 复用 build_index.py 的 frontmatter 解析器
+# The frontmatter parser is shared with the index builder to avoid parser drift.
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_index import parse_frontmatter
-
-REQUIRED_FIELDS = [
-    "id", "name_zh", "name_ja", "name_en", "category",
-    "exposure_level", "tags_cut", "tags_material",
-    "tags_accessory", "tags_state", "danbooru_tags",
-]
+from build_index import parse_frontmatter  # noqa: E402
 
 TAG_FIELD_PREFIX = {
     "tags_cut": "cut.",
@@ -30,94 +24,162 @@ TAG_FIELD_PREFIX = {
     "tags_accessory": "acc.",
     "tags_state": "st.",
 }
-
+FACET_FIELD_PREFIX = {
+    "garment_forms": "form.",
+    "style_themes": "theme.",
+    "wearing_contexts": "context.",
+}
 FORBIDDEN_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 
-def load_registered_schema():
-    if not TAGS_YAML.exists():
-        print(f"ERROR: 找不到标签字典 {TAGS_YAML}")
-        sys.exit(1)
-    text = TAGS_YAML.read_text(encoding="utf-8")
-    categories = set(re.findall(r"^\s*-\s*id:\s*([A-Z]{3})\s*$", text, re.M))
-    tags = set(re.findall(r"^\s*-\s*id:\s*((?:cut|mat|acc|st)\.[a-z0-9_]+)\s*$", text, re.M))
-    return categories, tags
+
+def load_yaml(path: Path):
+    if not path.exists():
+        raise FileNotFoundError(f"找不到 YAML 注册文件: {path.relative_to(ROOT)}")
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as exc:
+        raise ValueError(f"YAML 文件解析失败 {path.relative_to(ROOT)}: {exc}") from exc
+
+
+def load_registries():
+    tags_doc = load_yaml(TAGS_PATH)
+    facets_doc = load_yaml(FACETS_PATH)
+
+    categories = {
+        str(item.get("id"))
+        for item in tags_doc.get("categories", [])
+        if isinstance(item, dict) and item.get("id")
+    }
+    registered_tags = set()
+    for dimension in tags_doc.get("dimensions", {}).values():
+        for item in dimension.get("items", []):
+            if isinstance(item, dict) and item.get("id"):
+                registered_tags.add(str(item["id"]))
+
+    registered_facets = {}
+    for field, config in facets_doc.get("dimensions", {}).items():
+        registered_facets[field] = {
+            str(item.get("id"))
+            for item in config.get("items", [])
+            if isinstance(item, dict) and item.get("id")
+        }
+
+    return categories, registered_tags, registered_facets
+
+
+def format_path(parts):
+    return ".".join(str(part) for part in parts) if parts else "(root)"
+
 
 def main():
-    categories, registered_tags = load_registered_schema()
     errors = []
     seen_ids = {}
 
-    # 1. 检查 data/ 下是否误放图片
-    if DATA_DIR.exists():
-        for f in DATA_DIR.rglob("*"):
-            if f.is_file() and f.suffix.lower() in FORBIDDEN_EXTS:
-                errors.append(f"[PRIVACY] 禁止在 data/ 中存放图片文件: {f.relative_to(ROOT)}")
+    try:
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        categories, registered_tags, registered_facets = load_registries()
+    except (OSError, json.JSONDecodeError, ValueError, FileNotFoundError) as exc:
+        print(f"CONFIG ERROR: {exc}")
+        sys.exit(2)
 
-    # 2. 逐个校验词条
+    schema_categories = set(schema.get("properties", {}).get("category", {}).get("enum", []))
+    if schema_categories != categories:
+        errors.append(
+            "[CONFIG] entry.schema.json 的 category enum 与 tags.yaml 不一致: "
+            f"schema={sorted(schema_categories)}, registry={sorted(categories)}"
+        )
+
+    for field, prefix in FACET_FIELD_PREFIX.items():
+        if field not in registered_facets:
+            errors.append(f"[CONFIG] facets.yaml 缺少维度: {field}")
+            continue
+        if any(not value.startswith(prefix) for value in registered_facets[field]):
+            errors.append(f"[CONFIG] facets.yaml 中 {field} 存在错误前缀，应为 {prefix}")
+
+    validator = Draft202012Validator(schema)
     md_files = sorted(DATA_DIR.rglob("*.md")) if DATA_DIR.exists() else []
-    for md in md_files:
-        rel = md.relative_to(ROOT)
-        meta, _ = parse_frontmatter(md.read_text(encoding="utf-8"))
+
+    # 1. Keep binary artwork out of the metadata directory.
+    if DATA_DIR.exists():
+        for file_path in DATA_DIR.rglob("*"):
+            if file_path.is_file() and file_path.suffix.lower() in FORBIDDEN_EXTS:
+                errors.append(
+                    f"[PRIVACY] 禁止在 data/ 中存放图片文件: {file_path.relative_to(ROOT)}"
+                )
+
+    # 2. Validate every entry against the actual Draft 2020-12 schema.
+    for md_file in md_files:
+        rel = md_file.relative_to(ROOT)
+        try:
+            meta, _ = parse_frontmatter(md_file.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            errors.append(f"[{rel}] YAML Frontmatter 解析失败: {exc}")
+            continue
+
         if not meta:
             errors.append(f"[{rel}] 缺少有效的 YAML Frontmatter")
             continue
 
-        # 必填字段
-        for field in REQUIRED_FIELDS:
-            if field not in meta:
-                errors.append(f"[{rel}] 缺少必填字段: {field}")
+        for error in sorted(validator.iter_errors(meta), key=lambda item: list(item.absolute_path)):
+            errors.append(
+                f"[{rel}] Schema 错误 {format_path(error.absolute_path)}: {error.message}"
+            )
 
-        # ID 格式与唯一性
         entry_id = str(meta.get("id", ""))
+        category = str(meta.get("category", ""))
         if entry_id:
-            if not re.fullmatch(r"[A-Z]{3}-\d{2,3}", entry_id):
-                errors.append(f"[{rel}] ID 格式错误 (应为如 ANI-01): {entry_id}")
             if entry_id in seen_ids:
-                errors.append(f"[{rel}] ID 重复: {entry_id} (已存在于 {seen_ids[entry_id]})")
+                errors.append(
+                    f"[{rel}] ID 重复: {entry_id} (已存在于 {seen_ids[entry_id]})"
+                )
             else:
                 seen_ids[entry_id] = rel
+            if category and not entry_id.startswith(category + "-"):
+                errors.append(
+                    f"[{rel}] 旧版目录分类与 ID 前缀不一致: id={entry_id}, category={category}"
+                )
+            if not md_file.stem.startswith(entry_id + "-"):
+                errors.append(
+                    f"[{rel}] 文件名应以稳定 ID 开头: {md_file.name}"
+                )
 
-        # 分类校验
-        cat = str(meta.get("category", ""))
-        if cat and cat not in categories:
-            errors.append(f"[{rel}] 未注册的 category: {cat} (允许: {sorted(categories)})")
-        if entry_id and cat and not entry_id.startswith(cat + "-"):
-            errors.append(f"[{rel}] ID 前缀与 category 不一致: id={entry_id}, category={cat}")
-
-        # exposure_level 范围
-        exp = meta.get("exposure_level")
-        if isinstance(exp, int) and not (1 <= exp <= 5):
-            errors.append(f"[{rel}] exposure_level 必须在 1~5 之间: {exp}")
-        elif exp is not None and not isinstance(exp, int):
-            errors.append(f"[{rel}] exposure_level 必须为整数: {exp}")
-
-        # 标签白名单与命名空间校验
+        # Schema validates each namespace's shape; registries validate membership.
         for field, prefix in TAG_FIELD_PREFIX.items():
-            vals = meta.get(field, [])
-            if not isinstance(vals, list):
-                errors.append(f"[{rel}] {field} 必须是数组")
-                continue
-            for t in vals:
-                if not str(t).startswith(prefix):
-                    errors.append(f"[{rel}] {field} 中标签前缀错误: {t} (应以 {prefix} 开头)")
-                elif t not in registered_tags:
-                    errors.append(f"[{rel}] 使用了 schemas/tags.yaml 未注册标签: {t}")
+            values = meta.get(field, [])
+            if not isinstance(values, list):
+                continue  # A type error has already been reported by JSON Schema.
+            for tag in values:
+                tag = str(tag)
+                if not tag.startswith(prefix):
+                    continue  # A namespace error has already been reported by JSON Schema.
+                if tag not in registered_tags:
+                    errors.append(f"[{rel}] {field} 使用了未注册标签: {tag}")
 
-        # danbooru_tags 规范检查
-        db_tags = meta.get("danbooru_tags", [])
-        if isinstance(db_tags, list):
-            for t in db_tags:
-                if any(ch.isupper() for ch in str(t)) or " " in str(t):
-                    errors.append(f"[{rel}] danbooru_tags 应为小写下划线格式: '{t}'")
+        for field, prefix in FACET_FIELD_PREFIX.items():
+            values = meta.get(field, [])
+            if not isinstance(values, list):
+                continue  # A type error has already been reported by JSON Schema.
+            allowed = registered_facets.get(field, set())
+            for facet in values:
+                facet = str(facet)
+                if facet.startswith(prefix) and facet not in allowed:
+                    errors.append(f"[{rel}] {field} 使用了未注册分类维度值: {facet}")
 
-    print(f"已扫描词条: {len(md_files)} 个 | 已注册分类: {len(categories)} | 已注册标签: {len(registered_tags)}")
+    registered_facet_count = sum(len(values) for values in registered_facets.values())
+    print(
+        f"已扫描词条: {len(md_files)} 个 | Draft: 2020-12 | "
+        f"旧目录分类: {len(categories)} | 标签: {len(registered_tags)} | "
+        f"三维分类值: {registered_facet_count}"
+    )
     if errors:
         print(f"\nFAILED: 发现 {len(errors)} 个错误:")
-        for e in errors:
-            print("  -", e)
+        for error in errors:
+            print("  -", error)
         sys.exit(1)
 
-    print("PASS: 所有词条均符合 Schema 与标签字典规范。")
+    print("PASS: 所有词条均通过 Draft 2020-12 Schema 与注册表校验。")
+
 
 if __name__ == "__main__":
     main()

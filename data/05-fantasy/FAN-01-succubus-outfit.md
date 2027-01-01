@@ -6,6 +6,9 @@ name_en: Succubus Outfit
 aliases: [恶魔装]
 category: FAN
 subtype: 魔物娘招牌
+garment_forms: [form.bodysuit]
+style_themes: [theme.fantasy_demon]
+wearing_contexts: [context.cosplay, context.roleplay]
 exposure_level: 4
 rating: 5
 tags_cut: [cut.highleg, cut.strapless, cut.keyhole]

@@ -6,6 +6,9 @@ name_en: Micro Bikini
 aliases: [极小比基尼]
 category: SWM
 subtype: 极简泳装
+garment_forms: [form.bikini]
+style_themes: [theme.minimalist_swimwear]
+wearing_contexts: [context.swimwear]
 exposure_level: 5
 rating: 4
 tags_cut: [cut.halterneck, cut.highleg]

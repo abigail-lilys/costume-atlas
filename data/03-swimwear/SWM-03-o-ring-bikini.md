@@ -6,13 +6,16 @@ name_en: O-Ring Bikini
 aliases: [圆环泳装]
 category: SWM
 subtype: 五金结构泳装
+garment_forms: [form.bikini]
+style_themes: [theme.hardware_accent]
+wearing_contexts: [context.swimwear]
 exposure_level: 4
 rating: 4
 tags_cut: [cut.o_ring, cut.halterneck, cut.highleg]
 tags_material: [mat.pvc, mat.leather]
 tags_accessory: [acc.choker]
 tags_state: [st.intact]
-danbooru_tags: [o-ring_bikini, o-ring, bikini, metal_ring]
+danbooru_tags: [o_ring_bikini, o_ring, bikini, metal_ring]
 common_palettes: [黑+银环, 红+金环, 白+金环]
 character_archetypes: [酷系, 朋克风, 御姐]
 image_path: ../images/03-swimwear/SWM-03.webp

@@ -6,6 +6,9 @@ name_en: Classic Bunny Girl
 aliases: [兔女郎, 赌场兔女郎]
 category: ANI
 subtype: 招牌看板娘
+garment_forms: [form.bodysuit]
+style_themes: [theme.bunny_girl]
+wearing_contexts: [context.performance_costume, context.cosplay]
 exposure_level: 3
 rating: 5
 tags_cut: [cut.highleg, cut.strapless, cut.backless]

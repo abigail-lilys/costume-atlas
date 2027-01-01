@@ -6,6 +6,9 @@ name_en: Cow Print Bikini
 aliases: [乳牛纹泳装]
 category: ANI
 subtype: 花纹主题比基尼
+garment_forms: [form.bikini]
+style_themes: [theme.animal_motif, theme.cow_print]
+wearing_contexts: [context.swimwear, context.cosplay]
 exposure_level: 4
 rating: 4
 tags_cut: [cut.halterneck, cut.highleg]

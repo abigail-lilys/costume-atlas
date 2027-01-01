@@ -6,6 +6,9 @@ name_en: Latex Catsuit
 aliases: [胶衣, 橡胶紧身衣]
 category: BND
 subtype: 材质癖好核心
+garment_forms: [form.catsuit]
+style_themes: [theme.latex]
+wearing_contexts: [context.fetishwear, context.cosplay]
 exposure_level: 1
 rating: 5
 tags_cut: [cut.front_zip, cut.crotchless]
