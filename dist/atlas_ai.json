@@ -2,11 +2,11 @@
   "schema_version": "3.5.0",
   "registry_versions": {
     "entry_schema": "3.1.0",
-    "structure_tags": "1.0.0",
+    "structure_tags": "1.2.0",
     "tag_migrations": "1.0.0",
     "facets": "1.0.0",
-    "legacy_tags": "2.1.0",
-    "semantic_governance": "1.1.0",
+    "legacy_tags": "2.3.0",
+    "semantic_governance": "1.2.0",
     "relations": "1.2.0",
     "alias_evidence_governance": "1.0.0",
     "entry_relations": "0.1.0"
@@ -311,13 +311,13 @@
     "tags_cut": [
       {
         "id": "cut.highleg",
-        "zh": "高开叉",
+        "zh": "高腿口剪裁",
         "ja": "ハイレグ",
         "en": "highleg",
         "visual_cues": [
           "裤脚线高于胯骨",
-          "拉长腿部视觉比例",
-          "强调髋部弧线"
+          "腿口向腰侧上扬",
+          "改变泳装/连体衣腿口与髋部外轮廓"
         ]
       },
       {
@@ -626,13 +626,14 @@
     "tags_silhouette": [
       {
         "id": "sil.highleg",
-        "zh": "高开叉轮廓",
+        "zh": "高腿口轮廓",
         "ja": "ハイレグライン",
         "en": "high-leg cut",
-        "description": "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
+        "description": "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "visual_cues": [
           "裤脚线高于胯骨",
-          "腿口向腰侧上扬"
+          "腿口向腰侧上扬",
+          "开口属于裤/连体衣腿口而非裙片侧缝"
         ]
       },
       {
@@ -713,6 +714,18 @@
           "裆部未由连续布片覆盖",
           "分片或系带形成开口"
         ]
+      },
+      {
+        "id": "opening.side_slit",
+        "zh": "裙侧开衩",
+        "ja": "サイドスリット",
+        "en": "side slit",
+        "description": "裙装或长袍从下摆侧缝向上延伸至上方的开衩；开口一端与下摆连通，属于裙片开口，不等同于泳装/连体衣的高腿口轮廓。若侧面开口起于腰胯而未连通下摆，应另行评估为 hip vent，不得自动映射到本标签。",
+        "visual_cues": [
+          "开口从下摆侧缝向上延伸并与下摆连通，两侧有连续、可辨的布边。",
+          "迈步时前后裙片分离，开衩根部出现与动作方向一致的局部张力。",
+          "开衩根部有合理的缝份、加固或止口处理，不呈现无缘由的撕裂。"
+        ]
       }
     ],
     "tags_closure": [
@@ -725,6 +738,18 @@
         "visual_cues": [
           "前中线可见拉链齿或拉头",
           "拉链两侧布边相接"
+        ]
+      },
+      {
+        "id": "closure.pankou",
+        "zh": "盘扣闭合",
+        "ja": "盤扣留め",
+        "en": "pankou frog-button closure",
+        "description": "通过布制盘扣与扣袢形成的结扣式衣襟闭合；只有在盘扣承担实际闭合功能时使用。",
+        "visual_cues": [
+          "盘扣结与对应扣袢沿衣襟闭合边成对出现",
+          "扣袢固定于相叠前襟边缘，盘扣连接后限制衣襟张开",
+          "盘扣数量、间距和路径服从具体服装结构，不作为随机装饰铆钉"
         ]
       }
     ],
@@ -743,22 +768,22 @@
     ]
   },
   "semantic_registry": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "default_status": "active",
     "lifecycle_overrides": {},
     "nodes": {
       "cut.highleg": {
         "id": "cut.highleg",
         "kind": "legacy_tag:cut",
-        "zh": "高开叉",
+        "zh": "高腿口剪裁",
         "en": "highleg",
         "ja": "ハイレグ",
         "definition": "",
         "description": "",
         "visual_cues": [
           "裤脚线高于胯骨",
-          "拉长腿部视觉比例",
-          "强调髋部弧线"
+          "腿口向腰侧上扬",
+          "改变泳装/连体衣腿口与髋部外轮廓"
         ],
         "aliases": [],
         "status": "active",
@@ -1313,14 +1338,15 @@
       "sil.highleg": {
         "id": "sil.highleg",
         "kind": "structure_tag:silhouette",
-        "zh": "高开叉轮廓",
+        "zh": "高腿口轮廓",
         "en": "high-leg cut",
         "ja": "ハイレグライン",
         "definition": "",
-        "description": "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
+        "description": "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "visual_cues": [
           "裤脚线高于胯骨",
-          "腿口向腰侧上扬"
+          "腿口向腰侧上扬",
+          "开口属于裤/连体衣腿口而非裙片侧缝"
         ],
         "aliases": [],
         "status": "active",
@@ -1446,6 +1472,24 @@
         "replacement": null,
         "lifecycle_reason": ""
       },
+      "opening.side_slit": {
+        "id": "opening.side_slit",
+        "kind": "structure_tag:opening",
+        "zh": "裙侧开衩",
+        "en": "side slit",
+        "ja": "サイドスリット",
+        "definition": "",
+        "description": "裙装或长袍从下摆侧缝向上延伸至上方的开衩；开口一端与下摆连通，属于裙片开口，不等同于泳装/连体衣的高腿口轮廓。若侧面开口起于腰胯而未连通下摆，应另行评估为 hip vent，不得自动映射到本标签。",
+        "visual_cues": [
+          "开口从下摆侧缝向上延伸并与下摆连通，两侧有连续、可辨的布边。",
+          "迈步时前后裙片分离，开衩根部出现与动作方向一致的局部张力。",
+          "开衩根部有合理的缝份、加固或止口处理，不呈现无缘由的撕裂。"
+        ],
+        "aliases": [],
+        "status": "active",
+        "replacement": null,
+        "lifecycle_reason": ""
+      },
       "closure.front_zip": {
         "id": "closure.front_zip",
         "kind": "structure_tag:closure",
@@ -1457,6 +1501,24 @@
         "visual_cues": [
           "前中线可见拉链齿或拉头",
           "拉链两侧布边相接"
+        ],
+        "aliases": [],
+        "status": "active",
+        "replacement": null,
+        "lifecycle_reason": ""
+      },
+      "closure.pankou": {
+        "id": "closure.pankou",
+        "kind": "structure_tag:closure",
+        "zh": "盘扣闭合",
+        "en": "pankou frog-button closure",
+        "ja": "盤扣留め",
+        "definition": "",
+        "description": "通过布制盘扣与扣袢形成的结扣式衣襟闭合；只有在盘扣承担实际闭合功能时使用。",
+        "visual_cues": [
+          "盘扣结与对应扣袢沿衣襟闭合边成对出现",
+          "扣袢固定于相叠前襟边缘，盘扣连接后限制衣襟张开",
+          "盘扣数量、间距和路径服从具体服装结构，不作为随机装饰铆钉"
         ],
         "aliases": [],
         "status": "active",
@@ -2158,7 +2220,7 @@
         "cut.highleg",
         "highleg",
         "ハイレグ",
-        "高开叉"
+        "高腿口剪裁"
       ],
       "cut.keyhole": [
         "cut.keyhole",
@@ -2377,10 +2439,9 @@
         "sil.highleg",
         "ハイレグ",
         "ハイレグライン",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口轮廓"
       ],
       "sil.halterneck": [
         "halter neckline",
@@ -2440,6 +2501,13 @@
         "裆部功能性开口",
         "裆部镂空"
       ],
+      "opening.side_slit": [
+        "opening.side_slit",
+        "side slit",
+        "サイドスリット",
+        "侧开衩",
+        "裙侧开衩"
+      ],
       "closure.front_zip": [
         "center front zipper",
         "center-front zipper",
@@ -2447,6 +2515,13 @@
         "フロントファスナー",
         "前中拉链",
         "前拉链"
+      ],
+      "closure.pankou": [
+        "closure.pankou",
+        "pankou frog-button closure",
+        "盘扣",
+        "盘扣闭合",
+        "盤扣留め"
       ],
       "connection.o_ring": [
         "O-ring connector",
@@ -2710,8 +2785,8 @@
     },
     "alias_records": [
       {
-        "term": "高开叉",
-        "normalized_term": "高开叉",
+        "term": "高腿口剪裁",
+        "normalized_term": "高腿口剪裁",
         "locale": "zh-Hans",
         "target": "cut.highleg",
         "source_kind": "canonical_label",
@@ -4462,8 +4537,8 @@
         "evidence_gap": ""
       },
       {
-        "term": "高开叉轮廓",
-        "normalized_term": "高开叉轮廓",
+        "term": "高腿口轮廓",
+        "normalized_term": "高腿口轮廓",
         "locale": "zh-Hans",
         "target": "sil.highleg",
         "source_kind": "canonical_label",
@@ -4846,6 +4921,54 @@
         "evidence_gap": ""
       },
       {
+        "term": "裙侧开衩",
+        "normalized_term": "裙侧开衩",
+        "locale": "zh-Hans",
+        "target": "opening.side_slit",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
+        "term": "side slit",
+        "normalized_term": "side slit",
+        "locale": "en",
+        "target": "opening.side_slit",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
+        "term": "サイドスリット",
+        "normalized_term": "サイドスリット",
+        "locale": "ja",
+        "target": "opening.side_slit",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
+        "term": "opening.side_slit",
+        "normalized_term": "opening.side slit",
+        "locale": "und",
+        "target": "opening.side_slit",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
         "term": "前中拉链",
         "normalized_term": "前中拉链",
         "locale": "zh-Hans",
@@ -4886,6 +5009,54 @@
         "normalized_term": "closure.front zip",
         "locale": "und",
         "target": "closure.front_zip",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
+        "term": "盘扣闭合",
+        "normalized_term": "盘扣闭合",
+        "locale": "zh-Hans",
+        "target": "closure.pankou",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
+        "term": "pankou frog-button closure",
+        "normalized_term": "pankou frog button closure",
+        "locale": "en",
+        "target": "closure.pankou",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
+        "term": "盤扣留め",
+        "normalized_term": "盤扣留め",
+        "locale": "ja",
+        "target": "closure.pankou",
+        "source_kind": "canonical_label",
+        "status": "active",
+        "review_status": "not_applicable",
+        "evidence_basis": "canonical_registry_label",
+        "evidence_records": [],
+        "evidence_gap": ""
+      },
+      {
+        "term": "closure.pankou",
+        "normalized_term": "closure.pankou",
+        "locale": "und",
+        "target": "closure.pankou",
         "source_kind": "canonical_label",
         "status": "active",
         "review_status": "not_applicable",
@@ -7042,16 +7213,16 @@
         "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。"
       },
       {
-        "term": "高开叉",
-        "normalized_term": "高开叉",
+        "term": "侧开衩",
+        "normalized_term": "侧开衩",
         "locale": "zh-Hans",
-        "target": "sil.highleg",
+        "target": "opening.side_slit",
         "source_kind": "governed_alias",
         "status": "active",
         "review_status": "needs_review",
         "evidence_basis": "editorial_hypothesis",
         "evidence_records": [],
-        "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。"
+        "evidence_gap": "与规范标签“裙侧开衩”语义接近，暂作为简化检索别名；需由专业审校人确认其是否覆盖所有侧缝开衩类型。"
       },
       {
         "term": "挂脖",
@@ -7160,13 +7331,25 @@
         "evidence_basis": "editorial_hypothesis",
         "evidence_records": [],
         "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。"
+      },
+      {
+        "term": "盘扣",
+        "normalized_term": "盘扣",
+        "locale": "zh-Hans",
+        "target": "closure.pankou",
+        "source_kind": "governed_alias",
+        "status": "active",
+        "review_status": "needs_review",
+        "evidence_basis": "editorial_hypothesis",
+        "evidence_records": [],
+        "evidence_gap": "项目内使用的结构术语候选；需由服装史/制版专业审校人确认不同盘扣类型与扣袢命名边界。"
       }
     ],
     "alias_record_index": {
-      "高开叉": [
+      "高腿口剪裁": [
         {
-          "term": "高开叉",
-          "normalized_term": "高开叉",
+          "term": "高腿口剪裁",
+          "normalized_term": "高腿口剪裁",
           "locale": "zh-Hans",
           "target": "cut.highleg",
           "source_kind": "canonical_label",
@@ -7175,18 +7358,6 @@
           "evidence_basis": "canonical_registry_label",
           "evidence_records": [],
           "evidence_gap": ""
-        },
-        {
-          "term": "高开叉",
-          "normalized_term": "高开叉",
-          "locale": "zh-Hans",
-          "target": "sil.highleg",
-          "source_kind": "governed_alias",
-          "status": "active",
-          "review_status": "needs_review",
-          "evidence_basis": "editorial_hypothesis",
-          "evidence_records": [],
-          "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。"
         }
       ],
       "highleg": [
@@ -9351,10 +9522,10 @@
           "evidence_gap": ""
         }
       ],
-      "高开叉轮廓": [
+      "高腿口轮廓": [
         {
-          "term": "高开叉轮廓",
-          "normalized_term": "高开叉轮廓",
+          "term": "高腿口轮廓",
+          "normalized_term": "高腿口轮廓",
           "locale": "zh-Hans",
           "target": "sil.highleg",
           "source_kind": "canonical_label",
@@ -9833,6 +10004,62 @@
           "evidence_gap": ""
         }
       ],
+      "裙侧开衩": [
+        {
+          "term": "裙侧开衩",
+          "normalized_term": "裙侧开衩",
+          "locale": "zh-Hans",
+          "target": "opening.side_slit",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
+      "side slit": [
+        {
+          "term": "side slit",
+          "normalized_term": "side slit",
+          "locale": "en",
+          "target": "opening.side_slit",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
+      "サイドスリット": [
+        {
+          "term": "サイドスリット",
+          "normalized_term": "サイドスリット",
+          "locale": "ja",
+          "target": "opening.side_slit",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
+      "opening.side slit": [
+        {
+          "term": "opening.side_slit",
+          "normalized_term": "opening.side slit",
+          "locale": "und",
+          "target": "opening.side_slit",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
       "前中拉链": [
         {
           "term": "前中拉链",
@@ -9905,6 +10132,62 @@
           "normalized_term": "closure.front zip",
           "locale": "und",
           "target": "closure.front_zip",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
+      "盘扣闭合": [
+        {
+          "term": "盘扣闭合",
+          "normalized_term": "盘扣闭合",
+          "locale": "zh-Hans",
+          "target": "closure.pankou",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
+      "pankou frog button closure": [
+        {
+          "term": "pankou frog-button closure",
+          "normalized_term": "pankou frog button closure",
+          "locale": "en",
+          "target": "closure.pankou",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
+      "盤扣留め": [
+        {
+          "term": "盤扣留め",
+          "normalized_term": "盤扣留め",
+          "locale": "ja",
+          "target": "closure.pankou",
+          "source_kind": "canonical_label",
+          "status": "active",
+          "review_status": "not_applicable",
+          "evidence_basis": "canonical_registry_label",
+          "evidence_records": [],
+          "evidence_gap": ""
+        }
+      ],
+      "closure.pankou": [
+        {
+          "term": "closure.pankou",
+          "normalized_term": "closure.pankou",
+          "locale": "und",
+          "target": "closure.pankou",
           "source_kind": "canonical_label",
           "status": "active",
           "review_status": "not_applicable",
@@ -12235,6 +12518,20 @@
           "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。"
         }
       ],
+      "侧开衩": [
+        {
+          "term": "侧开衩",
+          "normalized_term": "侧开衩",
+          "locale": "zh-Hans",
+          "target": "opening.side_slit",
+          "source_kind": "governed_alias",
+          "status": "active",
+          "review_status": "needs_review",
+          "evidence_basis": "editorial_hypothesis",
+          "evidence_records": [],
+          "evidence_gap": "与规范标签“裙侧开衩”语义接近，暂作为简化检索别名；需由专业审校人确认其是否覆盖所有侧缝开衩类型。"
+        }
+      ],
       "抹胸": [
         {
           "term": "抹胸",
@@ -12318,15 +12615,29 @@
           "evidence_records": [],
           "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。"
         }
+      ],
+      "盘扣": [
+        {
+          "term": "盘扣",
+          "normalized_term": "盘扣",
+          "locale": "zh-Hans",
+          "target": "closure.pankou",
+          "source_kind": "governed_alias",
+          "status": "active",
+          "review_status": "needs_review",
+          "evidence_basis": "editorial_hypothesis",
+          "evidence_records": [],
+          "evidence_gap": "项目内使用的结构术语候选；需由服装史/制版专业审校人确认不同盘扣类型与扣袢命名边界。"
+        }
       ]
     },
     "alias_review_summary": {
-      "needs_review": 41,
+      "needs_review": 42,
       "verified": 0,
       "rejected": 0
     },
     "alias_status_summary": {
-      "active": 41,
+      "active": 42,
       "deprecated": 0,
       "retired": 0
     },
@@ -12424,6 +12735,9 @@
       ],
       "closure.front zip": [
         "closure.front_zip"
+      ],
+      "closure.pankou": [
+        "closure.pankou"
       ],
       "connection.o ring": [
         "connection.o_ring"
@@ -12702,6 +13016,9 @@
       "opening.keyhole": [
         "opening.keyhole"
       ],
+      "opening.side slit": [
+        "opening.side_slit"
+      ],
       "opening.sideboob": [
         "opening.sideboob"
       ],
@@ -12725,6 +13042,9 @@
       ],
       "o形金属环连接": [
         "connection.o_ring"
+      ],
+      "pankou frog button closure": [
+        "closure.pankou"
       ],
       "pantyhose": [
         "acc.pantyhose"
@@ -12758,6 +13078,9 @@
       ],
       "side bust opening": [
         "opening.sideboob"
+      ],
+      "side slit": [
+        "opening.side_slit"
       ],
       "sideboob": [
         "cut.sideboob"
@@ -12927,6 +13250,9 @@
       "サイドカットアウト": [
         "opening.sideboob"
       ],
+      "サイドスリット": [
+        "opening.side_slit"
+      ],
       "サイハイブーツ": [
         "acc.thigh_boots"
       ],
@@ -13021,6 +13347,9 @@
       ],
       "侧向胸部开口": [
         "opening.sideboob"
+      ],
+      "侧开衩": [
+        "opening.side_slit"
       ],
       "侧胸开口": [
         "opening.sideboob"
@@ -13217,6 +13546,15 @@
       "皮革绑带": [
         "acc.harness"
       ],
+      "盘扣": [
+        "closure.pankou"
+      ],
+      "盘扣闭合": [
+        "closure.pankou"
+      ],
+      "盤扣留め": [
+        "closure.pankou"
+      ],
       "着崩れ": [
         "st.disheveled"
       ],
@@ -13297,6 +13635,9 @@
       ],
       "裆部镂空": [
         "opening.crotchless"
+      ],
+      "裙侧开衩": [
+        "opening.side_slit"
       ],
       "角色扮演": [
         "context.cosplay"
@@ -13386,17 +13727,16 @@
       "颈后挂带": [
         "sil.halterneck"
       ],
-      "高开叉": [
-        "cut.highleg",
-        "sil.highleg"
-      ],
-      "高开叉轮廓": [
-        "sil.highleg"
-      ],
       "高腿剪裁": [
         "sil.highleg"
       ],
       "高腿口": [
+        "sil.highleg"
+      ],
+      "高腿口剪裁": [
+        "cut.highleg"
+      ],
+      "高腿口轮廓": [
         "sil.highleg"
       ]
     },
@@ -13444,10 +13784,6 @@
       "金属圆环连接": [
         "connection.o_ring",
         "cut.o_ring"
-      ],
-      "高开叉": [
-        "cut.highleg",
-        "sil.highleg"
       ]
     },
     "relation_version": "1.2.0",
@@ -13821,15 +14157,15 @@
       "scope": "internal_curated_regression_set_not_external_gold_standard"
     },
     "alias_governance": {
-      "version": "1.1.0",
-      "explicit_alias_count": 41,
+      "version": "1.2.0",
+      "explicit_alias_count": 42,
       "review_status": {
-        "needs_review": 41,
+        "needs_review": 42,
         "verified": 0,
         "rejected": 0
       },
       "lifecycle_status": {
-        "active": 41,
+        "active": 42,
         "deprecated": 0,
         "retired": 0
       },
@@ -13853,7 +14189,7 @@
     },
     "note": "Deterministic alias/lexical retrieval with multi-facet filters and explainable graph paths; no embeddings are bundled."
   },
-  "generated_at": "2027-01-02T12:13:46.106173+00:00",
+  "generated_at": "2027-01-02T12:51:48.981237+00:00",
   "total_entries": 22,
   "entries": [
     {
@@ -14018,10 +14354,10 @@
         "露背",
         "露背开口",
         "领结/领圈",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A close-fitting one-piece garment covering the torso and usually the crotch.",
@@ -14034,9 +14370,9 @@
         "依靠上缘松紧或鱼骨支撑",
         "反光集中于曲率最大处",
         "常用交叉细带或系带固定",
-        "强调髋部弧线",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "易呈现轻微勒痕",
         "易形成密集细褶",
         "由侧缝或系带维持衣身",
@@ -14045,12 +14381,12 @@
         "肩部无承重肩带",
         "背部大面积不覆盖，形成连续的背部负空间。",
         "腿口向腰侧上扬",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "轻薄垂坠",
         "高对比硬边高光"
       ],
-      "search_blob": "ani-01 经典兔女郎 バニーガール classic bunny girl ani 招牌看板娘 兔女郎 赌场兔女郎 playboy_bunny bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 高开叉抹胸连体紧身衣搭配标志性兔耳、领结、假袖口与网袜，最具辨识度的经典符号。 acc.bowtie acc.bunny_ears acc.fishnets acc.wrist_cuffs backless bodysuit bowtie bunny girl bunny_ears context.cosplay context.performance_costume cosplay cut.backless cut.highleg cut.strapless fishnet_stockings form.bodysuit high leg cut high-leg cut highleg intact mat.pvc mat.satin open back open-back opening.backless performance costume satin sil.highleg sil.strapless st.intact strapless strapless construction theme.bunny_girl vinyl wrist_cuffs ウサ耳 エナメル カフス サテン / シルク ストラップレス チューブトップ ハイレグ ハイレグライン バックレス 亮面皮 假袖口 兔女郎主题 兔耳发箍 大露背 完好/标准穿着 抹胸 抹胸/无肩带 抹胸式 无肩带上身 无肩带构型 渔网袜 漆皮 漆皮/pvc 網タイツ 缎面/丝绸 背中開き 舞台与表演服装 蝶ネクタイ 角色扮演 连体紧身衣 连身紧身衣 露背 露背开口 领结/领圈 高开叉 高开叉轮廓 高腿剪裁 高腿口 a close-fitting one-piece garment covering the torso and usually the crotch. costume use for portraying a character or recognizable fictional archetype. stage, show or performance-oriented costume use. the recognizable bunny-ear, bowtie and cuff visual motif. 上缘横向环绕躯干 上身没有肩带，主要由上缘、内衬或结构支撑固定。 丝滑流动渐变高光 依靠上缘松紧或鱼骨支撑 反光集中于曲率最大处 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易呈现轻微勒痕 易形成密集细褶 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 肩部无承重肩带 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 高对比硬边高光 cut.highleg cut.strapless cut.backless sil.highleg sil.strapless opening.backless mat.pvc mat.satin acc.bunny_ears acc.bowtie acc.wrist_cuffs acc.fishnets st.intact form.bodysuit theme.bunny_girl context.performance_costume context.cosplay",
+      "search_blob": "ani-01 经典兔女郎 バニーガール classic bunny girl ani 招牌看板娘 兔女郎 赌场兔女郎 playboy_bunny bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 高开叉抹胸连体紧身衣搭配标志性兔耳、领结、假袖口与网袜，最具辨识度的经典符号。 acc.bowtie acc.bunny_ears acc.fishnets acc.wrist_cuffs backless bodysuit bowtie bunny girl bunny_ears context.cosplay context.performance_costume cosplay cut.backless cut.highleg cut.strapless fishnet_stockings form.bodysuit high leg cut high-leg cut highleg intact mat.pvc mat.satin open back open-back opening.backless performance costume satin sil.highleg sil.strapless st.intact strapless strapless construction theme.bunny_girl vinyl wrist_cuffs ウサ耳 エナメル カフス サテン / シルク ストラップレス チューブトップ ハイレグ ハイレグライン バックレス 亮面皮 假袖口 兔女郎主题 兔耳发箍 大露背 完好/标准穿着 抹胸 抹胸/无肩带 抹胸式 无肩带上身 无肩带构型 渔网袜 漆皮 漆皮/pvc 網タイツ 缎面/丝绸 背中開き 舞台与表演服装 蝶ネクタイ 角色扮演 连体紧身衣 连身紧身衣 露背 露背开口 领结/领圈 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a close-fitting one-piece garment covering the torso and usually the crotch. costume use for portraying a character or recognizable fictional archetype. stage, show or performance-oriented costume use. the recognizable bunny-ear, bowtie and cuff visual motif. 上缘横向环绕躯干 上身没有肩带，主要由上缘、内衬或结构支撑固定。 丝滑流动渐变高光 依靠上缘松紧或鱼骨支撑 反光集中于曲率最大处 常用交叉细带或系带固定 开口属于裤/连体衣腿口而非裙片侧缝 折痕生硬锐利 改变泳装/连体衣腿口与髋部外轮廓 易呈现轻微勒痕 易形成密集细褶 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 肩部无承重肩带 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 轻薄垂坠 高对比硬边高光 cut.highleg cut.strapless cut.backless sil.highleg sil.strapless opening.backless mat.pvc mat.satin acc.bunny_ears acc.bowtie acc.wrist_cuffs acc.fishnets st.intact form.bodysuit theme.bunny_girl context.performance_costume context.cosplay",
       "related_entries": [
         {
           "id": "ANI-02",
@@ -14243,10 +14579,10 @@
         "露背",
         "露背开口",
         "领结/领圈",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A close-fitting one-piece garment covering the torso and usually the crotch.",
@@ -14261,9 +14597,9 @@
         "侧面可见胸部外缘轮廓",
         "反光集中于曲率最大处",
         "常用交叉细带或系带固定",
-        "强调髋部弧线",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "易产生勒肉微凹",
         "易呈现轻微勒痕",
         "由侧缝或系带维持衣身",
@@ -14275,11 +14611,11 @@
         "菱形网格随身体曲面拉伸畸变",
         "袖窿或侧片向下延伸",
         "袖窿深开",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "高对比硬边高光"
       ],
-      "search_blob": "ani-02 逆兔女郎 逆バニー reverse bunny suit ani 兔女郎衍生变体 反转兔女郎 镂空兔女郎 reverse_bunny_suit bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 对经典兔女郎“遮挡区域”做拓扑反转，保留全部标志性符号配饰，以极简遮挡制造强烈的视觉反差。 acc.bowtie acc.bunny_ears acc.fishnets acc.wrist_cuffs backless bodysuit bowtie bunny girl bunny_ears context.cosplay context.performance_costume cosplay cut.backless cut.highleg cut.sideboob cut.strapless fishnet fishnet_stockings form.bodysuit high leg cut high-leg cut highleg intact mat.fishnet mat.pvc open back open-back opening.backless opening.sideboob performance costume side-bust opening sideboob sil.highleg sil.strapless st.intact strapless strapless construction theme.bunny_girl vinyl wrist_cuffs ウサ耳 エナメル カフス サイドカットアウト ストラップレス チューブトップ ハイレグ ハイレグライン バックレス 亮面皮 侧向胸部开口 侧胸开口 侧胸镂空 假袖口 兔女郎主题 兔耳发箍 大露背 完好/标准穿着 抹胸 抹胸/无肩带 抹胸式 无肩带上身 无肩带构型 横乳 渔网袜 漆皮 漆皮/pvc 網 網タイツ 网眼织物 背中開き 舞台与表演服装 蝶ネクタイ 角色扮演 连体紧身衣 连身紧身衣 露侧乳 露背 露背开口 领结/领圈 高开叉 高开叉轮廓 高腿剪裁 高腿口 a close-fitting one-piece garment covering the torso and usually the crotch. costume use for portraying a character or recognizable fictional archetype. stage, show or performance-oriented costume use. the recognizable bunny-ear, bowtie and cuff visual motif. 上缘横向环绕躯干 上身没有肩带，主要由上缘、内衬或结构支撑固定。 依靠上缘松紧或鱼骨支撑 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易产生勒肉微凹 易呈现轻微勒痕 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 肩部无承重肩带 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 菱形网格随身体曲面拉伸畸变 袖窿或侧片向下延伸 袖窿深开 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 高对比硬边高光 cut.highleg cut.backless cut.strapless cut.sideboob sil.highleg sil.strapless opening.backless opening.sideboob mat.pvc mat.fishnet acc.bunny_ears acc.bowtie acc.wrist_cuffs acc.fishnets st.intact form.bodysuit theme.bunny_girl context.performance_costume context.cosplay",
+      "search_blob": "ani-02 逆兔女郎 逆バニー reverse bunny suit ani 兔女郎衍生变体 反转兔女郎 镂空兔女郎 reverse_bunny_suit bunny_ears bowtie wrist_cuffs fishnet_pantyhose highleg 对经典兔女郎“遮挡区域”做拓扑反转，保留全部标志性符号配饰，以极简遮挡制造强烈的视觉反差。 acc.bowtie acc.bunny_ears acc.fishnets acc.wrist_cuffs backless bodysuit bowtie bunny girl bunny_ears context.cosplay context.performance_costume cosplay cut.backless cut.highleg cut.sideboob cut.strapless fishnet fishnet_stockings form.bodysuit high leg cut high-leg cut highleg intact mat.fishnet mat.pvc open back open-back opening.backless opening.sideboob performance costume side-bust opening sideboob sil.highleg sil.strapless st.intact strapless strapless construction theme.bunny_girl vinyl wrist_cuffs ウサ耳 エナメル カフス サイドカットアウト ストラップレス チューブトップ ハイレグ ハイレグライン バックレス 亮面皮 侧向胸部开口 侧胸开口 侧胸镂空 假袖口 兔女郎主题 兔耳发箍 大露背 完好/标准穿着 抹胸 抹胸/无肩带 抹胸式 无肩带上身 无肩带构型 横乳 渔网袜 漆皮 漆皮/pvc 網 網タイツ 网眼织物 背中開き 舞台与表演服装 蝶ネクタイ 角色扮演 连体紧身衣 连身紧身衣 露侧乳 露背 露背开口 领结/领圈 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a close-fitting one-piece garment covering the torso and usually the crotch. costume use for portraying a character or recognizable fictional archetype. stage, show or performance-oriented costume use. the recognizable bunny-ear, bowtie and cuff visual motif. 上缘横向环绕躯干 上身没有肩带，主要由上缘、内衬或结构支撑固定。 依靠上缘松紧或鱼骨支撑 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 常用交叉细带或系带固定 开口属于裤/连体衣腿口而非裙片侧缝 折痕生硬锐利 改变泳装/连体衣腿口与髋部外轮廓 易产生勒肉微凹 易呈现轻微勒痕 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 肩部无承重肩带 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 菱形网格随身体曲面拉伸畸变 袖窿或侧片向下延伸 袖窿深开 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 高对比硬边高光 cut.highleg cut.backless cut.strapless cut.sideboob sil.highleg sil.strapless opening.backless opening.sideboob mat.pvc mat.fishnet acc.bunny_ears acc.bowtie acc.wrist_cuffs acc.fishnets st.intact form.bodysuit theme.bunny_girl context.performance_costume context.cosplay",
       "related_entries": [
         {
           "id": "ANI-01",
@@ -14428,10 +14764,10 @@
         "铃铛",
         "项圈/Choker",
         "颈后挂带",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A design organized around an animal identity or animal-inspired visual cues.",
@@ -14440,20 +14776,20 @@
         "Cow-pattern markings used as the main visual motif.",
         "Pool, beach or other swimwear-oriented use.",
         "丝滑流动渐变高光",
-        "强调髋部弧线",
-        "拉长腿部视觉比例",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "易形成密集细褶",
         "肩头与锁骨完全暴露",
         "肩带向颈后汇合",
         "肩带绕颈或在颈后固定，肩部与锁骨区域开放。",
         "腿口向腰侧上扬",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "轻薄垂坠",
         "颈后承担上身固定",
         "颈后系带承重"
       ],
-      "search_blob": "ani-03 奶牛比基尼 牛柄ビキニ cow print bikini ani 花纹主题比基尼 乳牛纹泳装 cow_print bikini cow_ears bell choker cow_horns 黑白不规则乳牛斑纹搭配项圈铃铛，常见于主题活动或丰满体型角色造型。 acc.bell acc.choker animal motif bell bikini bovine print choker context.cosplay context.swimwear cosplay cow print cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.satin satin sil.halterneck sil.highleg st.intact swimwear theme.animal_motif theme.cow_print サテン / シルク チョーカー ハイレグ ハイレグライン ホルターネック 动物拟态主题 动物纹样 奶牛斑纹 奶牛斑纹主题 奶牛纹 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装 泳装场景 缎面/丝绸 角色扮演 鈴 铃铛 项圈/choker 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a design organized around an animal identity or animal-inspired visual cues. a two-piece swimwear construction with separate upper and lower pieces. costume use for portraying a character or recognizable fictional archetype. cow-pattern markings used as the main visual motif. pool, beach or other swimwear-oriented use. 丝滑流动渐变高光 强调髋部弧线 拉长腿部视觉比例 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 颈后承担上身固定 颈后系带承重 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin acc.choker acc.bell st.intact form.bikini theme.animal_motif theme.cow_print context.swimwear context.cosplay",
+      "search_blob": "ani-03 奶牛比基尼 牛柄ビキニ cow print bikini ani 花纹主题比基尼 乳牛纹泳装 cow_print bikini cow_ears bell choker cow_horns 黑白不规则乳牛斑纹搭配项圈铃铛，常见于主题活动或丰满体型角色造型。 acc.bell acc.choker animal motif bell bikini bovine print choker context.cosplay context.swimwear cosplay cow print cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.satin satin sil.halterneck sil.highleg st.intact swimwear theme.animal_motif theme.cow_print サテン / シルク チョーカー ハイレグ ハイレグライン ホルターネック 动物拟态主题 动物纹样 奶牛斑纹 奶牛斑纹主题 奶牛纹 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装 泳装场景 缎面/丝绸 角色扮演 鈴 铃铛 项圈/choker 颈后挂带 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a design organized around an animal identity or animal-inspired visual cues. a two-piece swimwear construction with separate upper and lower pieces. costume use for portraying a character or recognizable fictional archetype. cow-pattern markings used as the main visual motif. pool, beach or other swimwear-oriented use. 丝滑流动渐变高光 开口属于裤/连体衣腿口而非裙片侧缝 改变泳装/连体衣腿口与髋部外轮廓 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 轻薄垂坠 颈后承担上身固定 颈后系带承重 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin acc.choker acc.bell st.intact form.bikini theme.animal_motif theme.cow_print context.swimwear context.cosplay",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -14818,12 +15154,9 @@
       "exposure_level": 2,
       "rating": 4,
       "tags_cut": [
-        "cut.front_zip",
-        "cut.highleg"
+        "cut.front_zip"
       ],
-      "tags_silhouette": [
-        "sil.highleg"
-      ],
+      "tags_silhouette": [],
       "tags_opening": [],
       "tags_closure": [
         "closure.front_zip"
@@ -14868,11 +15201,9 @@
         "context.cosplay",
         "context.occupational_roleplay",
         "cut.front_zip",
-        "cut.highleg",
         "form.dress",
         "mat.pvc",
         "mat.satin",
-        "sil.highleg",
         "st.unzipped",
         "theme.medical_uniform"
       ],
@@ -14886,20 +15217,15 @@
         "context.occupational_roleplay",
         "cosplay",
         "cut.front_zip",
-        "cut.highleg",
         "dress",
         "form.dress",
         "front_zipper",
         "garter_belt",
-        "high leg cut",
-        "high-leg cut",
-        "highleg",
         "mat.pvc",
         "mat.satin",
         "medical uniform",
         "occupational roleplay",
         "satin",
-        "sil.highleg",
         "st.unzipped",
         "theme.medical_uniform",
         "thighhighs",
@@ -14909,8 +15235,6 @@
         "ガーターベルト",
         "サテン / シルク",
         "ニーソックス",
-        "ハイレグ",
-        "ハイレグライン",
         "フロントファスナー",
         "亮面皮",
         "前ファスナー",
@@ -14926,11 +15250,7 @@
         "职业情境扮演",
         "角色扮演",
         "过膝袜",
-        "连衣裙",
-        "高开叉",
-        "高开叉轮廓",
-        "高腿剪裁",
-        "高腿口"
+        "连衣裙"
       ],
       "semantic_descriptions": [
         "A one-piece dress or dress-like uniform garment.",
@@ -14943,20 +15263,15 @@
         "反光集中于曲率最大处",
         "可控制露出进度",
         "大腿处勒出轻微肉感",
-        "强调髋部弧线",
         "折痕生硬锐利",
         "拉链两侧布边相接",
-        "拉长腿部视觉比例",
         "易形成密集细褶",
         "腰带延伸竖带至袜口扣夹",
-        "腿口向腰侧上扬",
-        "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "躯干中线金属/塑胶拉链",
         "轻薄垂坠",
         "高对比硬边高光"
       ],
-      "search_blob": "uni-03 情趣护士服 ナース服 nurse uniform uni 医疗职业改编 修身护士装 nurse nurse_cap front_zipper white_thighhighs garter_belt 贴身前拉链或前排扣短裙，强调洁净职业符号与局部拉开时的反差。 acc.garter acc.thighhighs center front zipper center-front zipper closure.front_zip context.cosplay context.occupational_roleplay cosplay cut.front_zip cut.highleg dress form.dress front_zipper garter_belt high leg cut high-leg cut highleg mat.pvc mat.satin medical uniform occupational roleplay satin sil.highleg st.unzipped theme.medical_uniform thighhighs unzipped vinyl エナメル ガーターベルト サテン / シルク ニーソックス ハイレグ ハイレグライン フロントファスナー 亮面皮 前ファスナー 前中拉链 前拉链 医疗制服主题 吊袜带 护士服 拉链拉开 漆皮 漆皮/pvc 缎面/丝绸 职业情境扮演 角色扮演 过膝袜 连衣裙 高开叉 高开叉轮廓 高腿剪裁 高腿口 a one-piece dress or dress-like uniform garment. costume use for portraying a character or recognizable fictional archetype. costumes representing a profession or workplace role. medical-profession uniform motifs such as nurse styling. 丝滑流动渐变高光 位于前中线、用于穿脱或调节开合程度的拉链。 前中线可见拉链齿或拉头 反光集中于曲率最大处 可控制露出进度 大腿处勒出轻微肉感 强调髋部弧线 折痕生硬锐利 拉链两侧布边相接 拉长腿部视觉比例 易形成密集细褶 腰带延伸竖带至袜口扣夹 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 躯干中线金属/塑胶拉链 轻薄垂坠 高对比硬边高光 cut.front_zip cut.highleg sil.highleg closure.front_zip mat.pvc mat.satin acc.garter acc.thighhighs st.unzipped form.dress theme.medical_uniform context.occupational_roleplay context.cosplay",
+      "search_blob": "uni-03 情趣护士服 ナース服 nurse uniform uni 医疗职业改编 修身护士装 nurse nurse_cap front_zipper white_thighhighs garter_belt 贴身前拉链或前排扣短裙，强调洁净职业符号与局部拉开时的反差。 acc.garter acc.thighhighs center front zipper center-front zipper closure.front_zip context.cosplay context.occupational_roleplay cosplay cut.front_zip dress form.dress front_zipper garter_belt mat.pvc mat.satin medical uniform occupational roleplay satin st.unzipped theme.medical_uniform thighhighs unzipped vinyl エナメル ガーターベルト サテン / シルク ニーソックス フロントファスナー 亮面皮 前ファスナー 前中拉链 前拉链 医疗制服主题 吊袜带 护士服 拉链拉开 漆皮 漆皮/pvc 缎面/丝绸 职业情境扮演 角色扮演 过膝袜 连衣裙 a one-piece dress or dress-like uniform garment. costume use for portraying a character or recognizable fictional archetype. costumes representing a profession or workplace role. medical-profession uniform motifs such as nurse styling. 丝滑流动渐变高光 位于前中线、用于穿脱或调节开合程度的拉链。 前中线可见拉链齿或拉头 反光集中于曲率最大处 可控制露出进度 大腿处勒出轻微肉感 折痕生硬锐利 拉链两侧布边相接 易形成密集细褶 腰带延伸竖带至袜口扣夹 躯干中线金属/塑胶拉链 轻薄垂坠 高对比硬边高光 cut.front_zip closure.front_zip mat.pvc mat.satin acc.garter acc.thighhighs st.unzipped form.dress theme.medical_uniform context.occupational_roleplay context.cosplay",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -14986,15 +15301,13 @@
       "rating": 5,
       "tags_cut": [
         "cut.keyhole",
-        "cut.highleg",
         "cut.sideboob"
       ],
-      "tags_silhouette": [
-        "sil.highleg"
-      ],
+      "tags_silhouette": [],
       "tags_opening": [
         "opening.keyhole",
-        "opening.sideboob"
+        "opening.sideboob",
+        "opening.side_slit"
       ],
       "tags_closure": [],
       "tags_connection": [],
@@ -15015,9 +15328,9 @@
         "nun",
         "habit",
         "cross",
-        "high_slit",
         "keyhole_cutout",
-        "black_pantyhose"
+        "black_pantyhose",
+        "side_slit"
       ],
       "common_palettes": [
         "黑+白+金",
@@ -15029,7 +15342,7 @@
         "神秘系"
       ],
       "image_path": "../images/02-uniform/UNI-04.webp",
-      "summary": "保留头纱与十字架等庄重宗教元素，通过胸口镂空与高开叉长袍制造禁欲反差。",
+      "summary": "保留头纱与十字架等庄重宗教元素，通过胸口镂空、侧缝高开衩长袍制造禁欲反差；裙侧开衩不属于泳装式高腿口剪裁。",
       "source_file": "data/02-uniform/UNI-04-nun-outfit.md",
       "body_markdown": "## 1. 服装解构（Anatomy）\n黑白头纱（Veil）、领部白围领与胸前金属十字吊坠是不可缺失的识别锚点。\n\n## 2. 视觉与绘制要点\n大面积沉重黑色与局部高亮度肌肤、金色金属配饰形成强烈明暗对比。",
       "semantic_node_ids": [
@@ -15038,7 +15351,6 @@
         "acc.pantyhose",
         "context.cosplay",
         "context.roleplay",
-        "cut.highleg",
         "cut.keyhole",
         "cut.sideboob",
         "form.robe",
@@ -15046,8 +15358,8 @@
         "mat.pvc",
         "mat.sheer",
         "opening.keyhole",
+        "opening.side_slit",
         "opening.sideboob",
-        "sil.highleg",
         "st.intact",
         "theme.religious_iconography"
       ],
@@ -15059,14 +15371,10 @@
         "context.cosplay",
         "context.roleplay",
         "cosplay",
-        "cut.highleg",
         "cut.keyhole",
         "cut.sideboob",
         "form.robe",
         "garter_belt",
-        "high leg cut",
-        "high-leg cut",
-        "highleg",
         "intact",
         "keyhole cut-out",
         "keyhole cutout",
@@ -15076,15 +15384,16 @@
         "mat.pvc",
         "mat.sheer",
         "opening.keyhole",
+        "opening.side_slit",
         "opening.sideboob",
         "pantyhose",
         "religious iconography",
         "robe",
         "roleplay",
         "see-through",
+        "side slit",
         "side-bust opening",
         "sideboob",
-        "sil.highleg",
         "st.intact",
         "theme.religious_iconography",
         "vinyl",
@@ -15092,14 +15401,14 @@
         "ガーターベルト",
         "キーホールカットアウト",
         "サイドカットアウト",
+        "サイドスリット",
         "シースルー",
         "チョーカー",
-        "ハイレグ",
-        "ハイレグライン",
         "パンスト",
         "レース",
         "亮面皮",
         "侧向胸部开口",
+        "侧开衩",
         "侧胸开口",
         "侧胸镂空",
         "吊袜带",
@@ -15116,6 +15425,7 @@
         "胸前钥匙孔/镂空",
         "蕾丝",
         "薄纱/透视",
+        "裙侧开衩",
         "角色扮演",
         "角色扮演情境",
         "连裤袜",
@@ -15125,11 +15435,7 @@
         "雪纺",
         "露侧乳",
         "项圈/Choker",
-        "领口钥匙孔",
-        "高开叉",
-        "高开叉轮廓",
-        "高腿剪裁",
-        "高腿口"
+        "领口钥匙孔"
       ],
       "semantic_descriptions": [
         "A long, loose or layered robe-like garment.",
@@ -15144,24 +15450,23 @@
         "大腿处勒出轻微肉感",
         "常用于领口/袖口/底裤饰边",
         "常见水滴/心形/倒三角",
+        "开口从下摆侧缝向上延伸并与下摆连通，两侧有连续、可辨的布边。",
         "开口边缘由衣料包围",
-        "强调髋部弧线",
+        "开衩根部有合理的缝份、加固或止口处理，不呈现无缘由的撕裂。",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
         "由衣料围合、边界相对明确的局部开口。",
         "腰带延伸竖带至袜口扣夹",
-        "腿口向腰侧上扬",
         "袖窿或侧片向下延伸",
         "袖窿深开",
-        "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
+        "裙装或长袍从下摆侧缝向上延伸至上方的开衩；开口一端与下摆连通，属于裙片开口，不等同于泳装/连体衣的高腿口轮廓。若侧面开口起于腰胯而未连通下摆，应另行评估为 hip vent，不得自动映射到本标签。",
         "规律花卉/藤蔓镂空边缘",
         "边缘半透呈现肤色透出",
+        "迈步时前后裙片分离，开衩根部出现与动作方向一致的局部张力。",
         "领口以下闭合局部开口",
         "领口或胸前局部开洞",
         "高对比硬边高光"
       ],
-      "search_blob": "uni-04 魔改修女服 シスター / 修道女 altered nun habit uni 宗教符号反差 高开叉修女 镂空修女 nun habit cross high_slit keyhole_cutout black_pantyhose 保留头纱与十字架等庄重宗教元素，通过胸口镂空与高开叉长袍制造禁欲反差。 acc.choker acc.garter acc.pantyhose choker context.cosplay context.roleplay cosplay cut.highleg cut.keyhole cut.sideboob form.robe garter_belt high leg cut high-leg cut highleg intact keyhole cut-out keyhole cutout keyhole_cutout lace mat.lace mat.pvc mat.sheer opening.keyhole opening.sideboob pantyhose religious iconography robe roleplay see-through side-bust opening sideboob sil.highleg st.intact theme.religious_iconography vinyl エナメル ガーターベルト キーホールカットアウト サイドカットアウト シースルー チョーカー ハイレグ ハイレグライン パンスト レース 亮面皮 侧向胸部开口 侧胸开口 侧胸镂空 吊袜带 完好/标准穿着 宗教符号主题 开胸毛衣 心形开洞 横乳 欧根纱 水滴镂空 漆皮 漆皮/pvc 胸元カットアウト 胸前钥匙孔/镂空 蕾丝 薄纱/透视 角色扮演 角色扮演情境 连裤袜 透肉 钥匙孔镂空 长袍 雪纺 露侧乳 项圈/choker 领口钥匙孔 高开叉 高开叉轮廓 高腿剪裁 高腿口 a long, loose or layered robe-like garment. a themed role or scenario rather than ordinary everyday clothing. clothing that references religious garments or symbols as a visual theme. costume use for portraying a character or recognizable fictional archetype. 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 叠加处不透明度高 大腿处勒出轻微肉感 常用于领口/袖口/底裤饰边 常见水滴/心形/倒三角 开口边缘由衣料包围 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 由衣料围合、边界相对明确的局部开口。 腰带延伸竖带至袜口扣夹 腿口向腰侧上扬 袖窿或侧片向下延伸 袖窿深开 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 规律花卉/藤蔓镂空边缘 边缘半透呈现肤色透出 领口以下闭合局部开口 领口或胸前局部开洞 高对比硬边高光 cut.keyhole cut.highleg cut.sideboob sil.highleg opening.keyhole opening.sideboob mat.sheer mat.lace mat.pvc acc.choker acc.garter acc.pantyhose st.intact form.robe theme.religious_iconography context.roleplay context.cosplay",
+      "search_blob": "uni-04 魔改修女服 シスター / 修道女 altered nun habit uni 宗教符号反差 高开叉修女 镂空修女 nun habit cross keyhole_cutout black_pantyhose side_slit 保留头纱与十字架等庄重宗教元素，通过胸口镂空、侧缝高开衩长袍制造禁欲反差；裙侧开衩不属于泳装式高腿口剪裁。 acc.choker acc.garter acc.pantyhose choker context.cosplay context.roleplay cosplay cut.keyhole cut.sideboob form.robe garter_belt intact keyhole cut-out keyhole cutout keyhole_cutout lace mat.lace mat.pvc mat.sheer opening.keyhole opening.side_slit opening.sideboob pantyhose religious iconography robe roleplay see-through side slit side-bust opening sideboob st.intact theme.religious_iconography vinyl エナメル ガーターベルト キーホールカットアウト サイドカットアウト サイドスリット シースルー チョーカー パンスト レース 亮面皮 侧向胸部开口 侧开衩 侧胸开口 侧胸镂空 吊袜带 完好/标准穿着 宗教符号主题 开胸毛衣 心形开洞 横乳 欧根纱 水滴镂空 漆皮 漆皮/pvc 胸元カットアウト 胸前钥匙孔/镂空 蕾丝 薄纱/透视 裙侧开衩 角色扮演 角色扮演情境 连裤袜 透肉 钥匙孔镂空 长袍 雪纺 露侧乳 项圈/choker 领口钥匙孔 a long, loose or layered robe-like garment. a themed role or scenario rather than ordinary everyday clothing. clothing that references religious garments or symbols as a visual theme. costume use for portraying a character or recognizable fictional archetype. 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 叠加处不透明度高 大腿处勒出轻微肉感 常用于领口/袖口/底裤饰边 常见水滴/心形/倒三角 开口从下摆侧缝向上延伸并与下摆连通，两侧有连续、可辨的布边。 开口边缘由衣料包围 开衩根部有合理的缝份、加固或止口处理，不呈现无缘由的撕裂。 折痕生硬锐利 由衣料围合、边界相对明确的局部开口。 腰带延伸竖带至袜口扣夹 袖窿或侧片向下延伸 袖窿深开 裙装或长袍从下摆侧缝向上延伸至上方的开衩；开口一端与下摆连通，属于裙片开口，不等同于泳装/连体衣的高腿口轮廓。若侧面开口起于腰胯而未连通下摆，应另行评估为 hip vent，不得自动映射到本标签。 规律花卉/藤蔓镂空边缘 边缘半透呈现肤色透出 迈步时前后裙片分离，开衩根部出现与动作方向一致的局部张力。 领口以下闭合局部开口 领口或胸前局部开洞 高对比硬边高光 cut.keyhole cut.sideboob opening.keyhole opening.sideboob opening.side_slit mat.sheer mat.lace mat.pvc acc.choker acc.garter acc.pantyhose st.intact form.robe theme.religious_iconography context.roleplay context.cosplay",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -15189,12 +15494,8 @@
       ],
       "exposure_level": 1,
       "rating": 5,
-      "tags_cut": [
-        "cut.highleg"
-      ],
-      "tags_silhouette": [
-        "sil.highleg"
-      ],
+      "tags_cut": [],
+      "tags_silhouette": [],
       "tags_opening": [],
       "tags_closure": [],
       "tags_connection": [],
@@ -15233,11 +15534,9 @@
         "acc.pantyhose",
         "context.office_fashion",
         "context.roleplay",
-        "cut.highleg",
         "form.blouse_skirt_set",
         "mat.satin",
         "mat.sheer",
-        "sil.highleg",
         "st.disheveled",
         "st.torn",
         "theme.office_wear"
@@ -15247,12 +15546,8 @@
         "blouse and skirt set",
         "context.office_fashion",
         "context.roleplay",
-        "cut.highleg",
         "disheveled",
         "form.blouse_skirt_set",
-        "high leg cut",
-        "high-leg cut",
-        "highleg",
         "mat.satin",
         "mat.sheer",
         "office fashion",
@@ -15261,15 +15556,12 @@
         "roleplay",
         "satin",
         "see-through",
-        "sil.highleg",
         "st.disheveled",
         "st.torn",
         "theme.office_wear",
         "torn_clothes",
         "サテン / シルク",
         "シースルー",
-        "ハイレグ",
-        "ハイレグライン",
         "パンスト",
         "上衣与裙装套装",
         "凌乱/半脱",
@@ -15284,11 +15576,7 @@
         "角色扮演情境",
         "连裤袜",
         "透肉",
-        "雪纺",
-        "高开叉",
-        "高开叉轮廓",
-        "高腿剪裁",
-        "高腿口"
+        "雪纺"
       ],
       "semantic_descriptions": [
         "A coordinated top-and-skirt outfit rather than a single one-piece garment.",
@@ -15297,28 +15585,25 @@
         "Office or business fashion, whether realistic or stylized.",
         "丝滑流动渐变高光",
         "叠加处不透明度高",
-        "强调髋部弧线",
-        "拉长腿部视觉比例",
         "易形成密集细褶",
-        "腿口向腰侧上扬",
-        "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "轻薄垂坠",
         "边缘半透呈现肤色透出"
       ],
-      "search_blob": "uni-05 ol 秘书职业装 オフィスレディ office lady uni 职场反差 紧身套裙 黑丝秘书 office_lady pencil_skirt white_shirt black_pantyhose glasses 极度克制的日常职场装束，核心张力来自贴身剪裁、微透面料与着装凌乱状态。 acc.pantyhose blouse and skirt set context.office_fashion context.roleplay cut.highleg disheveled form.blouse_skirt_set high leg cut high-leg cut highleg mat.satin mat.sheer office fashion office wear pantyhose roleplay satin see-through sil.highleg st.disheveled st.torn theme.office_wear torn_clothes サテン / シルク シースルー ハイレグ ハイレグライン パンスト 上衣与裙装套装 凌乱/半脱 欧根纱 着崩れ 破れ 破损/撕裂 缎面/丝绸 职场日常穿搭 职场服饰主题 薄纱/透视 角色扮演情境 连裤袜 透肉 雪纺 高开叉 高开叉轮廓 高腿剪裁 高腿口 a coordinated top-and-skirt outfit rather than a single one-piece garment. a themed role or scenario rather than ordinary everyday clothing. business or office clothing language, including fitted office attire. office or business fashion, whether realistic or stylized. 丝滑流动渐变高光 叠加处不透明度高 强调髋部弧线 拉长腿部视觉比例 易形成密集细褶 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 边缘半透呈现肤色透出 cut.highleg sil.highleg mat.sheer mat.satin acc.pantyhose st.disheveled st.torn form.blouse_skirt_set theme.office_wear context.office_fashion context.roleplay",
+      "search_blob": "uni-05 ol 秘书职业装 オフィスレディ office lady uni 职场反差 紧身套裙 黑丝秘书 office_lady pencil_skirt white_shirt black_pantyhose glasses 极度克制的日常职场装束，核心张力来自贴身剪裁、微透面料与着装凌乱状态。 acc.pantyhose blouse and skirt set context.office_fashion context.roleplay disheveled form.blouse_skirt_set mat.satin mat.sheer office fashion office wear pantyhose roleplay satin see-through st.disheveled st.torn theme.office_wear torn_clothes サテン / シルク シースルー パンスト 上衣与裙装套装 凌乱/半脱 欧根纱 着崩れ 破れ 破损/撕裂 缎面/丝绸 职场日常穿搭 职场服饰主题 薄纱/透视 角色扮演情境 连裤袜 透肉 雪纺 a coordinated top-and-skirt outfit rather than a single one-piece garment. a themed role or scenario rather than ordinary everyday clothing. business or office clothing language, including fitted office attire. office or business fashion, whether realistic or stylized. 丝滑流动渐变高光 叠加处不透明度高 易形成密集细褶 轻薄垂坠 边缘半透呈现肤色透出 mat.sheer mat.satin acc.pantyhose st.disheveled st.torn form.blouse_skirt_set theme.office_wear context.office_fashion context.roleplay",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
     },
     {
       "id": "UNI-06",
-      "name_zh": "高开叉旗袍",
+      "name_zh": "侧开衩旗袍",
       "name_ja": "チャイナドレス",
       "name_en": "China Dress / Qipao",
       "aliases": [
+        "高开叉旗袍",
         "中华风",
-        "镂空旗袍"
+        "镂空旗袍",
+        "挂脖露背旗袍"
       ],
       "category": "UNI",
       "subtype": "东方传统改编",
@@ -15335,20 +15620,21 @@
       "exposure_level": 3,
       "rating": 5,
       "tags_cut": [
-        "cut.highleg",
         "cut.keyhole",
         "cut.halterneck",
         "cut.backless"
       ],
       "tags_silhouette": [
-        "sil.highleg",
         "sil.halterneck"
       ],
       "tags_opening": [
         "opening.keyhole",
-        "opening.backless"
+        "opening.backless",
+        "opening.side_slit"
       ],
-      "tags_closure": [],
+      "tags_closure": [
+        "closure.pankou"
+      ],
       "tags_connection": [],
       "tags_material": [
         "mat.satin",
@@ -15365,8 +15651,10 @@
       "danbooru_tags": [
         "china_dress",
         "qipao",
-        "high_slit",
+        "side_slit",
         "keyhole_cutout",
+        "halter_neck",
+        "open_back",
         "sleeveless"
       ],
       "common_palettes": [
@@ -15380,17 +15668,17 @@
         "优雅"
       ],
       "image_path": "../images/02-uniform/UNI-06.webp",
-      "summary": "立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。",
+      "summary": "现代成人主题旗袍改款：以立领、穿着者右开式斜襟大襟与盘扣建立旗袍识别，结合挂脖后颈固定、独立前胸钥匙孔、露背与双侧裙缝高开衩。双侧开衩属于本款当代设计选择，不是传统旗袍的统一制式；裙侧开衩也不等于泳装式高腿口。",
       "source_file": "data/02-uniform/UNI-06-china-dress.md",
-      "body_markdown": "## 1. 服装解构（Anatomy）\n立领斜襟盘扣固定上半身，两侧开叉高度直接决定腿部曲线暴露比例。\n\n## 2. 视觉与绘制要点\n丝绸缎面提花纹样随胸腰曲面自然流动，高开叉摆片动态极富韵律。",
+      "body_markdown": "## 1. 服装解构（Anatomy）\n\n本条目定义的是**现代成人主题旗袍改款**，不是对某一历史时期传统旗袍的复原。其识别基础仍是立领、斜襟大襟、盘扣、贴合但可活动的裙身，以及从裙侧缝向上延伸的开衩；挂脖支撑、前胸钥匙孔和露背结构属于本款明确采用的当代改造。\n\n- **领部与挂脖支撑**：前颈保留低至中高度的立领；领侧延伸窄肩带，沿肩顶汇至颈后固定。颈后固定带承担上身上缘的稳定作用，不能画成无连接的装饰线。肩部开放，但前颈仍保留旗袍立领轮廓。\n- **斜襟与盘扣**：采用常见的**穿着者右开式大襟**：开口从领根沿胸前斜向延伸至穿着者右腋下下方，形成弧形/斜向闭合路径。盘扣沿大襟排列，本款固定为三枚小型结扣；盘扣是衣襟闭合件，不应被误画为承重五金或沿整条胸线随机排列。左右方向一律以穿着者自身左右为准，不以观者左右代替。\n- **前胸钥匙孔**：在斜襟闭合线以外保留一个边界完整、尺寸克制的水滴形开口；开口边缘以同色滚边收口，不能与斜襟重叠成不可能的裁片。\n- **后背开口**：肩胛骨以下至腰节上方形成连续的露背负空间；上缘由挂脖带固定，两侧由侧缝与腰部结构稳定。不得凭空增加交叉束带、背部拉链或额外五金。\n- **裙身与侧开衩**：修身长裙以胸省/腰省、侧缝和腰节塑形，保留合理活动松量。本款采用**双侧裙缝开衩**，从裙摆两侧缝向上延伸至高大腿区域；开衩根部有加固止口，跨步时前后裙片自然分离。双侧开衩是本款的当代时装改造，不作为所有历史旗袍的通用特征。这里的“高开叉”是**裙侧开衩**，不属于比基尼或连体衣的 `sil.highleg` 高腿口构型。\n- **配件**：过膝袜与过肘长手套作为搭配层，边缘清晰但不抢走立领、盘扣和开衩的结构焦点。\n\n## 2. 视觉与绘制要点\n\n首张样板选定**酒红提花缎面挂脖露背改款**：主材质为中等厚度的缎面提花，辅以窄幅旧金色滚边和同色系盘扣。蕾丝与 PVC 是词条的可选变体材料，不在首张主样板中混用，以免削弱缎面材质的辨识度。\n\n转身时，立领、挂脖固定点、胸腰省和侧缝属于随身体运动的锚定区；裙摆下段与开衩活动片属于自由区。身体转向后，自由裙片略晚于骨盆改变方向：外侧形成较长的斜向拉伸褶，内侧形成短而密的压缩褶；主要褶线从腰胯省、侧缝与开衩根部出发。盘扣与滚边维持自身结构，不随布面高光漂移。\n\n缎面高光应是沿褶皱展开的宽窄渐变带，而非全身均匀镜面白条；提花纹样随布面透视和弯折连续变形。第一眼读到人物回身的剪影，第二眼读到立领—斜襟—挂脖的结构组合，第三眼发现开衩根部的受力、滚边厚度和提花纹理。\n\n## 3. 设计变体边界\n\n| 变体 | 可以变化 | 不得混淆 |\n|---|---|---|\n| 盘扣古典版 | 盘扣纹样、领高、袖型、滚边颜色 | 仍须保留真实斜襟与闭合逻辑 |\n| 挂脖露背版（本次样板） | 后颈固定带、露背范围、前胸小型钥匙孔 | 挂脖带必须连接领侧/肩侧，不能漂浮 |\n| 漆皮化舞台版 | 将主材质改为 PVC/漆面，增强硬边反射 | 不得把缎面褶皱语法直接套给 PVC |\n| 蕾丝礼服版 | 将局部面料替换为蕾丝拼片 | 蕾丝必须有边缘厚度与内层支撑，不可整片贴图 |\n\n## 4. 术语与结构说明\n\n`opening.side_slit` 专指裙侧缝开衩；`sil.highleg` 专指腿口上扬的高腿剪裁。两者不能因为中文口语里都出现“高开”而混用。此条目的成人主题改造细节属于设计变体说明，不应被表述为所有历史旗袍的固有特征。右开式大襟是常见款式方向，但不同年代、地区与版型存在变化；本款的挂脖、露背、独立钥匙孔与双侧高开衩均属于原创当代改款。",
       "semantic_node_ids": [
         "acc.opera_gloves",
         "acc.thighhighs",
+        "closure.pankou",
         "context.cosplay",
         "context.formal_fashion",
         "cut.backless",
         "cut.halterneck",
-        "cut.highleg",
         "cut.keyhole",
         "form.qipao",
         "mat.lace",
@@ -15398,8 +15686,8 @@
         "mat.satin",
         "opening.backless",
         "opening.keyhole",
+        "opening.side_slit",
         "sil.halterneck",
-        "sil.highleg",
         "st.intact",
         "theme.east_asian_traditional"
       ],
@@ -15408,20 +15696,17 @@
         "acc.opera_gloves",
         "acc.thighhighs",
         "backless",
+        "closure.pankou",
         "context.cosplay",
         "context.formal_fashion",
         "cosplay",
         "cut.backless",
         "cut.halterneck",
-        "cut.highleg",
         "cut.keyhole",
         "form.qipao",
         "formal fashion",
         "halter neckline",
         "halterneck",
-        "high leg cut",
-        "high-leg cut",
-        "highleg",
         "intact",
         "keyhole cut-out",
         "keyhole cutout",
@@ -15434,11 +15719,13 @@
         "open-back",
         "opening.backless",
         "opening.keyhole",
+        "opening.side_slit",
         "opera_gloves",
+        "pankou frog-button closure",
         "qipao",
         "satin",
+        "side slit",
         "sil.halterneck",
-        "sil.highleg",
         "st.intact",
         "theme.east_asian_traditional",
         "thighhighs",
@@ -15446,15 +15733,15 @@
         "エナメル",
         "オペラグローブ",
         "キーホールカットアウト",
+        "サイドスリット",
         "サテン / シルク",
         "ニーソックス",
-        "ハイレグ",
-        "ハイレグライン",
         "バックレス",
         "ホルターネック",
         "レース",
         "东亚传统服饰主题",
         "亮面皮",
+        "侧开衩",
         "大露背",
         "完好/标准穿着",
         "开胸毛衣",
@@ -15466,11 +15753,15 @@
         "水滴镂空",
         "漆皮",
         "漆皮/PVC",
+        "盘扣",
+        "盘扣闭合",
+        "盤扣留め",
         "缎面/丝绸",
         "背中開き",
         "胸元カットアウト",
         "胸前钥匙孔/镂空",
         "蕾丝",
+        "裙侧开衩",
         "角色扮演",
         "过肘长手套",
         "过膝袜",
@@ -15478,11 +15769,7 @@
         "露背",
         "露背开口",
         "领口钥匙孔",
-        "颈后挂带",
-        "高开叉",
-        "高开叉轮廓",
-        "高腿剪裁",
-        "高腿口"
+        "颈后挂带"
       ],
       "semantic_descriptions": [
         "A fitted Chinese dress form with a characteristic collar and closure details.",
@@ -15494,31 +15781,34 @@
         "常用于领口/袖口/底裤饰边",
         "常用交叉细带或系带固定",
         "常见水滴/心形/倒三角",
+        "开口从下摆侧缝向上延伸并与下摆连通，两侧有连续、可辨的布边。",
         "开口边缘由衣料包围",
-        "强调髋部弧线",
+        "开衩根部有合理的缝份、加固或止口处理，不呈现无缘由的撕裂。",
+        "扣袢固定于相叠前襟边缘，盘扣连接后限制衣襟张开",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
         "易形成密集细褶",
         "由侧缝或系带维持衣身",
         "由衣料围合、边界相对明确的局部开口。",
+        "盘扣数量、间距和路径服从具体服装结构，不作为随机装饰铆钉",
+        "盘扣结与对应扣袢沿衣襟闭合边成对出现",
         "肩头与锁骨完全暴露",
         "肩带向颈后汇合",
         "肩带绕颈或在颈后固定，肩部与锁骨区域开放。",
         "肩胛骨至腰窝大面积暴露",
         "肩胛骨至腰部区域大面积裸露",
         "背部大面积不覆盖，形成连续的背部负空间。",
-        "腿口向腰侧上扬",
-        "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
+        "裙装或长袍从下摆侧缝向上延伸至上方的开衩；开口一端与下摆连通，属于裙片开口，不等同于泳装/连体衣的高腿口轮廓。若侧面开口起于腰胯而未连通下摆，应另行评估为 hip vent，不得自动映射到本标签。",
         "规律花卉/藤蔓镂空边缘",
         "轻薄垂坠",
+        "迈步时前后裙片分离，开衩根部出现与动作方向一致的局部张力。",
+        "通过布制盘扣与扣袢形成的结扣式衣襟闭合；只有在盘扣承担实际闭合功能时使用。",
         "领口以下闭合局部开口",
         "领口或胸前局部开洞",
         "颈后承担上身固定",
         "颈后系带承重",
         "高对比硬边高光"
       ],
-      "search_blob": "uni-06 高开叉旗袍 チャイナドレス china dress / qipao uni 东方传统改编 中华风 镂空旗袍 china_dress qipao high_slit keyhole_cutout sleeveless 立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。 east asian traditional acc.opera_gloves acc.thighhighs backless context.cosplay context.formal_fashion cosplay cut.backless cut.halterneck cut.highleg cut.keyhole form.qipao formal fashion halter neckline halterneck high leg cut high-leg cut highleg intact keyhole cut-out keyhole cutout keyhole_cutout lace mat.lace mat.pvc mat.satin open back open-back opening.backless opening.keyhole opera_gloves qipao satin sil.halterneck sil.highleg st.intact theme.east_asian_traditional thighhighs vinyl エナメル オペラグローブ キーホールカットアウト サテン / シルク ニーソックス ハイレグ ハイレグライン バックレス ホルターネック レース 东亚传统服饰主题 亮面皮 大露背 完好/标准穿着 开胸毛衣 心形开洞 挂脖 挂脖构型 旗袍 正式与传统穿搭 水滴镂空 漆皮 漆皮/pvc 缎面/丝绸 背中開き 胸元カットアウト 胸前钥匙孔/镂空 蕾丝 角色扮演 过肘长手套 过膝袜 钥匙孔镂空 露背 露背开口 领口钥匙孔 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a fitted chinese dress form with a characteristic collar and closure details. costume use for portraying a character or recognizable fictional archetype. formal, ceremonial or traditional fashion contexts. traditional east asian garment references and construction details. 丝滑流动渐变高光 反光集中于曲率最大处 常用于领口/袖口/底裤饰边 常用交叉细带或系带固定 常见水滴/心形/倒三角 开口边缘由衣料包围 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易形成密集细褶 由侧缝或系带维持衣身 由衣料围合、边界相对明确的局部开口。 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 规律花卉/藤蔓镂空边缘 轻薄垂坠 领口以下闭合局部开口 领口或胸前局部开洞 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.highleg cut.keyhole cut.halterneck cut.backless sil.highleg sil.halterneck opening.keyhole opening.backless mat.satin mat.lace mat.pvc acc.thighhighs acc.opera_gloves st.intact form.qipao theme.east_asian_traditional context.formal_fashion context.cosplay",
+      "search_blob": "uni-06 侧开衩旗袍 チャイナドレス china dress / qipao uni 东方传统改编 高开叉旗袍 中华风 镂空旗袍 挂脖露背旗袍 china_dress qipao side_slit keyhole_cutout halter_neck open_back sleeveless 现代成人主题旗袍改款：以立领、穿着者右开式斜襟大襟与盘扣建立旗袍识别，结合挂脖后颈固定、独立前胸钥匙孔、露背与双侧裙缝高开衩。双侧开衩属于本款当代设计选择，不是传统旗袍的统一制式；裙侧开衩也不等于泳装式高腿口。 east asian traditional acc.opera_gloves acc.thighhighs backless closure.pankou context.cosplay context.formal_fashion cosplay cut.backless cut.halterneck cut.keyhole form.qipao formal fashion halter neckline halterneck intact keyhole cut-out keyhole cutout keyhole_cutout lace mat.lace mat.pvc mat.satin open back open-back opening.backless opening.keyhole opening.side_slit opera_gloves pankou frog-button closure qipao satin side slit sil.halterneck st.intact theme.east_asian_traditional thighhighs vinyl エナメル オペラグローブ キーホールカットアウト サイドスリット サテン / シルク ニーソックス バックレス ホルターネック レース 东亚传统服饰主题 亮面皮 侧开衩 大露背 完好/标准穿着 开胸毛衣 心形开洞 挂脖 挂脖构型 旗袍 正式与传统穿搭 水滴镂空 漆皮 漆皮/pvc 盘扣 盘扣闭合 盤扣留め 缎面/丝绸 背中開き 胸元カットアウト 胸前钥匙孔/镂空 蕾丝 裙侧开衩 角色扮演 过肘长手套 过膝袜 钥匙孔镂空 露背 露背开口 领口钥匙孔 颈后挂带 a fitted chinese dress form with a characteristic collar and closure details. costume use for portraying a character or recognizable fictional archetype. formal, ceremonial or traditional fashion contexts. traditional east asian garment references and construction details. 丝滑流动渐变高光 反光集中于曲率最大处 常用于领口/袖口/底裤饰边 常用交叉细带或系带固定 常见水滴/心形/倒三角 开口从下摆侧缝向上延伸并与下摆连通，两侧有连续、可辨的布边。 开口边缘由衣料包围 开衩根部有合理的缝份、加固或止口处理，不呈现无缘由的撕裂。 扣袢固定于相叠前襟边缘，盘扣连接后限制衣襟张开 折痕生硬锐利 易形成密集细褶 由侧缝或系带维持衣身 由衣料围合、边界相对明确的局部开口。 盘扣数量、间距和路径服从具体服装结构，不作为随机装饰铆钉 盘扣结与对应扣袢沿衣襟闭合边成对出现 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 裙装或长袍从下摆侧缝向上延伸至上方的开衩；开口一端与下摆连通，属于裙片开口，不等同于泳装/连体衣的高腿口轮廓。若侧面开口起于腰胯而未连通下摆，应另行评估为 hip vent，不得自动映射到本标签。 规律花卉/藤蔓镂空边缘 轻薄垂坠 迈步时前后裙片分离，开衩根部出现与动作方向一致的局部张力。 通过布制盘扣与扣袢形成的结扣式衣襟闭合；只有在盘扣承担实际闭合功能时使用。 领口以下闭合局部开口 领口或胸前局部开洞 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.keyhole cut.halterneck cut.backless sil.halterneck opening.keyhole opening.backless opening.side_slit closure.pankou mat.satin mat.lace mat.pvc acc.thighhighs acc.opera_gloves st.intact form.qipao theme.east_asian_traditional context.formal_fashion context.cosplay",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -15641,10 +15931,10 @@
         "濡れ透け",
         "缎面/丝绸",
         "颈后挂带",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A two-piece swimwear construction with separate upper and lower pieces.",
@@ -15652,22 +15942,22 @@
         "Swimwear emphasizing reduced fabric area and simplified construction.",
         "丝滑流动渐变高光",
         "反光集中于曲率最大处",
-        "强调髋部弧线",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "易形成密集细褶",
         "肩头与锁骨完全暴露",
         "肩带向颈后汇合",
         "肩带绕颈或在颈后固定，肩部与锁骨区域开放。",
         "腿口向腰侧上扬",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "轻薄垂坠",
         "颈后承担上身固定",
         "颈后系带承重",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-01 微型比基尼 マイクロビキニ micro bikini swm 极简泳装 极小比基尼 micro_bikini string_bikini halterneck 上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。 bikini context.swimwear cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear satin sil.halterneck sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サテン / シルク ハイレグ ハイレグライン ホルターネック 亮面皮 完好/标准穿着 挂脖 挂脖构型 极简泳装主题 比基尼 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 反光集中于曲率最大处 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin mat.pvc st.intact st.wet form.bikini theme.minimalist_swimwear context.swimwear",
+      "search_blob": "swm-01 微型比基尼 マイクロビキニ micro bikini swm 极简泳装 极小比基尼 micro_bikini string_bikini halterneck 上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。 bikini context.swimwear cut.halterneck cut.highleg form.bikini halter neckline halterneck high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear satin sil.halterneck sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サテン / シルク ハイレグ ハイレグライン ホルターネック 亮面皮 完好/标准穿着 挂脖 挂脖构型 极简泳装主题 比基尼 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 颈后挂带 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 反光集中于曲率最大处 开口属于裤/连体衣腿口而非裙片侧缝 折痕生硬锐利 改变泳装/连体衣腿口与髋部外轮廓 易形成密集细褶 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 轻薄垂坠 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.halterneck cut.highleg sil.halterneck sil.highleg mat.satin mat.pvc st.intact st.wet form.bikini theme.minimalist_swimwear context.swimwear",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -15806,10 +16096,10 @@
         "露侧乳",
         "露背",
         "露背开口",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A one-piece garment designed in a swimwear construction.",
@@ -15821,9 +16111,9 @@
         "侧面可见胸部外缘轮廓",
         "反光集中于曲率最大处",
         "常用交叉细带或系带固定",
-        "强调髋部弧线",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "易形成密集细褶",
         "由侧缝或系带维持衣身",
         "肩胛骨至腰窝大面积暴露",
@@ -15832,12 +16122,12 @@
         "腿口向腰侧上扬",
         "袖窿或侧片向下延伸",
         "袖窿深开",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "轻薄垂坠",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-02 弹弓泳装（v字泳装） スリングショット水着 slingshot swimsuit swm 极简连体 v字泳衣 slingshot_swimsuit highleg sideboob backless 仅由两条自裆部向上经胸前绕肩的 v 字窄布带组成，无横向围带结构。 backless context.swimwear cut.backless cut.highleg cut.sideboob form.one_piece_swimsuit high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear one-piece swimsuit open back open-back opening.backless opening.sideboob satin side-bust opening sideboob sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サイドカットアウト サテン / シルク ハイレグ ハイレグライン バックレス 亮面皮 侧向胸部开口 侧胸开口 侧胸镂空 大露背 完好/标准穿着 极简泳装主题 横乳 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 背中開き 连体泳装 露侧乳 露背 露背开口 高开叉 高开叉轮廓 高腿剪裁 高腿口 a one-piece garment designed in a swimwear construction. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易形成密集细褶 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 袖窿或侧片向下延伸 袖窿深开 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 轻薄垂坠 高对比硬边高光 cut.highleg cut.sideboob cut.backless sil.highleg opening.sideboob opening.backless mat.pvc mat.satin st.intact st.wet form.one_piece_swimsuit theme.minimalist_swimwear context.swimwear",
+      "search_blob": "swm-02 弹弓泳装（v字泳装） スリングショット水着 slingshot swimsuit swm 极简连体 v字泳衣 slingshot_swimsuit highleg sideboob backless 仅由两条自裆部向上经胸前绕肩的 v 字窄布带组成，无横向围带结构。 backless context.swimwear cut.backless cut.highleg cut.sideboob form.one_piece_swimsuit high leg cut high-leg cut highleg intact mat.pvc mat.satin minimalist swimwear one-piece swimsuit open back open-back opening.backless opening.sideboob satin side-bust opening sideboob sil.highleg st.intact st.wet swimwear theme.minimalist_swimwear vinyl wet_clothes エナメル サイドカットアウト サテン / シルク ハイレグ ハイレグライン バックレス 亮面皮 侧向胸部开口 侧胸开口 侧胸镂空 大露背 完好/标准穿着 极简泳装主题 横乳 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 缎面/丝绸 背中開き 连体泳装 露侧乳 露背 露背开口 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a one-piece garment designed in a swimwear construction. pool, beach or other swimwear-oriented use. swimwear emphasizing reduced fabric area and simplified construction. 丝滑流动渐变高光 侧胸区域因袖窿或侧片裁切而开放。 侧胸外缘可见 侧面可见胸部外缘轮廓 反光集中于曲率最大处 常用交叉细带或系带固定 开口属于裤/连体衣腿口而非裙片侧缝 折痕生硬锐利 改变泳装/连体衣腿口与髋部外轮廓 易形成密集细褶 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 袖窿或侧片向下延伸 袖窿深开 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 轻薄垂坠 高对比硬边高光 cut.highleg cut.sideboob cut.backless sil.highleg opening.sideboob opening.backless mat.pvc mat.satin st.intact st.wet form.one_piece_swimsuit theme.minimalist_swimwear context.swimwear",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -15976,10 +16266,10 @@
         "金属圆环连接",
         "项圈/Choker",
         "颈后挂带",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A two-piece swimwear construction with separate upper and lower pieces.",
@@ -15992,22 +16282,22 @@
         "多条布片或织带在环处汇合",
         "布片在胸中/腰侧通过金属环衔接",
         "常配合金属扣件与铆钉",
-        "强调髋部弧线",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "柔和低频高光",
         "肩头与锁骨完全暴露",
         "肩带向颈后汇合",
         "肩带绕颈或在颈后固定，肩部与锁骨区域开放。",
         "腿口向腰侧上扬",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "通过金属圆环连接两片或多片衣料、织带或绳带。",
         "颈后承担上身固定",
         "颈后系带承重",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-03 o环金属比基尼 oリングビキニ o-ring bikini swm 五金结构泳装 圆环泳装 o_ring_bikini o_ring bikini metal_ring 胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。 o-ring connector oリング oリング接続 o形环 o形环连接 o形金属环连接 acc.choker bikini choker connection.o_ring context.swimwear cut.halterneck cut.highleg cut.o_ring form.bikini halter neckline halterneck hardware accent high leg cut high-leg cut highleg intact leather mat.leather mat.pvc o-ring sil.halterneck sil.highleg st.intact swimwear theme.hardware_accent vinyl エナメル チョーカー ハイレグ ハイレグライン ホルターネック レザー 五金结构主题 亮面皮 哑光皮革 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装 泳装场景 漆皮 漆皮/pvc 金属圆环连接 项圈/choker 颈后挂带 高开叉 高开叉轮廓 高腿剪裁 高腿口 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. rings or metal connectors are prominent visual and structural features. 产生放射状褶皱 厚度明显 反光集中于曲率最大处 圆环作为连接节点 多条布片或织带在环处汇合 布片在胸中/腰侧通过金属环衔接 常配合金属扣件与铆钉 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 柔和低频高光 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 通过金属圆环连接两片或多片衣料、织带或绳带。 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.o_ring cut.halterneck cut.highleg sil.halterneck sil.highleg connection.o_ring mat.pvc mat.leather acc.choker st.intact form.bikini theme.hardware_accent context.swimwear",
+      "search_blob": "swm-03 o环金属比基尼 oリングビキニ o-ring bikini swm 五金结构泳装 圆环泳装 o_ring_bikini o_ring bikini metal_ring 胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。 o-ring connector oリング oリング接続 o形环 o形环连接 o形金属环连接 acc.choker bikini choker connection.o_ring context.swimwear cut.halterneck cut.highleg cut.o_ring form.bikini halter neckline halterneck hardware accent high leg cut high-leg cut highleg intact leather mat.leather mat.pvc o-ring sil.halterneck sil.highleg st.intact swimwear theme.hardware_accent vinyl エナメル チョーカー ハイレグ ハイレグライン ホルターネック レザー 五金结构主题 亮面皮 哑光皮革 完好/标准穿着 挂脖 挂脖构型 比基尼 泳池海滩穿搭 泳装 泳装场景 漆皮 漆皮/pvc 金属圆环连接 项圈/choker 颈后挂带 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a two-piece swimwear construction with separate upper and lower pieces. pool, beach or other swimwear-oriented use. rings or metal connectors are prominent visual and structural features. 产生放射状褶皱 厚度明显 反光集中于曲率最大处 圆环作为连接节点 多条布片或织带在环处汇合 布片在胸中/腰侧通过金属环衔接 常配合金属扣件与铆钉 开口属于裤/连体衣腿口而非裙片侧缝 折痕生硬锐利 改变泳装/连体衣腿口与髋部外轮廓 柔和低频高光 肩头与锁骨完全暴露 肩带向颈后汇合 肩带绕颈或在颈后固定，肩部与锁骨区域开放。 腿口向腰侧上扬 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 通过金属圆环连接两片或多片衣料、织带或绳带。 颈后承担上身固定 颈后系带承重 高对比硬边高光 cut.o_ring cut.halterneck cut.highleg sil.halterneck sil.highleg connection.o_ring mat.pvc mat.leather acc.choker st.intact form.bikini theme.hardware_accent context.swimwear",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -16148,10 +16438,10 @@
         "连体泳装",
         "露背",
         "露背开口",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A one-piece garment designed in a swimwear construction.",
@@ -16162,24 +16452,24 @@
         "反光集中于曲率最大处",
         "可控制露出进度",
         "常用交叉细带或系带固定",
-        "强调髋部弧线",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
         "折痕生硬锐利",
         "拉链两侧布边相接",
-        "拉长腿部视觉比例",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "极致贴合无多余松量",
         "由侧缝或系带维持衣身",
         "肩胛骨至腰窝大面积暴露",
         "肩胛骨至腰部区域大面积裸露",
         "背部大面积不覆盖，形成连续的背部负空间。",
         "腿口向腰侧上扬",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "躯干中线金属/塑胶拉链",
         "边缘轻微紧绷",
         "镜面级连续高光",
         "高对比硬边高光"
       ],
-      "search_blob": "swm-04 前拉链高开叉泳装 前ファスナー競泳水着 front-zip competition swimsuit swm 运动系变体 拉链竞泳 competition_swimsuit front_zipper highleg wet_clothes 高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。 backless center front zipper center-front zipper closure.front_zip context.swimwear cut.backless cut.front_zip cut.highleg form.one_piece_swimsuit front_zipper high leg cut high-leg cut highleg latex mat.latex mat.pvc one-piece swimsuit open back open-back opening.backless sil.highleg sports technical st.unzipped st.wet swimwear theme.sport_technical unzipped vinyl wet_clothes エナメル ハイレグ ハイレグライン バックレス フロントファスナー ラテックス / ラバー 乳胶 乳胶面料 亮面皮 前ファスナー 前中拉链 前拉链 大露背 拉链拉开 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 背中開き 运动机能主题 连体泳装 露背 露背开口 高开叉 高开叉轮廓 高腿剪裁 高腿口 a one-piece garment designed in a swimwear construction. athletic or technical sportswear language and construction. pool, beach or other swimwear-oriented use. 位于前中线、用于穿脱或调节开合程度的拉链。 前中线可见拉链齿或拉头 反光集中于曲率最大处 可控制露出进度 常用交叉细带或系带固定 强调髋部弧线 折痕生硬锐利 拉链两侧布边相接 拉长腿部视觉比例 极致贴合无多余松量 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 躯干中线金属/塑胶拉链 边缘轻微紧绷 镜面级连续高光 高对比硬边高光 cut.front_zip cut.highleg cut.backless sil.highleg opening.backless closure.front_zip mat.pvc mat.latex st.unzipped st.wet form.one_piece_swimsuit theme.sport_technical context.swimwear",
+      "search_blob": "swm-04 前拉链高开叉泳装 前ファスナー競泳水着 front-zip competition swimsuit swm 运动系变体 拉链竞泳 competition_swimsuit front_zipper highleg wet_clothes 高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。 backless center front zipper center-front zipper closure.front_zip context.swimwear cut.backless cut.front_zip cut.highleg form.one_piece_swimsuit front_zipper high leg cut high-leg cut highleg latex mat.latex mat.pvc one-piece swimsuit open back open-back opening.backless sil.highleg sports technical st.unzipped st.wet swimwear theme.sport_technical unzipped vinyl wet_clothes エナメル ハイレグ ハイレグライン バックレス フロントファスナー ラテックス / ラバー 乳胶 乳胶面料 亮面皮 前ファスナー 前中拉链 前拉链 大露背 拉链拉开 泳池海滩穿搭 泳装 泳装场景 湿透贴身 漆皮 漆皮/pvc 濡れ透け 背中開き 运动机能主题 连体泳装 露背 露背开口 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a one-piece garment designed in a swimwear construction. athletic or technical sportswear language and construction. pool, beach or other swimwear-oriented use. 位于前中线、用于穿脱或调节开合程度的拉链。 前中线可见拉链齿或拉头 反光集中于曲率最大处 可控制露出进度 常用交叉细带或系带固定 开口属于裤/连体衣腿口而非裙片侧缝 折痕生硬锐利 拉链两侧布边相接 改变泳装/连体衣腿口与髋部外轮廓 极致贴合无多余松量 由侧缝或系带维持衣身 肩胛骨至腰窝大面积暴露 肩胛骨至腰部区域大面积裸露 背部大面积不覆盖，形成连续的背部负空间。 腿口向腰侧上扬 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 躯干中线金属/塑胶拉链 边缘轻微紧绷 镜面级连续高光 高对比硬边高光 cut.front_zip cut.highleg cut.backless sil.highleg opening.backless closure.front_zip mat.pvc mat.latex st.unzipped st.wet form.one_piece_swimsuit theme.sport_technical context.swimwear",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []
@@ -16848,10 +17138,10 @@
         "钥匙孔镂空",
         "项圈/Choker",
         "领口钥匙孔",
-        "高开叉",
-        "高开叉轮廓",
         "高腿剪裁",
-        "高腿口"
+        "高腿口",
+        "高腿口剪裁",
+        "高腿口轮廓"
       ],
       "semantic_descriptions": [
         "A close-fitting one-piece garment covering the torso and usually the crotch.",
@@ -16865,25 +17155,25 @@
         "反光集中于曲率最大处",
         "常见水滴/心形/倒三角",
         "常配合金属扣件与铆钉",
+        "开口属于裤/连体衣腿口而非裙片侧缝",
         "开口边缘由衣料包围",
-        "强调髋部弧线",
         "折痕生硬锐利",
-        "拉长腿部视觉比例",
+        "改变泳装/连体衣腿口与髋部外轮廓",
         "易呈现轻微勒痕",
         "极致贴合无多余松量",
         "柔和低频高光",
         "由衣料围合、边界相对明确的局部开口。",
         "肩部无承重肩带",
         "腿口向腰侧上扬",
+        "裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。",
         "裤脚线高于胯骨",
-        "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
         "边缘轻微紧绷",
         "镜面级连续高光",
         "领口以下闭合局部开口",
         "领口或胸前局部开洞",
         "高对比硬边高光"
       ],
-      "search_blob": "fan-01 经典魅魔装 サキュバス衣装 succubus outfit fan 魔物娘招牌 恶魔装 succubus demon_horns demon_wings heart_tail latex thigh_boots 恶魔角、蝠翼、心形尾搭配漆皮/乳胶紧身衣与长靴，幻想系成人同人的绝对主流。 acc.choker acc.opera_gloves acc.thigh_boots bodysuit choker context.cosplay context.roleplay cosplay cut.highleg cut.keyhole cut.strapless demon fantasy form.bodysuit high leg cut high-leg cut highleg intact keyhole cut-out keyhole cutout keyhole_cutout latex leather mat.latex mat.leather mat.pvc opening.keyhole opera_gloves roleplay sil.highleg sil.strapless st.intact strapless strapless construction theme.fantasy_demon thigh_boots vinyl エナメル オペラグローブ キーホールカットアウト サイハイブーツ ストラップレス チューブトップ チョーカー ハイレグ ハイレグライン ラテックス / ラバー レザー 乳胶 乳胶面料 亮面皮 哑光皮革 完好/标准穿着 开胸毛衣 心形开洞 恶魔幻想主题 抹胸 抹胸/无肩带 抹胸式 无肩带上身 无肩带构型 水滴镂空 漆皮 漆皮/pvc 胸元カットアウト 胸前钥匙孔/镂空 角色扮演 角色扮演情境 过肘长手套 过膝长靴 连体紧身衣 连身紧身衣 钥匙孔镂空 项圈/choker 领口钥匙孔 高开叉 高开叉轮廓 高腿剪裁 高腿口 a close-fitting one-piece garment covering the torso and usually the crotch. a themed role or scenario rather than ordinary everyday clothing. costume use for portraying a character or recognizable fictional archetype. succubus, demon or infernal fantasy motifs. 上缘横向环绕躯干 上身没有肩带，主要由上缘、内衬或结构支撑固定。 依靠上缘松紧或鱼骨支撑 厚度明显 反光集中于曲率最大处 常见水滴/心形/倒三角 常配合金属扣件与铆钉 开口边缘由衣料包围 强调髋部弧线 折痕生硬锐利 拉长腿部视觉比例 易呈现轻微勒痕 极致贴合无多余松量 柔和低频高光 由衣料围合、边界相对明确的局部开口。 肩部无承重肩带 腿口向腰侧上扬 裤脚线高于胯骨 裤脚线高于胯骨，改变腿口与髋部外轮廓。 边缘轻微紧绷 镜面级连续高光 领口以下闭合局部开口 领口或胸前局部开洞 高对比硬边高光 cut.highleg cut.strapless cut.keyhole sil.highleg sil.strapless opening.keyhole mat.latex mat.pvc mat.leather acc.choker acc.opera_gloves acc.thigh_boots st.intact form.bodysuit theme.fantasy_demon context.cosplay context.roleplay",
+      "search_blob": "fan-01 经典魅魔装 サキュバス衣装 succubus outfit fan 魔物娘招牌 恶魔装 succubus demon_horns demon_wings heart_tail latex thigh_boots 恶魔角、蝠翼、心形尾搭配漆皮/乳胶紧身衣与长靴，幻想系成人同人的绝对主流。 acc.choker acc.opera_gloves acc.thigh_boots bodysuit choker context.cosplay context.roleplay cosplay cut.highleg cut.keyhole cut.strapless demon fantasy form.bodysuit high leg cut high-leg cut highleg intact keyhole cut-out keyhole cutout keyhole_cutout latex leather mat.latex mat.leather mat.pvc opening.keyhole opera_gloves roleplay sil.highleg sil.strapless st.intact strapless strapless construction theme.fantasy_demon thigh_boots vinyl エナメル オペラグローブ キーホールカットアウト サイハイブーツ ストラップレス チューブトップ チョーカー ハイレグ ハイレグライン ラテックス / ラバー レザー 乳胶 乳胶面料 亮面皮 哑光皮革 完好/标准穿着 开胸毛衣 心形开洞 恶魔幻想主题 抹胸 抹胸/无肩带 抹胸式 无肩带上身 无肩带构型 水滴镂空 漆皮 漆皮/pvc 胸元カットアウト 胸前钥匙孔/镂空 角色扮演 角色扮演情境 过肘长手套 过膝长靴 连体紧身衣 连身紧身衣 钥匙孔镂空 项圈/choker 领口钥匙孔 高腿剪裁 高腿口 高腿口剪裁 高腿口轮廓 a close-fitting one-piece garment covering the torso and usually the crotch. a themed role or scenario rather than ordinary everyday clothing. costume use for portraying a character or recognizable fictional archetype. succubus, demon or infernal fantasy motifs. 上缘横向环绕躯干 上身没有肩带，主要由上缘、内衬或结构支撑固定。 依靠上缘松紧或鱼骨支撑 厚度明显 反光集中于曲率最大处 常见水滴/心形/倒三角 常配合金属扣件与铆钉 开口属于裤/连体衣腿口而非裙片侧缝 开口边缘由衣料包围 折痕生硬锐利 改变泳装/连体衣腿口与髋部外轮廓 易呈现轻微勒痕 极致贴合无多余松量 柔和低频高光 由衣料围合、边界相对明确的局部开口。 肩部无承重肩带 腿口向腰侧上扬 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。 裤脚线高于胯骨 边缘轻微紧绷 镜面级连续高光 领口以下闭合局部开口 领口或胸前局部开洞 高对比硬边高光 cut.highleg cut.strapless cut.keyhole sil.highleg sil.strapless opening.keyhole mat.latex mat.pvc mat.leather acc.choker acc.opera_gloves acc.thigh_boots st.intact form.bodysuit theme.fantasy_demon context.cosplay context.roleplay",
       "related_entries": [],
       "variant_parent_ids": [],
       "variant_child_ids": []

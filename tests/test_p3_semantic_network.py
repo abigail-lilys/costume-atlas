@@ -42,9 +42,9 @@ class P3RegistryTests(unittest.TestCase):
 
     def test_index_exports_semantic_registry_versions_and_node_inventory(self):
         self.assertEqual(self.payload["schema_version"], "3.5.0")
-        self.assertEqual(self.payload["registry_versions"]["semantic_governance"], "1.1.0")
+        self.assertEqual(self.payload["registry_versions"]["semantic_governance"], "1.2.0")
         self.assertEqual(self.payload["registry_versions"]["relations"], "1.2.0")
-        self.assertEqual(len(self.registry["nodes"]), 93)
+        self.assertEqual(len(self.registry["nodes"]), 95)
         self.assertGreater(len(self.registry["alias_index"]), 250)
         self.assertEqual(len(self.registry["relations"]), 16)
         self.assertEqual(self.payload["total_entries"], 22)

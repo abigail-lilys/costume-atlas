@@ -1,0 +1,26 @@
+{
+  "mapping_version": "1.0.0",
+  "purpose": "External illustration-corpus tags are interoperability hints, not internal garment-construction definitions or historical evidence.",
+  "mappings": [
+    {
+      "mapping_id": "MAP-DANBOORU-SIDE-SLIT-UNI-06",
+      "entry_id": "UNI-06",
+      "internal_id": "opening.side_slit",
+      "external_registry": "Danbooru",
+      "external_tag": "side_slit",
+      "scope": "A slit along the side of a skirt or dress that is continuous with the hem.",
+      "exclude_or_review_separately": [
+        "hip_vent: side opening beginning at the hip/waist that does not continue to the hem",
+        "sil.highleg: swimsuit or bodysuit leg-opening silhouette",
+        "front_slit / back_slit: slits on a different garment edge"
+      ],
+      "source_urls": [
+        "https://www.ipentec.com/tools/DanbooruTagViewer/Tag?name=side_slit",
+        "https://safebooru.donmai.us/wiki_pages/slit"
+      ],
+      "evidence_level": "community_tag_reference_with_third_party_tag_viewer",
+      "limitations": "The tag viewer is a third-party presentation of community tagging vocabulary. Verify current autocomplete and wiki use in the target corpus/model before production; this mapping does not define qipao history or sewing construction.",
+      "review_status": "needs_review"
+    }
+  ]
+}

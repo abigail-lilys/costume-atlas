@@ -1,4 +1,4 @@
-version: 2.1.0
+version: 2.3.0
 categories:
 - id: ANI
   dir: 01-animal
@@ -33,13 +33,13 @@ dimensions:
     zh: 剪裁与结构
     items:
     - id: cut.highleg
-      zh: 高开叉
+      zh: 高腿口剪裁
       ja: ハイレグ
       en: highleg
       visual_cues:
       - 裤脚线高于胯骨
-      - 拉长腿部视觉比例
-      - 强调髋部弧线
+      - 腿口向腰侧上扬
+      - 改变泳装/连体衣腿口与髋部外轮廓
     - id: cut.keyhole
       zh: 胸前钥匙孔/镂空
       ja: 胸元カットアウト
@@ -255,7 +255,7 @@ dimensions:
       zh: 湿透贴身
       ja: 濡れ透け
       en: wet_clothes
-structure_version: 1.0.0
+structure_version: 1.2.0
 migrations_version: 1.0.0
 structure_dimensions:
   silhouette:
@@ -265,13 +265,14 @@ structure_dimensions:
     prefix: sil.
     items:
     - id: sil.highleg
-      zh: 高开叉轮廓
+      zh: 高腿口轮廓
       ja: ハイレグライン
       en: high-leg cut
-      description: 裤脚线高于胯骨，改变腿口与髋部外轮廓。
+      description: 裤脚线/腿口高于胯骨并向腰侧上扬的剪裁轮廓；用于泳装、连体衣等腿口构型，不指裙装侧开衩。
       visual_cues:
       - 裤脚线高于胯骨
       - 腿口向腰侧上扬
+      - 开口属于裤/连体衣腿口而非裙片侧缝
     - id: sil.halterneck
       zh: 挂脖构型
       ja: ホルターネック
@@ -334,6 +335,15 @@ structure_dimensions:
       visual_cues:
       - 裆部未由连续布片覆盖
       - 分片或系带形成开口
+    - id: opening.side_slit
+      zh: 裙侧开衩
+      ja: サイドスリット
+      en: side slit
+      description: 裙装或长袍从下摆侧缝向上延伸至上方的开衩；开口一端与下摆连通，属于裙片开口，不等同于泳装/连体衣的高腿口轮廓。若侧面开口起于腰胯而未连通下摆，应另行评估为 hip vent，不得自动映射到本标签。
+      visual_cues:
+      - 开口从下摆侧缝向上延伸并与下摆连通，两侧有连续、可辨的布边。
+      - 迈步时前后裙片分离，开衩根部出现与动作方向一致的局部张力。
+      - 开衩根部有合理的缝份、加固或止口处理，不呈现无缘由的撕裂。
   closure:
     zh: 闭合与固定
     en: Closures & Fastening
@@ -348,6 +358,15 @@ structure_dimensions:
       visual_cues:
       - 前中线可见拉链齿或拉头
       - 拉链两侧布边相接
+    - id: closure.pankou
+      zh: 盘扣闭合
+      ja: 盤扣留め
+      en: pankou frog-button closure
+      description: 通过布制盘扣与扣袢形成的结扣式衣襟闭合；只有在盘扣承担实际闭合功能时使用。
+      visual_cues:
+      - 盘扣结与对应扣袢沿衣襟闭合边成对出现
+      - 扣袢固定于相叠前襟边缘，盘扣连接后限制衣襟张开
+      - 盘扣数量、间距和路径服从具体服装结构，不作为随机装饰铆钉
   connection:
     zh: 连接与五金
     en: Connections & Hardware
@@ -394,7 +413,7 @@ legacy_cut_migrations:
     field: tags_connection
     id: connection.o_ring
 governance:
-  version: 1.1.0
+  version: 1.2.0
   lifecycle:
     default_status: active
     overrides: {}
@@ -647,14 +666,14 @@ governance:
     evidence_basis: editorial_hypothesis
     evidence_records: []
     evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
-  - term: 高开叉
+  - term: 侧开衩
     locale: zh-Hans
-    target: sil.highleg
+    target: opening.side_slit
     status: active
     review_status: needs_review
     evidence_basis: editorial_hypothesis
     evidence_records: []
-    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
+    evidence_gap: 与规范标签“裙侧开衩”语义接近，暂作为简化检索别名；需由专业审校人确认其是否覆盖所有侧缝开衩类型。
   - term: 挂脖
     locale: zh-Hans
     target: sil.halterneck
@@ -727,3 +746,11 @@ governance:
     evidence_basis: editorial_hypothesis
     evidence_records: []
     evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
+  - term: 盘扣
+    locale: zh-Hans
+    target: closure.pankou
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 项目内使用的结构术语候选；需由服装史/制版专业审校人确认不同盘扣类型与扣袢命名边界。

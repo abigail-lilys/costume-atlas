@@ -1,0 +1,145 @@
+{
+  "pack_version": "1.0.0",
+  "entry_id": "UNI-06",
+  "master_spec_version": "1.2.0",
+  "status": "master_spec_ready_image_pending",
+  "identity_lock": {
+    "project_positioning": "二次元成人同人本时装图鉴；原创角色与原创服装改款",
+    "character": {
+      "age": 28,
+      "age_statement": "明确成年女性角色，成熟面部比例与成熟气质；不得呈现学生、未成年或年龄模糊形象",
+      "identity": "原创虚构时装模特，不引用现有动画、漫画或游戏角色",
+      "expression": "自信、从容、带一点回望时的锐利感；不使用幼态表情或夸张媚态"
+    },
+    "garment_identity": {
+      "base_form": "一体式修身旗袍/cheongsam 轮廓",
+      "design_label": "现代成人主题挂脖露背旗袍改款",
+      "historical_reference": "旗袍识别依据为立领、一体式长裙、斜向不对称大襟/闭合、盘扣与裙侧开衩；现代旗袍也吸收了胸省、腰省等贴身剪裁。常见右开式大襟从领根斜向穿着者右腋下；不同年代、地区与版型存在变化。挂脖、独立钥匙孔、露背和本款双侧高位开衩是本设计的当代改造，不能声称为各时期传统旗袍的通用结构。",
+      "selected_variant": "halter_supported_open_back_keyhole_double_side_slit",
+      "exposure_level": 3,
+      "exposure_lock": "严格维持 UNI-06 的 level 3 覆盖设定：保留本规格列明的挂脖、露背、前胸钥匙孔和双侧裙开衩；不得自动增加透明内层、胸衣覆盖片或短裤，也不得擅自扩大钥匙孔、降低开衩根部或增加新的裸露开口。",
+      "distinction_guard": {
+        "side_slit": "opening.side_slit；裙片侧缝从下摆向上形成的开口",
+        "high_leg": "sil.highleg；泳装/连体衣腿口上扬轮廓，本款不使用",
+        "note": "中文“高开叉”在裙装语境中指高位裙侧开衩，不得自动转换成高腿泳装剪裁"
+      },
+      "design_variant_note": "本样板为原创当代成人时装改款：保留旗袍识别骨架，选择双侧裙缝开衩、挂脖露背和独立小型钥匙孔；这些改动应被作为本款的设计决定，而不是历史服装的标准答案。"
+    }
+  },
+  "taxonomy_contract": {
+    "tags_silhouette": [
+      "sil.halterneck"
+    ],
+    "tags_opening": [
+      "opening.keyhole",
+      "opening.backless",
+      "opening.side_slit"
+    ],
+    "tags_closure": [
+      "closure.pankou"
+    ],
+    "tags_connection": [],
+    "visual_evidence": {
+      "closure.pankou": "三枚同布包芯盘扣分别与对应扣袢配对，沿右开式大襟闭合弧线排列；盘扣承担衣襟闭合功能，不是金属装饰。",
+      "opening.side_slit": "双侧开口从裙摆侧缝向上延伸，保留连续布边、包边与加固开衩根部。",
+      "opening.keyhole": "独立水滴形前胸开口，与大襟闭合线不相交。"
+    },
+    "orientation_contract": {
+      "left_right_reference": "一律按穿着者自身左右命名。",
+      "front_view_projection": "角色正面朝向镜头时，穿着者右侧对应观者/画面左侧；大襟方向必须按此校验，禁止镜像反转。"
+    }
+  },
+  "camera_and_composition": {
+    "primary_mode": "motion_cover",
+    "camera": "近眼平 3/4 前侧全身镜头；镜头高度约在角色胸口至肩部之间的自然视平线，轻微透视但不夸大近端肢体。",
+    "framing": "竖幅 4:5；完整保留头部、双手、双脚、裙摆和近侧开衩",
+    "subject_placement": "人物可见主体边界约占画幅 x=7%–69%、y=4%–97%；视觉重心位于画面左侧，完整头部、双手、双脚与裙摆均在画内。",
+    "negative_space": "画面右侧约 28%–30% 保留干净负空间；不要在生成阶段填入文字、色卡或技术面板。",
+    "focal_hierarchy": {
+      "first_look": "回身剪影、脸部回望、酒红裙摆弧线",
+      "second_look": "立领、斜襟盘扣、前胸钥匙孔与近侧高开衩",
+      "third_look": "缎面提花、开衩根部加固、旧金滚边与后背挂脖结构说明"
+    },
+    "supporting_views": [
+      {
+        "id": "back_halter_schematic",
+        "purpose": "以独立技术示意小窗展示挂脖带在颈后的汇合、露背负空间与两侧侧缝锚定；不能声称主视图已经展示完整后背结构",
+        "method": "后期矢量服装结构线稿，不要求主图模型一次生成多个视角"
+      },
+      {
+        "id": "side_slit_detail",
+        "purpose": "放大开衩根部、加固止口、滚边厚度与拉伸/压缩褶",
+        "method": "从主图裁切可见细节；若细节不足，再单独制作局部图，不重绘主图"
+      }
+    ],
+    "typography_safe_area": [
+      "右上角留出标题/系列名空间",
+      "右侧中部留出结构窗",
+      "右下角留出 UNI-06 编号与内容等级提示位",
+      "所有真实文字在后期排版，生成阶段禁止伪文字"
+    ],
+    "coordinate_constraints": [
+      "主动作线沿左上至右下形成柔和对角线，不要把脊柱扭成折角。",
+      "近侧裙缝开衩至少有一条完整布边和清晰开衩根部；如无法在全身主图准确展示，留待后期局部框补充。",
+      "脸部、立领/盘扣和近侧开衩构成三个阅读停留点，避免胸前所有细节同时使用最高对比。"
+    ]
+  },
+  "lighting_and_color": {
+    "key_light": "左上方偏暖的窄面柔光，沿缎面斜褶形成连续亮带",
+    "fill_light": "正面低强度中性补光，确保盘扣与脸部细节可读",
+    "rim_light": "右后方微冷轮廓光，将酒红裙摆与墨色背景分离",
+    "background": "深墨青黑到近黑的低纹理渐层，局部抽象圆结/斜线图形，不出现室内道具杂讯",
+    "color_ratio": {
+      "oxblood_jacquard": 65,
+      "ink_black_accessories_and_background": 25,
+      "antique_gold_fasteners_and_trim": 10
+    },
+    "contrast_policy": "最强局部对比留给脸部、立领/盘扣和开衩边缘；其余纹理降低锐度与饱和度"
+  },
+  "prompt": {
+    "zh": "原创日系二次元成人主题时装图鉴插画，原创虚构角色，一位明确 28 岁的成年女性时装模特，成熟面部比例与从容自信的神情。所有左右均以穿着者自身为准；角色正面朝向镜头时，穿着者右侧出现在画面左侧，禁止镜像翻转衣襟。她穿着一套现代成人主题旗袍改款：一体式酒红色缎面提花修身长裙，前颈为圆润贴颈的中高度立领，领侧延伸两条窄肩带并在后颈汇合形成真实挂脖固定；前身保留右开式弧形斜襟和三枚位置准确的小型同布盘扣，盘扣与对应扣袢配对并实际闭合衣襟；斜襟之外有一个边界清晰、带同色滚边的小型纵向水滴形前胸钥匙孔；后背为肩胛骨下缘至腰节上方的连续开放区域，由颈后挂脖带和两侧侧缝稳定；长裙双侧侧缝有高位开衩，近侧开衩必须清楚可见，开衩根部有短加固止口，绝不是泳装式高腿口。配墨黑过膝袜与过肘长手套。人物正在向画面左侧完成转身迈步：右脚刚落地承担重量，左脚在后方脚尖轻触、脚跟抬起；骨盆先转、胸廓轻微反向补偿，头部越过右肩回望，双臂自然平衡且不遮挡领口、盘扣、钥匙孔与开衩。身体已接近稳定，但腰节以下的裙摆和后侧自由裙片仍向转身反方向轻微滞后；拉伸褶从腰胯省和侧缝延伸至开衩根部，内侧出现短压缩褶，提花图案与宽窄渐变缎面高光严格跟随褶皱与布面曲率。近眼平 3/4 前侧全身构图，竖幅 4:5，保留完整头部、双手、双脚和裙摆，人物偏左，右侧留出干净负空间。主光从左上方照亮缎面，右后方有微冷轮廓光；背景为低纹理深墨色，酒红为主、旧金少量点睛。画面第一眼是回身剪影与裙摆弧线，第二眼读到立领、斜襟盘扣、钥匙孔和侧开衩，第三眼发现滚边厚度、褶皱受力与提花细节。高级原创时装插画，线条与色彩成熟克制，人体关节可信，服装结构准确，不生成任何文字。",
+    "en": "Original anime-style adult fashion editorial illustration for a doujinshi costume atlas. One clearly adult fictional woman, age 28, with mature facial proportions and a poised, confident expression. All left/right directions are defined from the wearer's own perspective; when she faces the viewer, her right side appears on image-left. Do not mirror the garment closure. She wears a contemporary adult-fashion qipao reinterpretation, not a historical reconstruction: a fitted one-piece oxblood satin-jacquard long dress; a rounded medium-height mandarin stand collar; two narrow integrated shoulder bands extending from the collar sides and joining securely behind the neck as a real halter support; a right-opening curved asymmetrical front with exactly three small fabric-covered frog closures, each paired with its loop and functioning as a real garment fastener; one small, vertically oriented teardrop keyhole cutout with matching bound edges, separate from the diagonal closure; an open-back area from below the shoulder blades to above the waist, stabilized by the nape halter and side seams; and high double side slits in the skirt, with the near-side slit clearly visible and its vent head neatly reinforced. This is a skirt side slit, never a swimsuit high-leg cut. Style with opaque ink-black thigh-high hosiery and elbow-length opera gloves. Capture one coherent pivoting step toward camera-left: the right foot has just landed and bears the weight, the left foot trails on the toe with its heel lifted; the pelvis turns first, the ribcage counter-rotates slightly, the head looks back over the right shoulder, and both arms balance naturally without hiding the collar, closures, keyhole or slit. The body is nearly settled while the lower skirt and rear free panel lag subtly in the opposite direction. Long diagonal tension folds radiate from the waist darts and side seam toward the reinforced slit head; short compression folds gather on the inner turn. The jacquard pattern and broad, flowing satin highlights follow the real cloth curvature and folds. Near eye-level three-quarter front-side full-body view, vertical 4:5 framing, entire head, hands, feet and skirt visible, figure placed left with clean negative space on the right. Warm soft key light from upper left, restrained cool rim light from rear right, dark ink background with minimal texture. First read: turning silhouette and skirt arc; second read: mandarin collar, asymmetric frog closure, keyhole and side slit; third read: bound edges, fold physics and jacquard detail. Sophisticated original anime fashion illustration, mature and restrained, anatomically credible, structurally accurate garment. No text.",
+    "negative": "underage, youthful schoolgirl, age ambiguous, childlike proportions, explicit sexual act, genital detail, nude figure, missing garment panels, extra transparency, extra cutouts, swimsuit high-leg leg opening, bikini bottom, random crisscross harness, extra back straps, incorrect mandarin collar, straight symmetric center-front zipper, too many frog buttons, floating or duplicated closures, keyhole merged into diagonal placket, missing side slit, slit on the front center, slit with torn edges, impossible seam paths, unreinforced slit head, exposed or broken lining, random skin marks, excessive pressure marks, uniformly wet glossy skin, latex or PVC mirror reflections on satin, flat sticker-like embroidery, pattern ignoring folds, random wind, skirt flying in the same direction as the body, floating jewelry, extra accessories, fan, umbrella, random Chinese characters, text, logo, signature, watermark, distorted anatomy, extra limbs, malformed hands, missing fingers, twisted ankles, impossible joints, cropped feet, cropped head, cluttered background.",
+    "secondary_back_schematic": "A clean garment-construction back view diagram of the exact UNI-06 contemporary halter-back qipao variant: medium-height stand collar at the nape, two narrow integrated halter bands joining behind the neck, a clearly open back from below the shoulder blades to above the waist, shaped side seams connecting to the fitted bodice, and the skirt side-seam openings indicated as seam slits. Neutral technical linework, front/back garment construction only, no body emphasis, labels added later in layout. Do not add an X harness or extra hardware."
+  },
+  "quality_gates": {
+    "required_visible_features": [
+      "立领与领侧挂脖固定带",
+      "右开式斜襟大襟与三枚实际闭合用盘扣（closure.pankou）",
+      "小型前胸钥匙孔及独立滚边",
+      "后背开放结构与颈后固定逻辑（主图不充分时必须补技术示意）",
+      "双侧裙缝高开衩及近侧加固开衩根部"
+    ],
+    "hard_failures": [
+      "将裙侧开衩画成泳装式 sil.highleg 高腿口",
+      "将穿着者右开式大襟镜像成穿着者左开，或将盘扣误画为无扣袢的金属铆钉",
+      "立领与挂脖带互相矛盾、未形成真实连接",
+      "大襟/盘扣路径错误或盘扣数量明显错误",
+      "钥匙孔与大襟重叠成不可能裁片",
+      "露背结构没有颈后或侧缝支撑",
+      "开衩根部无止口、出现撕裂或随机裸露开口",
+      "褶皱方向与转身方向相反，或所有布料/头发同向飞扬",
+      "缎面被画成 PVC/乳胶镜面材质",
+      "角色成年性不明确、严重人体错误、伪文字/水印或来源许可缺失"
+    ],
+    "minimum_qc": {
+      "total_score": 22,
+      "maximum_score": 28,
+      "garment_structure_fidelity": 3,
+      "body_garment_tension": 3,
+      "note": "以上是项目内部目标；图像生成后仍需人工评审，不自动算通过。"
+    }
+  },
+  "provenance_and_status": {
+    "image_created": false,
+    "image_file": null,
+    "creator_or_model": null,
+    "created_at": null,
+    "source_prompt": "research/asset_pilots/UNI-06-master-art-direction.yaml#prompt.zh",
+    "license": "pending",
+    "reviewer": null,
+    "reviewed_at": null,
+    "qc_score": null,
+    "release_gate": "只有正式 WebP 落在 images/02-uniform/UNI-06.webp、记录生成来源/日期/许可、通过结构硬门槛和 7 项人工 QC 后，才能标记图像资产完成。"
+  }
+}

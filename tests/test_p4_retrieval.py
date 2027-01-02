@@ -68,7 +68,7 @@ class P4RetrievalTests(unittest.TestCase):
         self.assertTrue(all(row["id"] for row in results))
 
     def test_alias_collisions_are_visible_and_not_silently_resolved(self):
-        self.assertEqual(len(self.registry["alias_collisions"]), 12)
+        self.assertEqual(len(self.registry["alias_collisions"]), 11)
         diagnostics = diagnose_query_aliases("latex", self.registry)
         self.assertEqual(len(diagnostics), 1)
         candidates = {row["id"] for row in diagnostics[0]["candidates"]}

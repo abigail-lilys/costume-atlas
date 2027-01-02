@@ -173,7 +173,7 @@
       "filters": {},
       "filter_mode": "AND",
       "category": null,
-      "intent": "识别旗袍形态与高开叉特征",
+      "intent": "以裙装语境识别旗袍高位侧开衩，区别于泳装高腿口",
       "judgment_basis": "internal_entry_metadata",
       "slice": "legacy_baseline",
       "query_language": "zh",
@@ -258,7 +258,7 @@
     },
     {
       "case_id": "R16",
-      "query": "high leg cut",
+      "query": "side slit qipao",
       "relevant_ids": [
         "UNI-06"
       ],
@@ -266,13 +266,14 @@
         "garment_forms": [
           "form.qipao"
         ],
-        "tags_silhouette": [
-          "sil.highleg"
+        "tags_silhouette": [],
+        "tags_opening": [
+          "opening.side_slit"
         ]
       },
       "filter_mode": "AND",
       "category": "UNI",
-      "intent": "英文别名结合形态与结构条件消歧",
+      "intent": "英文侧开衩术语结合旗袍形态与开口条件消歧",
       "judgment_basis": "internal_entry_metadata",
       "slice": "legacy_baseline",
       "query_language": "en",
@@ -802,14 +803,14 @@
     },
     {
       "case_id": "P6-ZH-UNI-04",
-      "query": "高开叉修女",
+      "query": "镂空修女",
       "relevant_ids": [
         "UNI-04"
       ],
       "filters": {},
       "filter_mode": "AND",
       "category": null,
-      "intent": "中文项目别名识别：魔改修女服",
+      "intent": "使用无歧义的中文词条别名识别魔改修女服",
       "judgment_basis": "internal_entry_metadata",
       "slice": "zh_entry_alias",
       "query_language": "zh",

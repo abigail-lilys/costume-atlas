@@ -1,7 +1,7 @@
 {
-  "nodes": 93,
-  "normalized_alias_terms": 352,
-  "ambiguous_alias_terms": 12,
+  "nodes": 95,
+  "normalized_alias_terms": 362,
+  "ambiguous_alias_terms": 11,
   "alias_collisions": [
     {
       "term": "body harness",
@@ -89,12 +89,12 @@
         {
           "id": "cut.highleg",
           "kind": "legacy_tag:cut",
-          "label": "高开叉"
+          "label": "高腿口剪裁"
         },
         {
           "id": "sil.highleg",
           "kind": "structure_tag:silhouette",
-          "label": "高开叉轮廓"
+          "label": "高腿口轮廓"
         }
       ],
       "assessment": "requires_context_or_typed_filter"
@@ -178,37 +178,21 @@
         }
       ],
       "assessment": "requires_context_or_typed_filter"
-    },
-    {
-      "term": "高开叉",
-      "candidates": [
-        {
-          "id": "cut.highleg",
-          "kind": "legacy_tag:cut",
-          "label": "高开叉"
-        },
-        {
-          "id": "sil.highleg",
-          "kind": "structure_tag:silhouette",
-          "label": "高开叉轮廓"
-        }
-      ],
-      "assessment": "requires_context_or_typed_filter"
     }
   ],
-  "governed_aliases": 41,
+  "governed_aliases": 42,
   "alias_review_status": {
-    "needs_review": 41,
+    "needs_review": 42,
     "verified": 0,
     "rejected": 0
   },
   "alias_lifecycle_status": {
-    "active": 41,
+    "active": 42,
     "deprecated": 0,
     "retired": 0
   },
   "aliases_with_evidence_records": 0,
-  "aliases_missing_independent_evidence": 41,
+  "aliases_missing_independent_evidence": 42,
   "relation_edges": 16,
   "relations_with_evidence_records": 0,
   "relations_missing_independent_evidence": 16,

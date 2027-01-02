@@ -4,21 +4,67 @@
   "assessments": [
     {
       "node_id": "sil.halterneck",
-      "source_ids": ["SRC-JP-FSNAP-HALTER-01", "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01", "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01", "SRC-JP-FSNAP-HALTER-KEYHOLE-01"],
+      "source_ids": [
+        "SRC-JP-FSNAP-HALTER-01",
+        "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01",
+        "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01",
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
       "candidate_scope": "日文术语ホルターネック及其基本颈部支撑构型",
-      "pending_questions": ["中文别名‘挂脖’是否在所有本项目语境中等同于 halter neckline？", "‘颈后挂带’是否需要区分 halter strap 与 halter neckline？", "不同服装类型中的背部开放程度是否属于定义必要条件？"]
+      "pending_questions": [
+        "中文别名‘挂脖’是否在所有本项目语境中等同于 halter neckline？",
+        "‘颈后挂带’是否需要区分 halter strap 与 halter neckline？",
+        "不同服装类型中的背部开放程度是否属于定义必要条件？"
+      ]
     },
     {
       "node_id": "sil.strapless",
-      "source_ids": ["SRC-JP-FSNAP-STRAPLESS-01"],
+      "source_ids": [
+        "SRC-JP-FSNAP-STRAPLESS-01"
+      ],
       "candidate_scope": "日文术语ストラップレスネック及无肩带领口特征",
-      "pending_questions": ["‘抹胸’在中文服装语境中是否总是等同于 strapless neckline？", "是否需要区分 tube top、bandeau 与 strapless dress？"]
+      "pending_questions": [
+        "‘抹胸’在中文服装语境中是否总是等同于 strapless neckline？",
+        "是否需要区分 tube top、bandeau 与 strapless dress？"
+      ]
     },
     {
       "node_id": "opening.keyhole",
-      "source_ids": ["SRC-JP-FSNAP-HALTER-KEYHOLE-01"],
+      "source_ids": [
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
       "candidate_scope": "挂脖领口中央的钥匙孔状复合开口",
-      "pending_questions": ["该来源支持特定复合领口，不能单独覆盖所有 keyhole opening；需要独立通用定义来源。", "是否需要按开口位置（前领、后领、胸前）细分？"]
+      "pending_questions": [
+        "该来源支持特定复合领口，不能单独覆盖所有 keyhole opening；需要独立通用定义来源。",
+        "是否需要按开口位置（前领、后领、胸前）细分？"
+      ]
+    },
+    {
+      "node_id": "opening.side_slit",
+      "source_ids": [
+        "SRC-CORNELL-QIPAO-STRUCTURE-01",
+        "SRC-SG-NHB-QIPAO-COLLECTION-01"
+      ],
+      "candidate_scope": "裙装/长袍侧缝开口的构造定义，以及旗袍馆藏实例中的侧开衩表现。",
+      "pending_questions": [
+        "该术语是否应仅描述从侧缝向上延伸的裙片开口，还是包含其他服装侧面开口？",
+        "开衩根部加固是常见制作处理还是必须定义特征？",
+        "中文“高开叉”应作为通用别名还是仅在裙装语境下作条件性别名？"
+      ]
+    },
+    {
+      "node_id": "closure.pankou",
+      "source_ids": [
+        "SRC-PANKOU-QIPAO-CLOSURE-01",
+        "SRC-ONEGIRLATELIER-QIPAO-PATTERN-01",
+        "SRC-SG-NHB-QIPAO-COLLECTION-01"
+      ],
+      "candidate_scope": "盘扣与扣袢作为旗袍/衣襟闭合结构的候选术语与构造关系。",
+      "pending_questions": [
+        "盘扣结与扣袢是否需要在标签体系中进一步拆成两个结构节点？",
+        "所有装饰性布结是否都不应标为 closure.pankou，如何以真实开合功能判断？",
+        "英文 frog closure、frog button 与 pankou 在项目语境中应如何建立精确对应？"
+      ]
     }
   ]
 }

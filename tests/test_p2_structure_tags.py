@@ -62,7 +62,7 @@ class StructureTagRegistryTests(unittest.TestCase):
     def test_search_blob_contains_old_and_new_structural_ids(self):
         payload = json.loads((ROOT / "dist" / "atlas_ai.json").read_text(encoding="utf-8"))
         self.assertEqual(payload["schema_version"], EXPECTED_VERSION)
-        self.assertEqual(payload["registry_versions"]["structure_tags"], "1.0.0")
+        self.assertEqual(payload["registry_versions"]["structure_tags"], "1.2.0")
         self.assertEqual(payload["registry_versions"]["tag_migrations"], "1.0.0")
         indexed = {entry["id"]: entry for entry in payload["entries"]}
         for path in sorted((ROOT / "data").rglob("*.md")):

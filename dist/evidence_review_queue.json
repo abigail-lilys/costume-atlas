@@ -1,6 +1,6 @@
 {
   "queue_version": "1.0.0",
-  "source_registry_version": "1.0.0",
+  "source_registry_version": "1.1.0",
   "generated_from": [
     "schemas/tags.yaml",
     "schemas/relations.yaml",
@@ -8,10 +8,10 @@
     "research/terminology_candidate_assessments.json"
   ],
   "summary": {
-    "alias_items": 41,
+    "alias_items": 42,
     "relation_items": 16,
-    "total_review_items": 57,
-    "aliases_with_candidate_sources": 9,
+    "total_review_items": 58,
+    "aliases_with_candidate_sources": 11,
     "relations_with_candidate_sources": 0,
     "aliases_verified": 0,
     "relations_verified": 0,
@@ -93,6 +93,67 @@
       ],
       "support_summary": "将 halter top 解释为以颈部悬挂式领口为特征的服装，并列举晚礼服与泳装场景。",
       "limitations": "可作术语候选来源；不用于确认本项目的特定商品分类或语境枚举。"
+    },
+    {
+      "source_id": "SRC-CORNELL-QIPAO-STRUCTURE-01",
+      "title": "Chinese Qipao",
+      "publisher": "Cornell University Library — In Search of Costumes from Many Lands",
+      "url": "https://exhibits.library.cornell.edu/in-search-of-costumes-from-many-lands/feature/chinese-qipao",
+      "language": "en",
+      "source_type": "university_library_exhibition_context",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "opening.side_slit"
+      ],
+      "support_summary": "馆藏专题概述旗袍一体式长裙、侧开衩及不对称闭合等常见结构，并描述现代旗袍剪裁变化。",
+      "limitations": "专题说明适合支持服装背景与典型结构，不足以定义所有裙装侧开衩，也不能证明双侧高开衩、挂脖或钥匙孔是历史通制。"
+    },
+    {
+      "source_id": "SRC-PANKOU-QIPAO-CLOSURE-01",
+      "title": "The Pankou — Parts of the Qipao (Cheongsam)",
+      "publisher": "The Pankou",
+      "url": "https://www.thepankou.com/qipao-cheongsam-parts-comprehensive-guide/",
+      "language": "en",
+      "source_type": "practitioner_garment_construction_reference",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "closure.pankou"
+      ],
+      "support_summary": "从制作者视角拆解旗袍盘扣、大襟、滚边与其他结构部件，可作为盘扣属于衣襟构造而非随机装饰的候选参考。",
+      "limitations": "实践型二级资料，不是同行评审研究；不同盘扣形式、扣袢类型与地区/时期差异仍须专业审校。"
+    },
+    {
+      "source_id": "SRC-ONEGIRLATELIER-QIPAO-PATTERN-01",
+      "title": "1930s Qipao: Part 1. Introduction",
+      "publisher": "ONE GIRL ATELIER",
+      "url": "https://www.onegirlatelier.com/?p=860",
+      "language": "en",
+      "source_type": "maker_patternmaking_reference",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "closure.pankou"
+      ],
+      "support_summary": "纸样制作视角描述右开大襟、盘扣和衣身接缝之间的构造关系。",
+      "limitations": "作者的纸样实践与历史解读不能视为唯一制式；只作为结构候选线索，不自动认证项目中文术语或所有变体。"
+    },
+    {
+      "source_id": "SRC-SG-NHB-QIPAO-COLLECTION-01",
+      "title": "A purple cheongsam with a matching beaded jacket",
+      "publisher": "National Heritage Board Singapore — Roots",
+      "url": "https://www.roots.gov.sg/Collection-Landing/listing/1210092",
+      "language": "en",
+      "source_type": "museum_collection_record",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "opening.side_slit",
+        "closure.pankou"
+      ],
+      "support_summary": "馆藏实物记录提供高领、侧开衩与结扣闭合等特征的对象级例证。",
+      "limitations": "单件馆藏只能证明该实例的可见特征，不可据此推出所有旗袍的普遍结构或时间序列。"
     }
   ],
   "aliases": [
@@ -681,20 +742,25 @@
       "next_action": "human_review_before_any_status_change"
     },
     {
-      "queue_id": "alias:sil.highleg:zh-Hans:高开叉",
+      "queue_id": "alias:opening.side_slit:zh-Hans:侧开衩",
       "record_type": "alias",
-      "term": "高开叉",
+      "term": "侧开衩",
       "locale": "zh-Hans",
-      "target": "sil.highleg",
+      "target": "opening.side_slit",
       "lifecycle_status": "active",
       "review_status": "needs_review",
       "evidence_basis": "editorial_hypothesis",
       "existing_evidence_record_count": 0,
-      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
-      "candidate_source_ids": [],
-      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "evidence_gap": "与规范标签“裙侧开衩”语义接近，暂作为简化检索别名；需由专业审校人确认其是否覆盖所有侧缝开衩类型。",
+      "candidate_source_ids": [
+        "SRC-CORNELL-QIPAO-STRUCTURE-01",
+        "SRC-SG-NHB-QIPAO-COLLECTION-01"
+      ],
+      "candidate_scope": "裙装/长袍侧缝开口的构造定义，以及旗袍馆藏实例中的侧开衩表现。",
       "pending_questions": [
-        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+        "该术语是否应仅描述从侧缝向上延伸的裙片开口，还是包含其他服装侧面开口？",
+        "开衩根部加固是常见制作处理还是必须定义特征？",
+        "中文“高开叉”应作为通用别名还是仅在裙装语境下作条件性别名？"
       ],
       "next_action": "human_review_before_any_status_change"
     },
@@ -870,6 +936,30 @@
       "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
       "pending_questions": [
         "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:closure.pankou:zh-Hans:盘扣",
+      "record_type": "alias",
+      "term": "盘扣",
+      "locale": "zh-Hans",
+      "target": "closure.pankou",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "项目内使用的结构术语候选；需由服装史/制版专业审校人确认不同盘扣类型与扣袢命名边界。",
+      "candidate_source_ids": [
+        "SRC-PANKOU-QIPAO-CLOSURE-01",
+        "SRC-ONEGIRLATELIER-QIPAO-PATTERN-01",
+        "SRC-SG-NHB-QIPAO-COLLECTION-01"
+      ],
+      "candidate_scope": "盘扣与扣袢作为旗袍/衣襟闭合结构的候选术语与构造关系。",
+      "pending_questions": [
+        "盘扣结与扣袢是否需要在标签体系中进一步拆成两个结构节点？",
+        "所有装饰性布结是否都不应标为 closure.pankou，如何以真实开合功能判断？",
+        "英文 frog closure、frog button 与 pankou 在项目语境中应如何建立精确对应？"
       ],
       "next_action": "human_review_before_any_status_change"
     }

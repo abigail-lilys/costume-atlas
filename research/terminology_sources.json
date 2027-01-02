@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.0.0",
+  "registry_version": "1.1.0",
   "purpose": "P6 terminology research candidates. These records are source leads for human review, not approvals or automatic evidence upgrades.",
   "accessed_date": "2027-01-02",
   "sources": [
@@ -12,7 +12,9 @@
       "source_type": "fashion_glossary_with_named_academic_reviewer",
       "publication_date": null,
       "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
-      "supports": ["sil.halterneck"],
+      "supports": [
+        "sil.halterneck"
+      ],
       "support_summary": "解释由前身衣片或肩带绕颈支撑的领口构型，并说明肩背开放特征。",
       "limitations": "可作为日文术语与基本构型的候选依据；不能单独证明本项目的所有中文别名，也不能证明任何搭配关系。"
     },
@@ -25,7 +27,9 @@
       "source_type": "fashion_glossary_with_named_academic_reviewer",
       "publication_date": null,
       "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
-      "supports": ["sil.strapless"],
+      "supports": [
+        "sil.strapless"
+      ],
       "support_summary": "定义无肩带领口，说明肩臂及胸上部的露出特征。",
       "limitations": "可作为日文术语与轮廓定义的候选依据；不能自动认证本项目所有中文别名或具体服装条目的标注。"
     },
@@ -38,7 +42,10 @@
       "source_type": "fashion_glossary_with_named_academic_reviewer",
       "publication_date": null,
       "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
-      "supports": ["opening.keyhole", "sil.halterneck"],
+      "supports": [
+        "opening.keyhole",
+        "sil.halterneck"
+      ],
       "support_summary": "描述挂脖构型中央具有钥匙孔状开口的复合领口。",
       "limitations": "只支持特定复合构型的术语候选；不能单独覆盖所有位置、形状与用途的 keyhole opening。"
     },
@@ -51,7 +58,9 @@
       "source_type": "encyclopedia_entry_republished_by_dictionary_platform",
       "publication_date": null,
       "reviewer": null,
-      "supports": ["sil.halterneck"],
+      "supports": [
+        "sil.halterneck"
+      ],
       "support_summary": "将 halter neckline 解释为衣物从颈部悬挂、肩背开放的领口形态。",
       "limitations": "为辞典平台转载的百科词条；需审校人判断其适用范围及词条版本信息。"
     },
@@ -64,9 +73,72 @@
       "source_type": "dictionary_entry_republished_by_dictionary_platform",
       "publication_date": null,
       "reviewer": null,
-      "supports": ["sil.halterneck"],
+      "supports": [
+        "sil.halterneck"
+      ],
       "support_summary": "将 halter top 解释为以颈部悬挂式领口为特征的服装，并列举晚礼服与泳装场景。",
       "limitations": "可作术语候选来源；不用于确认本项目的特定商品分类或语境枚举。"
+    },
+    {
+      "source_id": "SRC-CORNELL-QIPAO-STRUCTURE-01",
+      "title": "Chinese Qipao",
+      "publisher": "Cornell University Library — In Search of Costumes from Many Lands",
+      "url": "https://exhibits.library.cornell.edu/in-search-of-costumes-from-many-lands/feature/chinese-qipao",
+      "language": "en",
+      "source_type": "university_library_exhibition_context",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "opening.side_slit"
+      ],
+      "support_summary": "馆藏专题概述旗袍一体式长裙、侧开衩及不对称闭合等常见结构，并描述现代旗袍剪裁变化。",
+      "limitations": "专题说明适合支持服装背景与典型结构，不足以定义所有裙装侧开衩，也不能证明双侧高开衩、挂脖或钥匙孔是历史通制。"
+    },
+    {
+      "source_id": "SRC-PANKOU-QIPAO-CLOSURE-01",
+      "title": "The Pankou — Parts of the Qipao (Cheongsam)",
+      "publisher": "The Pankou",
+      "url": "https://www.thepankou.com/qipao-cheongsam-parts-comprehensive-guide/",
+      "language": "en",
+      "source_type": "practitioner_garment_construction_reference",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "closure.pankou"
+      ],
+      "support_summary": "从制作者视角拆解旗袍盘扣、大襟、滚边与其他结构部件，可作为盘扣属于衣襟构造而非随机装饰的候选参考。",
+      "limitations": "实践型二级资料，不是同行评审研究；不同盘扣形式、扣袢类型与地区/时期差异仍须专业审校。"
+    },
+    {
+      "source_id": "SRC-ONEGIRLATELIER-QIPAO-PATTERN-01",
+      "title": "1930s Qipao: Part 1. Introduction",
+      "publisher": "ONE GIRL ATELIER",
+      "url": "https://www.onegirlatelier.com/?p=860",
+      "language": "en",
+      "source_type": "maker_patternmaking_reference",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "closure.pankou"
+      ],
+      "support_summary": "纸样制作视角描述右开大襟、盘扣和衣身接缝之间的构造关系。",
+      "limitations": "作者的纸样实践与历史解读不能视为唯一制式；只作为结构候选线索，不自动认证项目中文术语或所有变体。"
+    },
+    {
+      "source_id": "SRC-SG-NHB-QIPAO-COLLECTION-01",
+      "title": "A purple cheongsam with a matching beaded jacket",
+      "publisher": "National Heritage Board Singapore — Roots",
+      "url": "https://www.roots.gov.sg/Collection-Landing/listing/1210092",
+      "language": "en",
+      "source_type": "museum_collection_record",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "opening.side_slit",
+        "closure.pankou"
+      ],
+      "support_summary": "馆藏实物记录提供高领、侧开衩与结扣闭合等特征的对象级例证。",
+      "limitations": "单件馆藏只能证明该实例的可见特征，不可据此推出所有旗袍的普遍结构或时间序列。"
     }
   ],
   "review_policy": {

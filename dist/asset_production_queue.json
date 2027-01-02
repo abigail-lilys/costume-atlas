@@ -1,10 +1,10 @@
 {
-  "queue_version": "1.2.0",
+  "queue_version": "1.3.0",
   "total_entries": 22,
   "images_available": 3,
   "images_missing": 19,
   "coverage_percent": 13.6,
-  "policy": "仅统计真实存在且由词条引用的文件；任务项、提示词、预览和占位图不计为完成。brief 保留词条原文结构描述；1.2.0 增加按词条定制的编辑视觉方向、结构化 prompt blueprint 与 7 项人工 QC。",
+  "policy": "仅统计真实存在且由词条引用的文件；任务项、提示词、预览和占位图不计为完成。brief 保留词条原文结构描述；1.2.0 增加按词条定制的编辑视觉方向、结构化 prompt blueprint 与 7 项人工 QC；1.3.0 支持附加经过校验的词条级 master art direction，仍不把制作 brief 计为图像资产。",
   "tasks": [
     {
       "task_id": "IMG-ANI-02",
@@ -35,24 +35,24 @@
         "exposure_level": 5,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.strapless"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.sideboob"
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
           },
           {
             "dimension": "silhouette",
-            "tag_id": "sil.highleg"
+            "tag_id": "sil.strapless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
           }
         ],
         "tag_inventory": [
@@ -282,24 +282,24 @@
         "exposure_level": 5,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.sideboob"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.halterneck"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.halterneck"
           },
           {
             "dimension": "opening",
             "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "garment_form",
+            "tag_id": "form.apron"
           }
         ],
         "tag_inventory": [
@@ -501,38 +501,30 @@
         "exposure_level": 2,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.front_zip"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "silhouette",
-            "tag_id": "sil.highleg"
-          },
-          {
             "dimension": "closure",
             "tag_id": "closure.front_zip"
           },
           {
             "dimension": "material",
             "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.garter"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thighhighs"
           }
         ],
         "tag_inventory": [
           {
             "dimension": "legacy_cut",
             "tag_id": "cut.front_zip"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "silhouette",
-            "tag_id": "sil.highleg"
           },
           {
             "dimension": "closure",
@@ -709,7 +701,7 @@
       "rights_status": "pending_source_and_license_review",
       "visual_review_status": "not_started",
       "brief": {
-        "summary": "保留头纱与十字架等庄重宗教元素，通过胸口镂空与高开叉长袍制造禁欲反差。",
+        "summary": "保留头纱与十字架等庄重宗教元素，通过胸口镂空、侧缝高开衩长袍制造禁欲反差；裙侧开衩不属于泳装式高腿口剪裁。",
         "garment_forms": [
           "form.robe"
         ],
@@ -723,24 +715,24 @@
         "exposure_level": 3,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.keyhole"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.sideboob"
-          },
-          {
-            "dimension": "silhouette",
-            "tag_id": "sil.highleg"
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
           },
           {
             "dimension": "opening",
-            "tag_id": "opening.keyhole"
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.side_slit"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
           }
         ],
         "tag_inventory": [
@@ -750,15 +742,7 @@
           },
           {
             "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
             "tag_id": "cut.sideboob"
-          },
-          {
-            "dimension": "silhouette",
-            "tag_id": "sil.highleg"
           },
           {
             "dimension": "opening",
@@ -767,6 +751,10 @@
           {
             "dimension": "opening",
             "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.side_slit"
           },
           {
             "dimension": "material",
@@ -962,14 +950,6 @@
         "exposure_level": 1,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "silhouette",
-            "tag_id": "sil.highleg"
-          },
-          {
             "dimension": "material",
             "tag_id": "mat.sheer"
           },
@@ -980,17 +960,17 @@
           {
             "dimension": "accessory",
             "tag_id": "acc.pantyhose"
+          },
+          {
+            "dimension": "garment_form",
+            "tag_id": "form.blouse_skirt_set"
+          },
+          {
+            "dimension": "style_theme",
+            "tag_id": "theme.office_wear"
           }
         ],
         "tag_inventory": [
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "silhouette",
-            "tag_id": "sil.highleg"
-          },
           {
             "dimension": "material",
             "tag_id": "mat.sheer"
@@ -1152,7 +1132,7 @@
       "task_id": "IMG-UNI-06",
       "entry_id": "UNI-06",
       "names": {
-        "zh": "高开叉旗袍",
+        "zh": "侧开衩旗袍",
         "ja": "チャイナドレス",
         "en": "China Dress / Qipao"
       },
@@ -1163,7 +1143,7 @@
       "rights_status": "pending_source_and_license_review",
       "visual_review_status": "not_started",
       "brief": {
-        "summary": "立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。",
+        "summary": "现代成人主题旗袍改款：以立领、穿着者右开式斜襟大襟与盘扣建立旗袍识别，结合挂脖后颈固定、独立前胸钥匙孔、露背与双侧裙缝高开衩。双侧开衩属于本款当代设计选择，不是传统旗袍的统一制式；裙侧开衩也不等于泳装式高腿口。",
         "garment_forms": [
           "form.qipao"
         ],
@@ -1177,33 +1157,29 @@
         "exposure_level": 3,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.keyhole"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.halterneck"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
             "dimension": "silhouette",
-            "tag_id": "sil.highleg"
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.side_slit"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.pankou"
           }
         ],
         "tag_inventory": [
           {
             "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
             "tag_id": "cut.keyhole"
           },
           {
@@ -1213,10 +1189,6 @@
           {
             "dimension": "legacy_cut",
             "tag_id": "cut.backless"
-          },
-          {
-            "dimension": "silhouette",
-            "tag_id": "sil.highleg"
           },
           {
             "dimension": "silhouette",
@@ -1229,6 +1201,14 @@
           {
             "dimension": "opening",
             "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.side_slit"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.pankou"
           },
           {
             "dimension": "material",
@@ -1255,8 +1235,8 @@
             "tag_id": "st.intact"
           }
         ],
-        "anatomy_notes": "立领斜襟盘扣固定上半身，两侧开叉高度直接决定腿部曲线暴露比例。",
-        "visual_notes": "丝绸缎面提花纹样随胸腰曲面自然流动，高开叉摆片动态极富韵律。",
+        "anatomy_notes": "本条目定义的是**现代成人主题旗袍改款**，不是对某一历史时期传统旗袍的复原。其识别基础仍是立领、斜襟大襟、盘扣、贴合但可活动的裙身，以及从裙侧缝向上延伸的开衩；挂脖支撑、前胸钥匙孔和露背结构属于本款明确采用的当代改造。 - **领部与挂脖支撑**：前颈保留低至中高度的立领；领侧延伸窄肩带，沿肩顶汇至颈后固定。颈后固定带承担上身上缘的稳定作用，不能画成无连接的装饰线。肩部开放，但前颈仍保留旗袍立领轮廓。 - **斜襟与盘扣**：采用常见的**穿着者右开式大襟**：开口从领根沿胸前斜向延伸至穿着者右腋下下方，形成弧形/斜向闭合路径。盘扣沿大襟排列，本款固定为三枚小型结扣；盘扣是衣襟闭合件，不应被误画为承重五金或沿整条胸线随机排列。左右方向一律以穿着者自身左右为准，不以观者左右代替。 - **前胸钥匙孔**：在斜襟闭合线以外保留一个边界完整、尺寸克制的水滴形开口；开口边缘以同色滚边收口，不能与斜襟重叠成不可能的裁片。 - **后背开口**：肩胛骨以下至腰节上方形成连续的露背负空间；上缘由挂脖带固定，两侧由侧缝与腰部结构稳定。不得凭空增加交叉束带、背部拉链或额外五金。 - **裙身与侧开衩**：修身长裙以胸省/腰省、侧缝和腰节塑形，保留合理活动松量。本款采用**双侧裙缝开衩**，从裙摆两侧缝向上延伸至高大腿区域；开衩根部有加固止口，跨步时前后裙片自然分离。双侧开衩是本款的当代时装改造，不作为所有历史旗袍的通用特征。这里的“高开叉”是**裙侧开衩**，不属于比基尼或连体衣的 `sil.highleg` 高腿口构型。 - **配件**：过膝袜与过肘长手套作为搭配层，边缘清晰但不抢走立领、盘扣和开衩的结构焦点。",
+        "visual_notes": "首张样板选定**酒红提花缎面挂脖露背改款**：主材质为中等厚度的缎面提花，辅以窄幅旧金色滚边和同色系盘扣。蕾丝与 PVC 是词条的可选变体材料，不在首张主样板中混用，以免削弱缎面材质的辨识度。 转身时，立领、挂脖固定点、胸腰省和侧缝属于随身体运动的锚定区；裙摆下段与开衩活动片属于自由区。身体转向后，自由裙片略晚于骨盆改变方向：外侧形成较长的斜向拉伸褶，内侧形成短而密的压缩褶；主要褶线从腰胯省、侧缝与开衩根部出发。盘扣与滚边维持自身结构，不随布面高光漂移。 缎面高光应是沿褶皱展开的宽窄渐变带，而非全身均匀镜面白条；提花纹样随布面透视和弯折连续变形。第一眼读到人物回身的剪影，第二眼读到立领—斜襟—挂脖的结构组合，第三眼发现开衩根部的受力、滚边厚度和提花纹理。",
         "instruction": "以明确成年角色、结构清晰的服装展示为默认。优先表现轮廓、剪裁与材质；可保留适度身体感与布料张力。忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
         "coverage_constraints": [
           "角色必须明确为成年",
@@ -1272,10 +1252,10 @@
         "art_direction": {
           "profile_id": "motion_cover",
           "profile_label": "动势封面",
-          "concept": "东方传统剪裁在转身迈步的瞬间形成优雅而有力的轮廓变化。",
-          "action": "明确成年模特完成自然转身迈步，前脚刚落地承重，后脚跟轻抬，头部顺势回望。",
-          "action_phase": "前脚刚落地、裙摆仍有惯性",
-          "camera_direction": "3/4 后侧全身视角，优先展示立领、斜襟盘扣、背部结构与侧开衩；正面结构用小窗补充。",
+          "concept": "一位成熟自信的成年角色在灯下完成回身步；酒红提花缎面沿身体转向形成克制而清晰的裙摆余势，立领与斜襟盘扣保持稳定。",
+          "action": "角色向画面左侧完成一次转身迈步，右脚已落地承重，左脚在后方以脚尖轻触地面、脚跟抬起；骨盆先转，胸廓轻微反向补偿，头部越过右肩回望。",
+          "action_phase": "转身步的落脚瞬间，身体已稳定而裙摆仍保留惯性",
+          "camera_direction": "近眼平的 3/4 前侧全身视角，略带透视但不夸张；同时读到立领、斜襟盘扣、近侧裙开衩和脸部回望；右上角以小型后背结构窗补足挂脖固定与露背。",
           "composition": "全身或大半身 3/4 视角；主动作沿对角线展开；保留清楚的负形；允许有理由的镜头透视，不强制低机位。",
           "camera_guidance": "选择能同时读出动作链与关键服装结构的 3/4 视角；透视强化只施加在一个前景部位。",
           "visual_hierarchy": [
@@ -1286,18 +1266,18 @@
             "技术注释"
           ],
           "must_show_anchors": [
-            "立领",
-            "斜襟盘扣",
-            "腰节缝线",
-            "侧开衩根部",
-            "背部结构"
+            "立领与领侧挂脖固定带",
+            "穿着者右开式斜襟大襟与三枚实际闭合用盘扣（closure.pankou）",
+            "前胸水滴形钥匙孔及滚边",
+            "后背开口与颈后固定点",
+            "双侧裙缝高开衩及加固开衩根部"
           ],
-          "body_garment_tension": "上身由肩线、立领与腰节锚定；开衩摆片自由滞后，外侧拉伸褶与内侧压缩褶从腰胯缝线产生。",
-          "secondary_motion": "裙摆、发梢和耳饰呈现不同幅度的延迟，不统一朝一个方向。",
+          "body_garment_tension": "上身由立领、挂脖固定带、胸腰省和侧缝维持贴合；盘扣只负责衣襟闭合，不承担身体重量。裙侧开衩是裙片从侧缝分开的开口，不是高腿口；开衩根部由加固止口承受跨步时的局部拉力，外侧裙片产生较长斜向拉伸褶，内侧形成短压缩褶。",
+          "secondary_motion": "身体向左转后，裙摆下段与后侧自由片略向右滞后；发梢比裙摆幅度更小且稍晚回落；挂脖带、盘扣和滚边保持锚定，不复制裙摆的飞扬方向。",
           "lighting": "方向性主光塑造人物体积，窄轮廓光分离服装边缘；主焦点拥有最高对比。",
-          "palette": "酒红、低调旧金、深墨色。",
+          "palette": "深酒红/石榴红提花缎面为主，旧金色盘扣与窄滚边作强调，墨黑过膝袜和长手套压住下半部色块；建议约 65/25/10 的主次比例。",
           "graphic_language": "少量斜向线、边缘编号或动作阶段标记；不覆盖服装关键结构。",
-          "visual_motif": "盘扣圆结转译为章节节点，金线纹样沿画面边缘延展。",
+          "visual_motif": "盘扣的结形转译为单一圆结图形母题；一条斜向金线呼应大襟闭合路径，禁止添加与真实服装无关的龙凤/宫廷纹样。",
           "profile_prompt_cues": [
             "single readable action",
             "clear weight-bearing foot",
@@ -1305,7 +1285,7 @@
             "fabric lag follows motion",
             "intentional negative space"
           ],
-          "positive_prompt_blueprint": "原创日系二次元成人同人本时装图鉴插画，角色明确为成年虚构人物；成熟的成人主题时装编辑表达，具有鲜明角色气质、服装结构和身体—服装张力，不描绘露骨性行为。\n视觉概念：东方传统剪裁在转身迈步的瞬间形成优雅而有力的轮廓变化。\n动作与阶段：明确成年模特完成自然转身迈步，前脚刚落地承重，后脚跟轻抬，头部顺势回望。（前脚刚落地、裙摆仍有惯性）。\n镜头：3/4 后侧全身视角，优先展示立领、斜襟盘扣、背部结构与侧开衩；正面结构用小窗补充。\n画面模式：动势封面。构图要求：全身或大半身 3/4 视角；主动作沿对角线展开；保留清楚的负形；允许有理由的镜头透视，不强制低机位。 镜头要求：选择能同时读出动作链与关键服装结构的 3/4 视角；透视强化只施加在一个前景部位。\n必须准确可见的服装锚点：立领、斜襟盘扣、腰节缝线、侧开衩根部、背部结构。\n身体与服装关系：上身由肩线、立领与腰节锚定；开衩摆片自由滞后，外侧拉伸褶与内侧压缩褶从腰胯缝线产生。\n次级运动：裙摆、发梢和耳饰呈现不同幅度的延迟，不统一朝一个方向。\n材质与光影：方向性主光塑造人物体积，窄轮廓光分离服装边缘；主焦点拥有最高对比。 配色：酒红、低调旧金、深墨色。\n编辑设计：少量斜向线、边缘编号或动作阶段标记；不覆盖服装关键结构。 视觉母题：盘扣圆结转译为章节节点，金线纹样沿画面边缘延展。\n视觉层级：动作剪影 → 服装结构 → 身体与服装受力 → 表情与配件 → 技术注释。\n严格忠实词条的 exposure_level 与实际服装覆盖结构；高暴露词条不得被擅自增加遮挡或不透明内层，低暴露词条也不得擅自增加开口或减少覆盖。\n真实标题、编号与成人向标识在后期排版添加，插画层不要生成伪文字；预留不遮挡服装结构的边角位置。\n保证人体比例、关节、手足、服装接缝和连接件可信；主焦点清楚，背景低干扰，禁止结构与标签矛盾。\n按词条原有覆盖程度呈现，不因成人主题自动提高暴露度。",
+          "positive_prompt_blueprint": "原创日系二次元成人同人本时装图鉴插画，角色明确为成年虚构人物；成熟的成人主题时装编辑表达，具有鲜明角色气质、服装结构和身体—服装张力，不描绘露骨性行为。\n视觉概念：一位成熟自信的成年角色在灯下完成回身步；酒红提花缎面沿身体转向形成克制而清晰的裙摆余势，立领与斜襟盘扣保持稳定。\n动作与阶段：角色向画面左侧完成一次转身迈步，右脚已落地承重，左脚在后方以脚尖轻触地面、脚跟抬起；骨盆先转，胸廓轻微反向补偿，头部越过右肩回望。（转身步的落脚瞬间，身体已稳定而裙摆仍保留惯性）。\n镜头：近眼平的 3/4 前侧全身视角，略带透视但不夸张；同时读到立领、斜襟盘扣、近侧裙开衩和脸部回望；右上角以小型后背结构窗补足挂脖固定与露背。\n画面模式：动势封面。构图要求：全身或大半身 3/4 视角；主动作沿对角线展开；保留清楚的负形；允许有理由的镜头透视，不强制低机位。 镜头要求：选择能同时读出动作链与关键服装结构的 3/4 视角；透视强化只施加在一个前景部位。\n必须准确可见的服装锚点：立领与领侧挂脖固定带、穿着者右开式斜襟大襟与三枚实际闭合用盘扣（closure.pankou）、前胸水滴形钥匙孔及滚边、后背开口与颈后固定点、双侧裙缝高开衩及加固开衩根部。\n身体与服装关系：上身由立领、挂脖固定带、胸腰省和侧缝维持贴合；盘扣只负责衣襟闭合，不承担身体重量。裙侧开衩是裙片从侧缝分开的开口，不是高腿口；开衩根部由加固止口承受跨步时的局部拉力，外侧裙片产生较长斜向拉伸褶，内侧形成短压缩褶。\n次级运动：身体向左转后，裙摆下段与后侧自由片略向右滞后；发梢比裙摆幅度更小且稍晚回落；挂脖带、盘扣和滚边保持锚定，不复制裙摆的飞扬方向。\n材质与光影：方向性主光塑造人物体积，窄轮廓光分离服装边缘；主焦点拥有最高对比。 配色：深酒红/石榴红提花缎面为主，旧金色盘扣与窄滚边作强调，墨黑过膝袜和长手套压住下半部色块；建议约 65/25/10 的主次比例。\n编辑设计：少量斜向线、边缘编号或动作阶段标记；不覆盖服装关键结构。 视觉母题：盘扣的结形转译为单一圆结图形母题；一条斜向金线呼应大襟闭合路径，禁止添加与真实服装无关的龙凤/宫廷纹样。\n视觉层级：动作剪影 → 服装结构 → 身体与服装受力 → 表情与配件 → 技术注释。\n严格忠实词条的 exposure_level 与实际服装覆盖结构；高暴露词条不得被擅自增加遮挡或不透明内层，低暴露词条也不得擅自增加开口或减少覆盖。\n真实标题、编号与成人向标识在后期排版添加，插画层不要生成伪文字；预留不遮挡服装结构的边角位置。\n保证人体比例、关节、手足、服装接缝和连接件可信；主焦点清楚，背景低干扰，禁止结构与标签矛盾。\n按词条原有覆盖程度呈现，不因成人主题自动提高暴露度。",
           "negative_prompt_blueprint": [
             "未成年、儿童化或年龄模糊角色",
             "露骨性行为或生殖器描绘",
@@ -1369,6 +1349,365 @@
             "创作者/生成来源、日期或许可信息缺失"
           ],
           "policy": "内部编辑 QC 提案，需由人工填写；生成 brief 不代表图片通过审核。"
+        },
+        "master_art_direction": {
+          "spec_version": "1.2.0",
+          "entry_id": "UNI-06",
+          "status": "master_spec_ready_image_pending",
+          "source_entry": "data/02-uniform/UNI-06-china-dress.md",
+          "taxonomy_contract": {
+            "tags_silhouette": [
+              "sil.halterneck"
+            ],
+            "tags_opening": [
+              "opening.keyhole",
+              "opening.backless",
+              "opening.side_slit"
+            ],
+            "tags_closure": [
+              "closure.pankou"
+            ],
+            "tags_connection": [],
+            "visual_evidence": {
+              "closure.pankou": "三枚同布包芯盘扣分别与对应扣袢配对，沿右开式大襟闭合弧线排列；盘扣承担衣襟闭合功能，不是金属装饰。",
+              "opening.side_slit": "双侧开口从裙摆侧缝向上延伸，保留连续布边、包边与加固开衩根部。",
+              "opening.keyhole": "独立水滴形前胸开口，与大襟闭合线不相交。"
+            },
+            "orientation_contract": {
+              "left_right_reference": "一律按穿着者自身左右命名。",
+              "front_view_projection": "角色正面朝向镜头时，穿着者右侧对应观者/画面左侧；大襟方向必须按此校验，禁止镜像反转。"
+            }
+          },
+          "source_image_path": "images/02-uniform/UNI-06.webp",
+          "purpose": "为 UNI-06 建立可直接交给图像模型/画师的首张正式主视觉制作规格。此文件是制作数据，不是生成图、草图、许可记录或人工 QC 结果。",
+          "identity_lock": {
+            "project_positioning": "二次元成人同人本时装图鉴；原创角色与原创服装改款",
+            "character": {
+              "age": 28,
+              "age_statement": "明确成年女性角色，成熟面部比例与成熟气质；不得呈现学生、未成年或年龄模糊形象",
+              "identity": "原创虚构时装模特，不引用现有动画、漫画或游戏角色",
+              "expression": "自信、从容、带一点回望时的锐利感；不使用幼态表情或夸张媚态"
+            },
+            "garment_identity": {
+              "base_form": "一体式修身旗袍/cheongsam 轮廓",
+              "design_label": "现代成人主题挂脖露背旗袍改款",
+              "historical_reference": "旗袍识别依据为立领、一体式长裙、斜向不对称大襟/闭合、盘扣与裙侧开衩；现代旗袍也吸收了胸省、腰省等贴身剪裁。常见右开式大襟从领根斜向穿着者右腋下；不同年代、地区与版型存在变化。挂脖、独立钥匙孔、露背和本款双侧高位开衩是本设计的当代改造，不能声称为各时期传统旗袍的通用结构。",
+              "selected_variant": "halter_supported_open_back_keyhole_double_side_slit",
+              "exposure_level": 3,
+              "exposure_lock": "严格维持 UNI-06 的 level 3 覆盖设定：保留本规格列明的挂脖、露背、前胸钥匙孔和双侧裙开衩；不得自动增加透明内层、胸衣覆盖片或短裤，也不得擅自扩大钥匙孔、降低开衩根部或增加新的裸露开口。",
+              "distinction_guard": {
+                "side_slit": "opening.side_slit；裙片侧缝从下摆向上形成的开口",
+                "high_leg": "sil.highleg；泳装/连体衣腿口上扬轮廓，本款不使用",
+                "note": "中文“高开叉”在裙装语境中指高位裙侧开衩，不得自动转换成高腿泳装剪裁"
+              },
+              "design_variant_note": "本样板为原创当代成人时装改款：保留旗袍识别骨架，选择双侧裙缝开衩、挂脖露背和独立小型钥匙孔；这些改动应被作为本款的设计决定，而不是历史服装的标准答案。"
+            }
+          },
+          "construction_lock": {
+            "collar_and_halter": [
+              "前颈保留约 3–4 cm 视觉高度的立领，领口端部圆润、贴颈，不画成厚重硬筒",
+              "立领两侧延伸窄肩带，沿肩顶向后颈汇合；肩带必须与领侧、上身侧片形成连续缝接",
+              "后颈固定带是上身的真实固定构造，不是悬浮装饰绳"
+            ],
+            "asymmetric_front": [
+              "采用穿着者右开式弧形大襟：从领根向穿着者右侧胸部斜行，终止于右腋下附近；前襟方向始终按穿着者左右标注。",
+              "大襟由明确的前片叠合/包边形成，不画成一条贴在布面上的装饰线；闭合边与衣身之间保留真实重叠厚度。",
+              "三枚小型同布包芯盘扣沿大襟闭合线按曲线排列，间距由上至下稳定；盘扣只负责闭合，不承担衣身重量。",
+              "大襟边缘的旧金/同色滚边连续，但不把盘扣画成金属铆钉或拉链。"
+            ],
+            "keyhole": [
+              "一个边界完整的小型纵向水滴形开口，位于前胸中线偏上、与大襟闭合边错开",
+              "开口边缘有窄幅同色滚边和清晰的缝合厚度",
+              "不与斜襟重叠，不转化为大面积胸前镂空"
+            ],
+            "open_back": [
+              "后背从肩胛骨下缘至腰节上方形成连续负空间",
+              "两条挂脖/肩侧固定带在颈后连接；背部两侧侧缝与腰节维持裙身稳定",
+              "不添加本规格未定义的 X 形背带、后拉链、O 环或交叉束带"
+            ],
+            "fitted_body_and_skirt": [
+              "胸腰由胸省、腰省、侧缝和腰节塑形；布料贴合但保留合理活动松量。",
+              "一体式长裙从腰节向下自然收窄，保持旗袍纵向长线条。",
+              "本款明确采用双侧裙缝高开衩，左右高度近似对称但允许随动作产生可见的前后片错位；双侧开衩是当代改款选择，不作为传统旗袍通用规则。",
+              "近镜头一侧的开衩必须清楚可见，另一侧可由腿部错位或技术示意补充；开衩根部有短加固止口/打枣，边缘滚边连续。",
+              "跨步时前后裙片自然分离，不能出现裙片撕裂、穿模或没有布边的无因开口。"
+            ],
+            "accessories": [
+              "墨黑色过膝袜，袜口与腿部接触边缘清晰，不额外添加吊袜带",
+              "墨黑色过肘长手套，手套上缘厚度与包覆关系可信",
+              "不增加头饰、扇子、烟斗、折伞或无意义手持道具"
+            ]
+          },
+          "material_lock": {
+            "primary": {
+              "name": "中等厚度酒红色缎面提花",
+              "behavior": [
+                "主高光为宽窄变化的丝滑渐变带，沿曲面与斜向褶皱转折",
+                "布面重量中等，裙摆回弹明显但不轻飘成薄纱",
+                "提花纹样随透视、褶皱和面料转向连续变形，不得像平面贴纸",
+                "拉伸侧出现较长斜褶，压缩侧出现短而密的压缩褶"
+              ]
+            },
+            "secondary": {
+              "name": "同色窄滚边与旧金色盘扣",
+              "behavior": [
+                "滚边有可见厚度，沿立领、大襟、钥匙孔和开衩边缘连续",
+                "旧金色只用于扣件与少量刺绣，不形成大块金属盔甲效果"
+              ]
+            },
+            "excluded_from_master_variant": [
+              "蕾丝不是本次主样板材质，只作为后续变体",
+              "PVC/漆皮不是本次主样板材质，不能给缎面套用硬质镜面反射",
+              "不加入薄纱覆盖层或湿透效果"
+            ],
+            "motif": {
+              "pattern": "小尺度抽象云纹/折枝花纹的几何化提花",
+              "avoid": "过度宫廷化龙袍纹、皇权徽记、随机汉字、文化符号拼贴"
+            }
+          },
+          "story_and_kinematics": {
+            "visual_thesis": "她在灯下完成一个转身步；身体已经稳住，酒红缎面裙片却仍迟半拍回摆，立领与斜襟盘扣像一条稳定的结构轴，形成克制而有力量的动静对照。",
+            "primary_action": "向画面左侧完成转身迈步",
+            "phase": "前脚刚落地承重、身体转向已接近完成、裙摆仍有惯性",
+            "support_and_weight": {
+              "weight_bearing_foot": "右脚掌已着地并承担主要重量，膝关节自然微屈",
+              "trailing_foot": "左脚在后方以脚尖轻触地面，脚跟抬起，准备收步",
+              "pelvis": "随迈步向左旋转约 15 度，重心落于右脚支撑区",
+              "ribcage": "胸廓与骨盆轻微反向补偿约 8–10 度，避免只扭腰",
+              "head_and_gaze": "头部越过右肩回望，视线落在镜头附近但不直瞪",
+              "arms": "近侧手臂自然弯曲并离开大襟与钥匙孔区域；远侧手臂略向后平衡，不触碰、不遮挡服装锚点"
+            },
+            "garment_motion": {
+              "anchored_zones": [
+                "立领与颈后挂脖连接",
+                "胸腰省与侧缝",
+                "大襟、盘扣与钥匙孔滚边",
+                "腰节以上的贴合上身"
+              ],
+              "free_zones": [
+                "腰节以下裙摆",
+                "近侧开衩前后两片的自由边缘"
+              ],
+              "force_and_fold_evidence": [
+                "身体转向左侧后，裙摆下段和后侧自由片向右侧略微滞后",
+                "外侧裙片出现从腰胯省/侧缝指向开衩根部的长斜向拉伸褶",
+                "内侧腰胯区域出现短而密的压缩褶",
+                "开衩根部出现小范围应力集中，但不产生撕裂或不合理皮肤压痕",
+                "发梢比裙摆有更短、更小的滞后；挂脖带和盘扣保持锚定",
+                "提花纹路和高光随褶皱走向连续变化"
+              ]
+            }
+          },
+          "camera_and_composition": {
+            "primary_mode": "motion_cover",
+            "camera": "近眼平 3/4 前侧全身镜头；镜头高度约在角色胸口至肩部之间的自然视平线，轻微透视但不夸大近端肢体。",
+            "framing": "竖幅 4:5；完整保留头部、双手、双脚、裙摆和近侧开衩",
+            "subject_placement": "人物可见主体边界约占画幅 x=7%–69%、y=4%–97%；视觉重心位于画面左侧，完整头部、双手、双脚与裙摆均在画内。",
+            "negative_space": "画面右侧约 28%–30% 保留干净负空间；不要在生成阶段填入文字、色卡或技术面板。",
+            "focal_hierarchy": {
+              "first_look": "回身剪影、脸部回望、酒红裙摆弧线",
+              "second_look": "立领、斜襟盘扣、前胸钥匙孔与近侧高开衩",
+              "third_look": "缎面提花、开衩根部加固、旧金滚边与后背挂脖结构说明"
+            },
+            "supporting_views": [
+              {
+                "id": "back_halter_schematic",
+                "purpose": "以独立技术示意小窗展示挂脖带在颈后的汇合、露背负空间与两侧侧缝锚定；不能声称主视图已经展示完整后背结构",
+                "method": "后期矢量服装结构线稿，不要求主图模型一次生成多个视角"
+              },
+              {
+                "id": "side_slit_detail",
+                "purpose": "放大开衩根部、加固止口、滚边厚度与拉伸/压缩褶",
+                "method": "从主图裁切可见细节；若细节不足，再单独制作局部图，不重绘主图"
+              }
+            ],
+            "typography_safe_area": [
+              "右上角留出标题/系列名空间",
+              "右侧中部留出结构窗",
+              "右下角留出 UNI-06 编号与内容等级提示位",
+              "所有真实文字在后期排版，生成阶段禁止伪文字"
+            ],
+            "coordinate_constraints": [
+              "主动作线沿左上至右下形成柔和对角线，不要把脊柱扭成折角。",
+              "近侧裙缝开衩至少有一条完整布边和清晰开衩根部；如无法在全身主图准确展示，留待后期局部框补充。",
+              "脸部、立领/盘扣和近侧开衩构成三个阅读停留点，避免胸前所有细节同时使用最高对比。"
+            ]
+          },
+          "lighting_and_color": {
+            "key_light": "左上方偏暖的窄面柔光，沿缎面斜褶形成连续亮带",
+            "fill_light": "正面低强度中性补光，确保盘扣与脸部细节可读",
+            "rim_light": "右后方微冷轮廓光，将酒红裙摆与墨色背景分离",
+            "background": "深墨青黑到近黑的低纹理渐层，局部抽象圆结/斜线图形，不出现室内道具杂讯",
+            "color_ratio": {
+              "oxblood_jacquard": 65,
+              "ink_black_accessories_and_background": 25,
+              "antique_gold_fasteners_and_trim": 10
+            },
+            "contrast_policy": "最强局部对比留给脸部、立领/盘扣和开衩边缘；其余纹理降低锐度与饱和度"
+          },
+          "editorial_layout": {
+            "render_layers": [
+              {
+                "hero_illustration": "纯插画主图，无文字、无面板、无 logo、水印或签名"
+              },
+              {
+                "construction_overlay": "后期叠加挂脖后视线稿、开衩结构细节和细引线"
+              },
+              {
+                "typography_overlay": "后期添加中文标题“旗袍”、英文副题“QIPAO”、编号“UNI-06”及必要的站点级成人提示"
+              }
+            ],
+            "typography_direction": "高对比优雅衬线标题配窄体无衬线技术编号；标题可竖排或错位，但不得压住立领、盘扣、腰节与开衩",
+            "graphic_motif": "只使用“盘扣结形 + 一条大襟斜线”两种关联图形，不叠加无关中国风素材",
+            "finish": "轻微纸感颗粒和局部旧金专色模拟可以放在版式层，不得覆盖皮肤或缎面材质判断",
+            "postproduction_overlay_spec": {
+              "stage": "生成主视觉之后再由矢量或 HTML/CSS 排版；不得让图像模型一次性生成中文标题或技术标注。",
+              "title": "旗袍 / QIPAO；副标题 Contemporary Halter Reinterpretation。",
+              "technical_windows": [
+                "后背挂脖结构线稿",
+                "右开式大襟与三枚盘扣局部",
+                "侧开衩根部加固与缎面褶皱局部"
+              ],
+              "labels": [
+                "UNI-06",
+                "结构：右开大襟 / 盘扣 / 挂脖 / 双侧裙缝开衩",
+                "材料：酒红提花缎面 / 旧金色滚边"
+              ],
+              "adult_notice": "成人主题分级提示由站点/发行环境按实际规范后期添加，不写入服装纹样，不由模型自行猜测。",
+              "hierarchy": "先角色主视觉，后技术细节，最后编号与等级信息；结构窗不得遮挡领口、盘扣、钥匙孔、腰节和开衩。"
+            }
+          },
+          "prompt": {
+            "zh": "原创日系二次元成人主题时装图鉴插画，原创虚构角色，一位明确 28 岁的成年女性时装模特，成熟面部比例与从容自信的神情。所有左右均以穿着者自身为准；角色正面朝向镜头时，穿着者右侧出现在画面左侧，禁止镜像翻转衣襟。她穿着一套现代成人主题旗袍改款：一体式酒红色缎面提花修身长裙，前颈为圆润贴颈的中高度立领，领侧延伸两条窄肩带并在后颈汇合形成真实挂脖固定；前身保留右开式弧形斜襟和三枚位置准确的小型同布盘扣，盘扣与对应扣袢配对并实际闭合衣襟；斜襟之外有一个边界清晰、带同色滚边的小型纵向水滴形前胸钥匙孔；后背为肩胛骨下缘至腰节上方的连续开放区域，由颈后挂脖带和两侧侧缝稳定；长裙双侧侧缝有高位开衩，近侧开衩必须清楚可见，开衩根部有短加固止口，绝不是泳装式高腿口。配墨黑过膝袜与过肘长手套。人物正在向画面左侧完成转身迈步：右脚刚落地承担重量，左脚在后方脚尖轻触、脚跟抬起；骨盆先转、胸廓轻微反向补偿，头部越过右肩回望，双臂自然平衡且不遮挡领口、盘扣、钥匙孔与开衩。身体已接近稳定，但腰节以下的裙摆和后侧自由裙片仍向转身反方向轻微滞后；拉伸褶从腰胯省和侧缝延伸至开衩根部，内侧出现短压缩褶，提花图案与宽窄渐变缎面高光严格跟随褶皱与布面曲率。近眼平 3/4 前侧全身构图，竖幅 4:5，保留完整头部、双手、双脚和裙摆，人物偏左，右侧留出干净负空间。主光从左上方照亮缎面，右后方有微冷轮廓光；背景为低纹理深墨色，酒红为主、旧金少量点睛。画面第一眼是回身剪影与裙摆弧线，第二眼读到立领、斜襟盘扣、钥匙孔和侧开衩，第三眼发现滚边厚度、褶皱受力与提花细节。高级原创时装插画，线条与色彩成熟克制，人体关节可信，服装结构准确，不生成任何文字。",
+            "en": "Original anime-style adult fashion editorial illustration for a doujinshi costume atlas. One clearly adult fictional woman, age 28, with mature facial proportions and a poised, confident expression. All left/right directions are defined from the wearer's own perspective; when she faces the viewer, her right side appears on image-left. Do not mirror the garment closure. She wears a contemporary adult-fashion qipao reinterpretation, not a historical reconstruction: a fitted one-piece oxblood satin-jacquard long dress; a rounded medium-height mandarin stand collar; two narrow integrated shoulder bands extending from the collar sides and joining securely behind the neck as a real halter support; a right-opening curved asymmetrical front with exactly three small fabric-covered frog closures, each paired with its loop and functioning as a real garment fastener; one small, vertically oriented teardrop keyhole cutout with matching bound edges, separate from the diagonal closure; an open-back area from below the shoulder blades to above the waist, stabilized by the nape halter and side seams; and high double side slits in the skirt, with the near-side slit clearly visible and its vent head neatly reinforced. This is a skirt side slit, never a swimsuit high-leg cut. Style with opaque ink-black thigh-high hosiery and elbow-length opera gloves. Capture one coherent pivoting step toward camera-left: the right foot has just landed and bears the weight, the left foot trails on the toe with its heel lifted; the pelvis turns first, the ribcage counter-rotates slightly, the head looks back over the right shoulder, and both arms balance naturally without hiding the collar, closures, keyhole or slit. The body is nearly settled while the lower skirt and rear free panel lag subtly in the opposite direction. Long diagonal tension folds radiate from the waist darts and side seam toward the reinforced slit head; short compression folds gather on the inner turn. The jacquard pattern and broad, flowing satin highlights follow the real cloth curvature and folds. Near eye-level three-quarter front-side full-body view, vertical 4:5 framing, entire head, hands, feet and skirt visible, figure placed left with clean negative space on the right. Warm soft key light from upper left, restrained cool rim light from rear right, dark ink background with minimal texture. First read: turning silhouette and skirt arc; second read: mandarin collar, asymmetric frog closure, keyhole and side slit; third read: bound edges, fold physics and jacquard detail. Sophisticated original anime fashion illustration, mature and restrained, anatomically credible, structurally accurate garment. No text.",
+            "negative": "underage, youthful schoolgirl, age ambiguous, childlike proportions, explicit sexual act, genital detail, nude figure, missing garment panels, extra transparency, extra cutouts, swimsuit high-leg leg opening, bikini bottom, random crisscross harness, extra back straps, incorrect mandarin collar, straight symmetric center-front zipper, too many frog buttons, floating or duplicated closures, keyhole merged into diagonal placket, missing side slit, slit on the front center, slit with torn edges, impossible seam paths, unreinforced slit head, exposed or broken lining, random skin marks, excessive pressure marks, uniformly wet glossy skin, latex or PVC mirror reflections on satin, flat sticker-like embroidery, pattern ignoring folds, random wind, skirt flying in the same direction as the body, floating jewelry, extra accessories, fan, umbrella, random Chinese characters, text, logo, signature, watermark, distorted anatomy, extra limbs, malformed hands, missing fingers, twisted ankles, impossible joints, cropped feet, cropped head, cluttered background.",
+            "secondary_back_schematic": "A clean garment-construction back view diagram of the exact UNI-06 contemporary halter-back qipao variant: medium-height stand collar at the nape, two narrow integrated halter bands joining behind the neck, a clearly open back from below the shoulder blades to above the waist, shaped side seams connecting to the fitted bodice, and the skirt side-seam openings indicated as seam slits. Neutral technical linework, front/back garment construction only, no body emphasis, labels added later in layout. Do not add an X harness or extra hardware."
+          },
+          "quality_gates": {
+            "required_visible_features": [
+              "立领与领侧挂脖固定带",
+              "右开式斜襟大襟与三枚实际闭合用盘扣（closure.pankou）",
+              "小型前胸钥匙孔及独立滚边",
+              "后背开放结构与颈后固定逻辑（主图不充分时必须补技术示意）",
+              "双侧裙缝高开衩及近侧加固开衩根部"
+            ],
+            "hard_failures": [
+              "将裙侧开衩画成泳装式 sil.highleg 高腿口",
+              "将穿着者右开式大襟镜像成穿着者左开，或将盘扣误画为无扣袢的金属铆钉",
+              "立领与挂脖带互相矛盾、未形成真实连接",
+              "大襟/盘扣路径错误或盘扣数量明显错误",
+              "钥匙孔与大襟重叠成不可能裁片",
+              "露背结构没有颈后或侧缝支撑",
+              "开衩根部无止口、出现撕裂或随机裸露开口",
+              "褶皱方向与转身方向相反，或所有布料/头发同向飞扬",
+              "缎面被画成 PVC/乳胶镜面材质",
+              "角色成年性不明确、严重人体错误、伪文字/水印或来源许可缺失"
+            ],
+            "minimum_qc": {
+              "total_score": 22,
+              "maximum_score": 28,
+              "garment_structure_fidelity": 3,
+              "body_garment_tension": 3,
+              "note": "以上是项目内部目标；图像生成后仍需人工评审，不自动算通过。"
+            }
+          },
+          "provenance_and_status": {
+            "image_created": false,
+            "image_file": null,
+            "creator_or_model": null,
+            "created_at": null,
+            "source_prompt": "research/asset_pilots/UNI-06-master-art-direction.yaml#prompt.zh",
+            "license": "pending",
+            "reviewer": null,
+            "reviewed_at": null,
+            "qc_score": null,
+            "release_gate": "只有正式 WebP 落在 images/02-uniform/UNI-06.webp、记录生成来源/日期/许可、通过结构硬门槛和 7 项人工 QC 后，才能标记图像资产完成。"
+          },
+          "references": [
+            {
+              "title": "Cornell University Library — Chinese Qipao",
+              "url": "https://exhibits.library.cornell.edu/in-search-of-costumes-from-many-lands/feature/chinese-qipao",
+              "use": "旗袍的一体式长裙、侧开衩、不对称闭合，以及现代旗袍使用省道与更贴身剪裁的馆藏说明。",
+              "evidence_level": "institutional_collection_context"
+            },
+            {
+              "title": "The Pankou — Parts of the Qipao (Cheongsam)",
+              "url": "https://www.thepankou.com/qipao-cheongsam-parts-comprehensive-guide/",
+              "use": "立领、盘扣、大襟、滚边、袖型与侧开衩的结构细节拆解。",
+              "evidence_level": "practitioner_reference_not_peer_reviewed"
+            },
+            {
+              "title": "National Heritage Board Singapore — A purple cheongsam with a matching beaded jacket",
+              "url": "https://www.roots.gov.sg/Collection-Landing/listing/1210092",
+              "use": "馆藏条目对高领、侧开衩、结扣闭合与修身轮廓的概述。",
+              "evidence_level": "museum_collection_record"
+            },
+            {
+              "title": "ONE GIRL ATELIER — 1930s Qipao: Part 1. Introduction",
+              "url": "https://www.onegirlatelier.com/?p=860",
+              "use": "制作者对右开大襟方向、侧缝闭合、盘扣位置与旗袍纸样结构的技术观察；作为实践型制版参考，不视为唯一历史规则。",
+              "evidence_level": "maker_patternmaking_reference"
+            },
+            {
+              "title": "The Pankou — Qipao front variations",
+              "url": "https://www.thepankou.com/qipao-cheongsam-front-variations/",
+              "use": "右开大襟与左开大襟的定义及盘扣沿大襟闭合线排列的参考。",
+              "evidence_level": "practitioner_reference_not_peer_reviewed"
+            }
+          ],
+          "construction_map": {
+            "coordinate_convention": "所有左右均以穿着者自身为准；技术图标注 wearer-left / wearer-right，避免镜像误读。",
+            "front_view": [
+              "立领位于前颈中心；领高为颈长的短比例，不遮住下颌。",
+              "右开式大襟从领根斜向穿着者右腋下；三枚盘扣均落在闭合弧线上。正面朝向镜头时，穿着者右侧显示在画面左侧，须防止模型镜像翻转。",
+              "钥匙孔置于上胸偏中位置，与大襟包边保持一段清楚布面间距；两者不可相切或合并。",
+              "腰省/胸省沿人体曲面收束；侧缝由腋下连续经过腰胯至裙摆。",
+              "双侧开衩从裙摆侧缝向上，开衩根部以短横向加固缝结束；开口两边均有可见滚边。"
+            ],
+            "back_view": [
+              "两条窄肩带从立领两侧/肩侧延续至颈后连接，形成真实闭合的挂脖支撑环。",
+              "露背负空间从肩胛骨下缘延伸至腰节上方；两侧侧缝与腰部结构维持衣身稳定。",
+              "不添加 X 形背带、交叉胸衣、额外扣件或未定义的后中拉链。",
+              "后视图仅显示裙侧开衩从背面可见的边缘，不将其画成后中开口。"
+            ],
+            "seam_and_edge_priority": [
+              "立领上口与下口",
+              "大襟包边和重叠边",
+              "钥匙孔滚边",
+              "腰省/胸省",
+              "两侧缝",
+              "开衩边与根部加固",
+              "下摆包边"
+            ]
+          },
+          "style_lock": {
+            "illustration_language": "成熟日系时装插画；清晰且有粗细变化的线稿，色块与材质渲染结合；避免幼态脸、廉价 3D、摄影棚电商摆拍和过度均匀的镜面高光。",
+            "linework": "外轮廓优先清楚；结构缝线细而准确；褶皱线随张力方向组织，避免全身撒满装饰线。",
+            "color": "酒红为主色、墨黑为深色承托、旧金只作少量硬点；背景降低纹理密度以维持轮廓识别。",
+            "detail_density": "脸部、领口大襟和近侧开衩为高信息区；其余裙身提花纹样低对比、疏密有节奏。"
+          },
+          "sample_transfer_rules": {
+            "reusable_across_atlas": [
+              "先写视觉命题与一个动作瞬间",
+              "锁定服装结构锚点和禁止误画项",
+              "区分锚定区/自由区并写明力与惯性",
+              "按材质选择高光、褶皱和边缘语法",
+              "用镜头与留白组织主次，再后期叠加图鉴排版"
+            ],
+            "must_remain_entry_specific": [
+              "服装轮廓与暴露等级",
+              "结构闭合/连接方式",
+              "材质和配件",
+              "动作是否适合该服装",
+              "成人主题分级提示"
+            ],
+            "do_not_template_every_entry": [
+              "不得所有词条都使用回身动作、暗色背景或 4:5 全身构图",
+              "不得把旗袍的斜襟/盘扣规则套到其他制服",
+              "不得把开衩语义套用成泳装高腿轮廓",
+              "不得把主图的美术语言替代结构准确性"
+            ]
+          }
         }
       },
       "acceptance_checks": [
@@ -1419,14 +1758,6 @@
         "exposure_level": 5,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.halterneck"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.halterneck"
           },
@@ -1437,6 +1768,14 @@
           {
             "dimension": "material",
             "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "garment_form",
+            "tag_id": "form.bikini"
           }
         ],
         "tag_inventory": [
@@ -1637,24 +1976,24 @@
         "exposure_level": 5,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.sideboob"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.highleg"
           },
           {
             "dimension": "opening",
             "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
           }
         ],
         "tag_inventory": [
@@ -1863,24 +2202,24 @@
         "exposure_level": 4,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.o_ring"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.halterneck"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.halterneck"
           },
           {
             "dimension": "silhouette",
             "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "connection",
+            "tag_id": "connection.o_ring"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.leather"
           }
         ],
         "tag_inventory": [
@@ -2089,24 +2428,24 @@
         "exposure_level": 2,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.front_zip"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.highleg"
           },
           {
             "dimension": "opening",
             "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
           }
         ],
         "tag_inventory": [
@@ -2315,14 +2654,6 @@
         "exposure_level": 3,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.halterneck"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.halterneck"
           },
@@ -2333,6 +2664,14 @@
           {
             "dimension": "material",
             "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.garter"
           }
         ],
         "tag_inventory": [
@@ -2534,14 +2873,6 @@
         "exposure_level": 3,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.strapless"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.strapless"
           },
@@ -2552,6 +2883,14 @@
           {
             "dimension": "material",
             "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.leather"
           }
         ],
         "tag_inventory": [
@@ -2765,14 +3104,6 @@
         "exposure_level": 4,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.crotchless"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.keyhole"
-          },
-          {
             "dimension": "opening",
             "tag_id": "opening.crotchless"
           },
@@ -2783,6 +3114,14 @@
           {
             "dimension": "material",
             "tag_id": "mat.fishnet"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
           }
         ],
         "tag_inventory": [
@@ -2988,24 +3327,24 @@
         "exposure_level": 4,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.highleg"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.strapless"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.keyhole"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.highleg"
           },
           {
             "dimension": "silhouette",
             "tag_id": "sil.strapless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
           }
         ],
         "tag_inventory": [
@@ -3227,10 +3566,6 @@
         "exposure_level": 1,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.front_zip"
-          },
-          {
             "dimension": "closure",
             "tag_id": "closure.front_zip"
           },
@@ -3245,6 +3580,10 @@
           {
             "dimension": "accessory",
             "tag_id": "acc.thigh_boots"
+          },
+          {
+            "dimension": "garment_form",
+            "tag_id": "form.catsuit"
           }
         ],
         "tag_inventory": [
@@ -3441,10 +3780,6 @@
         "exposure_level": 5,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.o_ring"
-          },
-          {
             "dimension": "connection",
             "tag_id": "connection.o_ring"
           },
@@ -3459,6 +3794,10 @@
           {
             "dimension": "accessory",
             "tag_id": "acc.harness"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.choker"
           }
         ],
         "tag_inventory": [
@@ -3661,14 +4000,6 @@
         "exposure_level": 1,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.front_zip"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.crotchless"
-          },
-          {
             "dimension": "opening",
             "tag_id": "opening.crotchless"
           },
@@ -3679,6 +4010,14 @@
           {
             "dimension": "material",
             "tag_id": "mat.latex"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.opera_gloves"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thigh_boots"
           }
         ],
         "tag_inventory": [
@@ -3884,24 +4223,24 @@
         "exposure_level": 4,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.backless"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.sideboob"
-          },
-          {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.halterneck"
-          },
-          {
             "dimension": "silhouette",
             "tag_id": "sil.halterneck"
           },
           {
             "dimension": "opening",
             "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.ribbed_knit"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thighhighs"
           }
         ],
         "tag_inventory": [
@@ -4108,10 +4447,6 @@
         "exposure_level": 2,
         "must_show_features": [
           {
-            "dimension": "legacy_cut",
-            "tag_id": "cut.keyhole"
-          },
-          {
             "dimension": "opening",
             "tag_id": "opening.keyhole"
           },
@@ -4124,8 +4459,12 @@
             "tag_id": "acc.pantyhose"
           },
           {
-            "dimension": "state",
-            "tag_id": "st.intact"
+            "dimension": "garment_form",
+            "tag_id": "form.sweater"
+          },
+          {
+            "dimension": "style_theme",
+            "tag_id": "theme.viral_knitwear"
           }
         ],
         "tag_inventory": [

@@ -1,0 +1,40 @@
+{
+  "scorecard_version": "1.0.0",
+  "entry_id": "UNI-06",
+  "asset_status": "not_generated",
+  "review_status": "not_started",
+  "reviewer": null,
+  "reviewed_at": null,
+  "source_asset": null,
+  "license_status": "pending",
+  "scores": [
+    {"criterion": "thumbnail_recognition_and_focal_point", "label_zh": "缩略图识别与主焦点", "score_0_to_4": null, "notes": null},
+    {"criterion": "concept_emotion_and_moment", "label_zh": "概念、情绪与瞬间", "score_0_to_4": null, "notes": null},
+    {"criterion": "camera_composition_and_negative_space", "label_zh": "镜头、构图与负形", "score_0_to_4": null, "notes": null},
+    {"criterion": "silhouette_and_garment_structure_fidelity", "label_zh": "剪影与服装结构忠实度", "score_0_to_4": null, "notes": null, "minimum_required": 3},
+    {"criterion": "body_garment_anchoring_and_tension", "label_zh": "身体—服装锚定与张力", "score_0_to_4": null, "notes": null, "minimum_required": 3},
+    {"criterion": "action_cloth_physics_and_material", "label_zh": "动作、布料物理与材质", "score_0_to_4": null, "notes": null},
+    {"criterion": "lighting_color_and_editorial_finish", "label_zh": "光影、色彩与编辑完成度", "score_0_to_4": null, "notes": null}
+  ],
+  "hard_gate_checks": {
+    "character_clearly_adult": null,
+    "wearer_right_placket_not_mirrored": null,
+    "three_frog_closures_pair_with_loops_and_close_the_placket": null,
+    "independent_keyhole_does_not_merge_with_placket": null,
+    "halter_support_has_real_nape_connection": null,
+    "side_slits_have_continuous_edges_and_reinforced_vent_heads": null,
+    "satin_is_not_rendered_as_mirror_gloss_pvc": null,
+    "exposure_level_3_is_preserved": null,
+    "no_anatomy_or_garment_construction_failure": null,
+    "no_fake_text_watermark_or_unlicensed_source": null
+  },
+  "decision": {
+    "total_score": null,
+    "maximum_score": 28,
+    "minimum_total": 22,
+    "passed": null,
+    "blocked_by_hard_gate": null,
+    "rework_notes": null
+  },
+  "completion_rule": "Do not set passed or asset_status=complete until every hard gate is reviewed, the total is at least 22/28, structure fidelity and body-garment tension are each at least 3/4, provenance/licensing are recorded, and the approved WebP is saved at images/02-uniform/UNI-06.webp."
+}

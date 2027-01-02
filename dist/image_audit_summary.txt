@@ -1,0 +1,34 @@
+=== 本地图片资产体检报告 ===
+总体覆盖率: 3 / 22 (13.6%)
+
+分分类进度:
+  ANI [######----] 2/3
+  BND [----------] 0/2
+  FAN [----------] 0/2
+  LIN [----------] 0/3
+  SWM [----------] 0/4
+  TRD [----------] 0/2
+  UNI [#---------] 1/6
+
+缺失配图 (19):
+  - ANI-02 逆兔女郎  -> 期望路径: ../images/01-animal/ANI-02.webp
+  - UNI-02 裸体围裙  -> 期望路径: ../images/02-uniform/UNI-02.webp
+  - UNI-03 情趣护士服  -> 期望路径: ../images/02-uniform/UNI-03.webp
+  - UNI-04 魔改修女服  -> 期望路径: ../images/02-uniform/UNI-04.webp
+  - UNI-05 OL 秘书职业装  -> 期望路径: ../images/02-uniform/UNI-05.webp
+  - UNI-06 侧开衩旗袍  -> 期望路径: ../images/02-uniform/UNI-06.webp
+  - SWM-01 微型比基尼  -> 期望路径: ../images/03-swimwear/SWM-01.webp
+  - SWM-02 弹弓泳装（V字泳装）  -> 期望路径: ../images/03-swimwear/SWM-02.webp
+  - SWM-03 O环金属比基尼  -> 期望路径: ../images/03-swimwear/SWM-03.webp
+  - SWM-04 前拉链高开叉泳装  -> 期望路径: ../images/03-swimwear/SWM-04.webp
+  - LIN-01 娃娃装透视睡裙  -> 期望路径: ../images/04-lingerie/LIN-01.webp
+  - LIN-02 鱼骨束腰吊袜套装  -> 期望路径: ../images/04-lingerie/LIN-02.webp
+  - LIN-03 连体网衣/全包丝袜衣  -> 期望路径: ../images/04-lingerie/LIN-03.webp
+  - FAN-01 经典魅魔装  -> 期望路径: ../images/05-fantasy/FAN-01.webp
+  - FAN-02 科幻紧身战斗服  -> 期望路径: ../images/05-fantasy/FAN-02.webp
+  - BND-01 皮革绑带拘束具  -> 期望路径: ../images/06-bondage/BND-01.webp
+  - BND-02 全包乳胶衣  -> 期望路径: ../images/06-bondage/BND-02.webp
+  - TRD-01 童贞杀手毛衣  -> 期望路径: ../images/07-trend/TRD-01.webp
+  - TRD-02 胸前开洞高领毛衣  -> 期望路径: ../images/07-trend/TRD-02.webp
+
+孤儿图片 / 未被任何词条引用 (0):

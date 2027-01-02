@@ -1,33 +1,89 @@
 ---
 id: UNI-06
-name_zh: 高开叉旗袍
+name_zh: 侧开衩旗袍
 name_ja: チャイナドレス
 name_en: China Dress / Qipao
-aliases: [中华风, 镂空旗袍]
+aliases:
+- 高开叉旗袍
+- 中华风
+- 镂空旗袍
+- 挂脖露背旗袍
 category: UNI
 subtype: 东方传统改编
-garment_forms: [form.qipao]
-style_themes: [theme.east_asian_traditional]
-wearing_contexts: [context.formal_fashion, context.cosplay]
+garment_forms:
+- form.qipao
+style_themes:
+- theme.east_asian_traditional
+wearing_contexts:
+- context.formal_fashion
+- context.cosplay
 exposure_level: 3
 rating: 5
-tags_cut: [cut.highleg, cut.keyhole, cut.halterneck, cut.backless]
-tags_silhouette: [sil.highleg, sil.halterneck]
-tags_opening: [opening.keyhole, opening.backless]
-tags_closure: []
+tags_cut:
+- cut.keyhole
+- cut.halterneck
+- cut.backless
+tags_silhouette: [sil.halterneck]
+tags_opening: [opening.keyhole, opening.backless, opening.side_slit]
+tags_closure: [closure.pankou]
 tags_connection: []
-tags_material: [mat.satin, mat.lace, mat.pvc]
-tags_accessory: [acc.thighhighs, acc.opera_gloves]
-tags_state: [st.intact]
-danbooru_tags: [china_dress, qipao, high_slit, keyhole_cutout, sleeveless]
-common_palettes: [酒红+金, 墨黑+金, 青花白+蓝]
-character_archetypes: [高傲御姐, 异域风, 优雅]
+tags_material:
+- mat.satin
+- mat.lace
+- mat.pvc
+tags_accessory:
+- acc.thighhighs
+- acc.opera_gloves
+tags_state:
+- st.intact
+danbooru_tags:
+- china_dress
+- qipao
+- side_slit
+- keyhole_cutout
+- halter_neck
+- open_back
+- sleeveless
+common_palettes:
+- 酒红+金
+- 墨黑+金
+- 青花白+蓝
+character_archetypes:
+- 高傲御姐
+- 异域风
+- 优雅
 image_path: ../images/02-uniform/UNI-06.webp
-summary: 立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。
+summary: 现代成人主题旗袍改款：以立领、穿着者右开式斜襟大襟与盘扣建立旗袍识别，结合挂脖后颈固定、独立前胸钥匙孔、露背与双侧裙缝高开衩。双侧开衩属于本款当代设计选择，不是传统旗袍的统一制式；裙侧开衩也不等于泳装式高腿口。
 ---
 
 ## 1. 服装解构（Anatomy）
-立领斜襟盘扣固定上半身，两侧开叉高度直接决定腿部曲线暴露比例。
+
+本条目定义的是**现代成人主题旗袍改款**，不是对某一历史时期传统旗袍的复原。其识别基础仍是立领、斜襟大襟、盘扣、贴合但可活动的裙身，以及从裙侧缝向上延伸的开衩；挂脖支撑、前胸钥匙孔和露背结构属于本款明确采用的当代改造。
+
+- **领部与挂脖支撑**：前颈保留低至中高度的立领；领侧延伸窄肩带，沿肩顶汇至颈后固定。颈后固定带承担上身上缘的稳定作用，不能画成无连接的装饰线。肩部开放，但前颈仍保留旗袍立领轮廓。
+- **斜襟与盘扣**：采用常见的**穿着者右开式大襟**：开口从领根沿胸前斜向延伸至穿着者右腋下下方，形成弧形/斜向闭合路径。盘扣沿大襟排列，本款固定为三枚小型结扣；盘扣是衣襟闭合件，不应被误画为承重五金或沿整条胸线随机排列。左右方向一律以穿着者自身左右为准，不以观者左右代替。
+- **前胸钥匙孔**：在斜襟闭合线以外保留一个边界完整、尺寸克制的水滴形开口；开口边缘以同色滚边收口，不能与斜襟重叠成不可能的裁片。
+- **后背开口**：肩胛骨以下至腰节上方形成连续的露背负空间；上缘由挂脖带固定，两侧由侧缝与腰部结构稳定。不得凭空增加交叉束带、背部拉链或额外五金。
+- **裙身与侧开衩**：修身长裙以胸省/腰省、侧缝和腰节塑形，保留合理活动松量。本款采用**双侧裙缝开衩**，从裙摆两侧缝向上延伸至高大腿区域；开衩根部有加固止口，跨步时前后裙片自然分离。双侧开衩是本款的当代时装改造，不作为所有历史旗袍的通用特征。这里的“高开叉”是**裙侧开衩**，不属于比基尼或连体衣的 `sil.highleg` 高腿口构型。
+- **配件**：过膝袜与过肘长手套作为搭配层，边缘清晰但不抢走立领、盘扣和开衩的结构焦点。
 
 ## 2. 视觉与绘制要点
-丝绸缎面提花纹样随胸腰曲面自然流动，高开叉摆片动态极富韵律。
+
+首张样板选定**酒红提花缎面挂脖露背改款**：主材质为中等厚度的缎面提花，辅以窄幅旧金色滚边和同色系盘扣。蕾丝与 PVC 是词条的可选变体材料，不在首张主样板中混用，以免削弱缎面材质的辨识度。
+
+转身时，立领、挂脖固定点、胸腰省和侧缝属于随身体运动的锚定区；裙摆下段与开衩活动片属于自由区。身体转向后，自由裙片略晚于骨盆改变方向：外侧形成较长的斜向拉伸褶，内侧形成短而密的压缩褶；主要褶线从腰胯省、侧缝与开衩根部出发。盘扣与滚边维持自身结构，不随布面高光漂移。
+
+缎面高光应是沿褶皱展开的宽窄渐变带，而非全身均匀镜面白条；提花纹样随布面透视和弯折连续变形。第一眼读到人物回身的剪影，第二眼读到立领—斜襟—挂脖的结构组合，第三眼发现开衩根部的受力、滚边厚度和提花纹理。
+
+## 3. 设计变体边界
+
+| 变体 | 可以变化 | 不得混淆 |
+|---|---|---|
+| 盘扣古典版 | 盘扣纹样、领高、袖型、滚边颜色 | 仍须保留真实斜襟与闭合逻辑 |
+| 挂脖露背版（本次样板） | 后颈固定带、露背范围、前胸小型钥匙孔 | 挂脖带必须连接领侧/肩侧，不能漂浮 |
+| 漆皮化舞台版 | 将主材质改为 PVC/漆面，增强硬边反射 | 不得把缎面褶皱语法直接套给 PVC |
+| 蕾丝礼服版 | 将局部面料替换为蕾丝拼片 | 蕾丝必须有边缘厚度与内层支撑，不可整片贴图 |
+
+## 4. 术语与结构说明
+
+`opening.side_slit` 专指裙侧缝开衩；`sil.highleg` 专指腿口上扬的高腿剪裁。两者不能因为中文口语里都出现“高开”而混用。此条目的成人主题改造细节属于设计变体说明，不应被表述为所有历史旗袍的固有特征。右开式大襟是常见款式方向，但不同年代、地区与版型存在变化；本款的挂脖、露背、独立钥匙孔与双侧高开衩均属于原创当代改款。

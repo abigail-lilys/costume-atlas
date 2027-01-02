@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist" / "asset_production_queue.json"
 PROFILE_PATH = ROOT / "research" / "visual_direction_profiles.yaml"
 OVERRIDE_PATH = ROOT / "research" / "asset_direction_overrides.yaml"
+PILOT_SPEC_DIR = ROOT / "research" / "asset_pilots"
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_index import parse_frontmatter
 
@@ -46,6 +47,66 @@ def load_visual_direction() -> tuple[dict, dict]:
         if missing:
             raise ValueError(f"{entry_id} 缺少视觉方向字段：{', '.join(missing)}")
     return profiles, overrides
+
+
+def load_master_art_direction_specs() -> dict[str, dict]:
+    """Load validated entry-specific master specs; these are briefs, never image assets."""
+    specs: dict[str, dict] = {}
+    if not PILOT_SPEC_DIR.exists():
+        return specs
+    for path in sorted(PILOT_SPEC_DIR.glob("*-master-art-direction.yaml")):
+        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        entry_id = str(doc.get("entry_id", "")).strip()
+        if not entry_id:
+            raise ValueError(f"{path.name} 缺少 entry_id。")
+        if entry_id in specs:
+            raise ValueError(f"重复的 master art direction：{entry_id}")
+        required_paths = (
+            ("spec_version",),
+            ("status",),
+            ("identity_lock", "character", "age"),
+            ("identity_lock", "garment_identity", "exposure_level"),
+            ("construction_lock", "collar_and_halter"),
+            ("story_and_kinematics", "primary_action"),
+            ("camera_and_composition", "primary_mode"),
+            ("prompt", "zh"),
+            ("prompt", "en"),
+            ("prompt", "negative"),
+            ("quality_gates", "required_visible_features"),
+            ("quality_gates", "hard_failures"),
+            ("provenance_and_status", "image_created"),
+        )
+        for parts in required_paths:
+            value = doc
+            for part in parts:
+                value = value.get(part) if isinstance(value, dict) else None
+            if value is None or value == "" or value == []:
+                raise ValueError(f"{path.name} 缺少字段：{'.'.join(parts)}")
+        if doc.get("status") != "master_spec_ready_image_pending":
+            raise ValueError(f"{path.name} 状态必须为 master_spec_ready_image_pending。")
+        age = doc.get("identity_lock", {}).get("character", {}).get("age")
+        if not isinstance(age, int) or age < 18:
+            raise ValueError(f"{path.name} 角色年龄必须是明确的成年整数。")
+        if len(doc.get("quality_gates", {}).get("required_visible_features", [])) < 3:
+            raise ValueError(f"{path.name} 至少需要 3 项 required_visible_features。")
+        specs[entry_id] = doc
+    return specs
+
+
+def validate_master_spec_for_entry(entry_id: str, spec: dict, exposure_level: int) -> None:
+    """Prevent a pilot spec from silently drifting from the entry's coverage policy."""
+    if spec.get("entry_id") != entry_id:
+        raise ValueError(f"master art direction entry_id 不匹配：{entry_id}")
+    spec_exposure = spec.get("identity_lock", {}).get("garment_identity", {}).get("exposure_level")
+    if spec_exposure != exposure_level:
+        raise ValueError(
+            f"{entry_id} master spec exposure_level={spec_exposure} 与词条 exposure_level={exposure_level} 不一致。"
+        )
+    if spec.get("provenance_and_status", {}).get("image_created") is not False:
+        raise ValueError(f"{entry_id} master spec 不得把 brief 标记成已生成图像。")
+    required = spec.get("quality_gates", {}).get("required_visible_features", [])
+    if not 3 <= len(required) <= 7:
+        raise ValueError(f"{entry_id} 的关键可见结构应为 3–7 项，当前为 {len(required)}。")
 
 
 def build_art_direction(entry_id: str, exposure_level: int, profiles: dict, overrides: dict) -> dict:
@@ -129,6 +190,8 @@ def main() -> int:
     tasks = []
     all_entries = []
     profiles, overrides = load_visual_direction()
+    master_specs = load_master_art_direction_specs()
+    seen_master_specs: set[str] = set()
     for md in sorted((ROOT / "data").rglob("*.md")):
         raw = md.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(raw)
@@ -160,10 +223,10 @@ def main() -> int:
             for group, values in tags.items() for value in values
         ]
 
-        # 单帧优先展示 3–5 个结构特征；完整标签清单单独保留
+        # 单帧优先展示规范结构锚点；兼容旧标签与全部标签仍完整保留在 tag_inventory。
         must_show = []
-        for group, values in tags.items():
-            for value in values:
+        for group in ("silhouette", "opening", "closure", "connection", "material", "accessory"):
+            for value in tags.get(group, []):
                 must_show.append({"dimension": group, "tag_id": value})
         for dimension, values in (
             ("garment_form", meta.get("garment_forms", [])),
@@ -203,6 +266,63 @@ def main() -> int:
             )
 
         art_direction = build_art_direction(meta["id"], exposure_n, profiles, overrides)
+        master_spec = master_specs.get(meta["id"])
+        if master_spec is not None:
+            validate_master_spec_for_entry(meta["id"], master_spec, exposure_n)
+            seen_master_specs.add(meta["id"])
+
+        task_brief = {
+            "summary": meta.get("summary", ""),
+            "garment_forms": meta.get("garment_forms", []),
+            "style_themes": meta.get("style_themes", []),
+            "wearing_contexts": meta.get("wearing_contexts", []),
+            "exposure_level": exposure_n,
+            "must_show_features": must_show,
+            "tag_inventory": tag_inventory,
+            "anatomy_notes": anatomy,
+            "visual_notes": visual,
+            "instruction": instruction,
+            "coverage_constraints": coverage_constraints,
+            "tension_checklist": [
+                "锚定点、连接点与受力方向是否能从画面追溯",
+                "是否按本词条的实际材质表现拉伸、压缩、悬垂或连续包覆",
+                "皮肤压痕、布面绷紧或支撑痕迹是否适度且符合服装结构",
+                "图案、纹理与高光是否随曲面和褶皱变化",
+                "第一眼是否有明确主焦点，第二眼能否读懂服装结构",
+            ],
+            "art_direction": art_direction,
+            "visual_qc_rubric": {
+                "scale_per_dimension": "0-4",
+                "maximum_score": 28,
+                "minimum_total_score": 22,
+                "minimum_dimension_scores": {
+                    "garment_structure_fidelity": 3,
+                    "body_garment_tension": 3,
+                },
+                "dimensions": [
+                    {"id": "thumbnail_read", "label": "缩略图识别与主焦点"},
+                    {"id": "concept_emotion_moment", "label": "概念、情绪与瞬间"},
+                    {"id": "camera_composition_negative_space", "label": "镜头、构图与负形"},
+                    {"id": "garment_structure_fidelity", "label": "剪影与词条结构忠实度"},
+                    {"id": "body_garment_tension", "label": "身体—服装锚定与张力"},
+                    {"id": "motion_material_physics", "label": "动作因果、布料物理与材质"},
+                    {"id": "lighting_color_editorial_finish", "label": "光影、色彩与编辑完成度"},
+                ],
+                "hard_failures": [
+                    "角色成年性不明确",
+                    "关键服装结构与词条矛盾",
+                    "人体、手足或关节严重错误",
+                    "服装连接或受力关系不成立",
+                    "关键识别结构丢失且无补充视图",
+                    "可见水印或伪文字污染",
+                    "创作者/生成来源、日期或许可信息缺失",
+                ],
+                "policy": "内部编辑 QC 提案，需由人工填写；生成 brief 不代表图片通过审核。",
+            },
+        }
+        if master_spec is not None:
+            # Keep the full machine-readable pilot spec alongside the generic queue blueprint.
+            task_brief["master_art_direction"] = master_spec
 
         tasks.append({
             "task_id": f"IMG-{meta['id']}",
@@ -218,55 +338,7 @@ def main() -> int:
             "asset_status": "missing_not_created",
             "rights_status": "pending_source_and_license_review",
             "visual_review_status": "not_started",
-            "brief": {
-                "summary": meta.get("summary", ""),
-                "garment_forms": meta.get("garment_forms", []),
-                "style_themes": meta.get("style_themes", []),
-                "wearing_contexts": meta.get("wearing_contexts", []),
-                "exposure_level": exposure_n,
-                "must_show_features": must_show,
-                "tag_inventory": tag_inventory,
-                "anatomy_notes": anatomy,
-                "visual_notes": visual,
-                "instruction": instruction,
-                "coverage_constraints": coverage_constraints,
-                "tension_checklist": [
-                    "锚定点、连接点与受力方向是否能从画面追溯",
-                    "是否按本词条的实际材质表现拉伸、压缩、悬垂或连续包覆",
-                    "皮肤压痕、布面绷紧或支撑痕迹是否适度且符合服装结构",
-                    "图案、纹理与高光是否随曲面和褶皱变化",
-                    "第一眼是否有明确主焦点，第二眼能否读懂服装结构",
-                ],
-                "art_direction": art_direction,
-                "visual_qc_rubric": {
-                    "scale_per_dimension": "0-4",
-                    "maximum_score": 28,
-                    "minimum_total_score": 22,
-                    "minimum_dimension_scores": {
-                        "garment_structure_fidelity": 3,
-                        "body_garment_tension": 3,
-                    },
-                    "dimensions": [
-                        {"id": "thumbnail_read", "label": "缩略图识别与主焦点"},
-                        {"id": "concept_emotion_moment", "label": "概念、情绪与瞬间"},
-                        {"id": "camera_composition_negative_space", "label": "镜头、构图与负形"},
-                        {"id": "garment_structure_fidelity", "label": "剪影与词条结构忠实度"},
-                        {"id": "body_garment_tension", "label": "身体—服装锚定与张力"},
-                        {"id": "motion_material_physics", "label": "动作因果、布料物理与材质"},
-                        {"id": "lighting_color_editorial_finish", "label": "光影、色彩与编辑完成度"},
-                    ],
-                    "hard_failures": [
-                        "角色成年性不明确",
-                        "关键服装结构与词条矛盾",
-                        "人体、手足或关节严重错误",
-                        "服装连接或受力关系不成立",
-                        "关键识别结构丢失且无补充视图",
-                        "可见水印或伪文字污染",
-                        "创作者/生成来源、日期或许可信息缺失",
-                    ],
-                    "policy": "内部编辑 QC 提案，需由人工填写；生成 brief 不代表图片通过审核。",
-                },
-            },
+            "brief": task_brief,
             "acceptance_checks": [
                 "服装主轮廓清晰且与词条一致",
                 "3–5 个关键结构特征可被观察到",
@@ -288,17 +360,22 @@ def main() -> int:
             },
         })
 
+    missing_ids = {entry_id for entry_id, exists in all_entries if not exists}
+    unknown_specs = set(master_specs) - missing_ids
+    if unknown_specs:
+        raise ValueError(f"master art direction 必须只绑定缺图词条：{sorted(unknown_specs)}")
     total = len(all_entries)
     available = sum(1 for _, exists in all_entries if exists)
     payload = {
-        "queue_version": "1.2.0",
+        "queue_version": "1.3.0",
         "total_entries": total,
         "images_available": available,
         "images_missing": len(tasks),
         "coverage_percent": round(available / total * 100, 1) if total else 0,
         "policy": (
             "仅统计真实存在且由词条引用的文件；任务项、提示词、预览和占位图不计为完成。"
-            "brief 保留词条原文结构描述；1.2.0 增加按词条定制的编辑视觉方向、结构化 prompt blueprint 与 7 项人工 QC。"
+            "brief 保留词条原文结构描述；1.2.0 增加按词条定制的编辑视觉方向、结构化 prompt blueprint 与 7 项人工 QC；"
+            "1.3.0 支持附加经过校验的词条级 master art direction，仍不把制作 brief 计为图像资产。"
         ),
         "tasks": tasks,
     }

@@ -8,8 +8,11 @@
 - `docs/IMAGE_CREATION_GUIDE.md`（成人同人本张力、材质、咬合关系）
 - `docs/DOUJINSHI_EDITORIAL_VISUAL_SYSTEM.md`（概念、构图、编辑式视觉层级与 7 项 QC）
 - `research/DOUJINSHI_VISUAL_RESEARCH.md`（外部学习来源与方法转化）
+- `research/asset_pilots/UNI-06-master-art-direction.yaml`（首张旗袍样板的结构锁定、动作镜头、双语 prompt、后期排版和 QC）
+- `research/asset_pilots/UNI-06-qc-scorecard-template.json`（正式图像生成后填写，不得预填通过）
+- `research/external_tag_mappings.json`（外部图像标签仅作互操作映射，不替代内部结构语义）
 
-缺失配图任务由 `python3 scripts/build_asset_queue.py` 生成，输出 `dist/asset_production_queue.json`（`queue_version` **1.2.0**）：保留词条原文结构描述，按词条提供不同的视觉模式、动作、镜头、锚点、材质与版式方向，输出结构化 prompt blueprint 和 7 项人工 QC；按 `exposure_level` 忠实处理服装覆盖，不做强制降敏改写。
+缺失配图任务由 `python3 scripts/build_asset_queue.py` 生成，输出 `dist/asset_production_queue.json`（`queue_version` **1.3.0**）：保留词条原文结构描述，按词条提供不同的视觉模式、动作、镜头、锚点、材质与版式方向，输出结构化 prompt blueprint 和 7 项人工 QC；若存在 `research/asset_pilots/*-master-art-direction.yaml`，必须校验并嵌入对应缺图任务；UNI-06 prompt pack 由 `python3 scripts/export_uni06_prompt_pack.py` 从主规格导出；按 `exposure_level` 忠实处理服装覆盖，不做强制降敏改写。
 
 ### 最短命令路径
 
@@ -56,7 +59,7 @@ python3 scripts/audit_images.py
 
 ## 2. Sources of Truth
 
-1. **旧目录分类与结构标签**：`schemas/tags.yaml`。所有旧版 `tags_*` 字段必须使用其中注册的规范化 ID，例如 `cut.highleg`、`mat.pvc`。
+1. **旧目录分类与结构标签**：`schemas/tags.yaml`。所有旧版 `tags_*` 字段必须使用其中注册的规范化 ID，例如 `cut.highleg`、`mat.pvc`。其中 `sil.highleg` 专指泳装/连体衣式高腿口；裙装侧开衩使用 `opening.side_slit`；真实承担衣襟闭合功能的盘扣使用 `closure.pankou`，纯装饰结扣不得自动标为闭合标签。
 2. **字段与类型约束**：`schemas/entry.schema.json`，采用 JSON Schema Draft 2020-12。
 3. **三维分类词汇**：`schemas/facets.yaml`。`garment_forms`、`style_themes`、`wearing_contexts` 只能使用已注册 ID。
 4. **规范结构标签**：`schemas/tags.yaml` 中的 `structure_dimensions`。四个字段为 `tags_silhouette`、`tags_opening`、`tags_closure`、`tags_connection`；`legacy_cut_migrations` 是全部旧 `cut.*` 标签的强制映射表。新查询优先使用这四个字段，`tags_cut` 只为兼容保留。
@@ -95,6 +98,7 @@ python3 scripts/audit_images.py
    - `docs/DOUJINSHI_EDITORIAL_VISUAL_SYSTEM.md`（概念、镜头、版式和人工 QC）
    - `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md`（动作链、重心、布料惯性与褶皱）
    - `research/asset_direction_overrides.yaml`（词条级视觉方向）
+   - 若词条有 `*-master-art-direction.yaml`，以其结构锁定和暴露等级为该词条的最高优先级制作规格
 3. 出图后自检：动作因果、支撑与重心、布料受力、材质高光、关键结构、全身完整和背景干扰。
 4. 导出为 WebP，文件名严格使用词条 ID，放入 `images/<category-dir>/`。
 5. 运行图像与索引相关脚本（见 3.3）。
@@ -104,7 +108,7 @@ python3 scripts/audit_images.py
 python3 scripts/build_asset_queue.py
 ```
 
-确认 `dist/asset_production_queue.json` 的 `queue_version` 为 `1.2.0`，且每个任务有 `art_direction`（包含正/负向 prompt blueprint）、`visual_qc_rubric` 与 `tension_checklist`。
+确认 `dist/asset_production_queue.json` 的 `queue_version` 为 `1.3.0`，且每个任务有 `art_direction`（包含正/负向 prompt blueprint）、`visual_qc_rubric` 与 `tension_checklist`。
 
 ### 3.3 完整验证命令
 
@@ -130,7 +134,7 @@ python3 -m unittest discover -s tests -v
 - `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.5.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议
 - `dist/asset_manifest.json`：配图覆盖率与文件状态清单
 - `dist/evidence_review_queue.json`：待审核知识项（若已生成）
-- `dist/asset_production_queue.json`：缺失配图任务队列（若已生成；`queue_version` 1.2.0，含词条级视觉方向、prompt blueprint、分级覆盖约束与 7 项 QC）
+- `dist/asset_production_queue.json`：缺失配图任务队列（若已生成；`queue_version` 1.3.0，含词条级视觉方向、prompt blueprint、分级覆盖约束与 7 项 QC）
 
 校验失败时不得覆盖既有 `web/data.js` 或 `dist/atlas_ai.json`。
 

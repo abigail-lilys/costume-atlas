@@ -27,7 +27,7 @@ class P5AliasGovernanceTests(unittest.TestCase):
 
     def test_all_explicit_aliases_have_lifecycle_and_evidence_status(self):
         aliases = self.tags["governance"]["aliases"]
-        self.assertEqual(len(aliases), 41)
+        self.assertEqual(len(aliases), 42)
         for alias in aliases:
             self.assertIn(alias["status"], {"active", "deprecated", "retired"})
             self.assertIn(alias["review_status"], {"needs_review", "verified", "rejected"})
@@ -35,7 +35,7 @@ class P5AliasGovernanceTests(unittest.TestCase):
                 "editorial_hypothesis", "curatorial_definition", "corpus_observation", "external_source"
             })
             self.assertIsInstance(alias["evidence_records"], list)
-        self.assertEqual(self.registry["alias_review_summary"]["needs_review"], 41)
+        self.assertEqual(self.registry["alias_review_summary"]["needs_review"], 42)
         self.assertEqual(self.registry["alias_review_summary"]["verified"], 0)
 
     def test_ambiguous_alias_diagnostic_exposes_candidate_evidence_status(self):
@@ -84,7 +84,7 @@ class P5EvidenceGateTests(unittest.TestCase):
 
     def test_existing_aliases_are_explicitly_pending_review(self):
         aliases = self.tags["governance"]["aliases"]
-        self.assertEqual(len(aliases), 41)
+        self.assertEqual(len(aliases), 42)
         self.assertTrue(all(alias["review_status"] == "needs_review" for alias in aliases))
         self.assertTrue(all(alias["evidence_records"] == [] for alias in aliases))
         self.assertTrue(all(alias["evidence_gap"] for alias in aliases))

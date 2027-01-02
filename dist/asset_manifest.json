@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0.0",
-  "generated_at": "2027-01-02T12:13:48.687411+00:00",
+  "generated_at": "2027-01-02T12:51:52.496538+00:00",
   "total_entries": 22,
   "images_available": 3,
   "images_missing": 19,
@@ -157,8 +157,7 @@
       "image_status": "missing",
       "image_size_bytes": null,
       "tags_cut": [
-        "cut.front_zip",
-        "cut.highleg"
+        "cut.front_zip"
       ],
       "tags_material": [
         "mat.pvc",
@@ -185,7 +184,6 @@
       "image_size_bytes": null,
       "tags_cut": [
         "cut.keyhole",
-        "cut.highleg",
         "cut.sideboob"
       ],
       "tags_material": [
@@ -213,9 +211,7 @@
       "image_path": "../images/02-uniform/UNI-05.webp",
       "image_status": "missing",
       "image_size_bytes": null,
-      "tags_cut": [
-        "cut.highleg"
-      ],
+      "tags_cut": [],
       "tags_material": [
         "mat.sheer",
         "mat.satin"
@@ -231,7 +227,7 @@
     },
     {
       "id": "UNI-06",
-      "name_zh": "高开叉旗袍",
+      "name_zh": "侧开衩旗袍",
       "name_ja": "チャイナドレス",
       "name_en": "China Dress / Qipao",
       "category": "UNI",
@@ -240,7 +236,6 @@
       "image_status": "missing",
       "image_size_bytes": null,
       "tags_cut": [
-        "cut.highleg",
         "cut.keyhole",
         "cut.halterneck",
         "cut.backless"

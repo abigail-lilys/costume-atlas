@@ -1,6 +1,6 @@
 {
   "evaluation_version": "2.0.0",
-  "index_schema_version": "3.4.0",
+  "index_schema_version": "3.5.0",
   "judgment_scope": "internal_entry_metadata_and_synthetic_negative_controls",
   "annotation_policy": {
     "expert_independent_annotation": false,
@@ -127,15 +127,13 @@
       "expected_empty": false,
       "ranked_ids": [
         "SWM-04",
+        "BND-02",
+        "FAN-02",
         "UNI-03",
         "SWM-01",
         "ANI-03",
         "SWM-02",
-        "SWM-03",
-        "ANI-01",
-        "ANI-02",
-        "BND-02",
-        "FAN-01"
+        "SWM-03"
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
@@ -311,16 +309,7 @@
       ],
       "expected_empty": false,
       "ranked_ids": [
-        "UNI-06",
-        "ANI-01",
-        "ANI-02",
-        "ANI-03",
-        "FAN-01",
-        "SWM-01",
-        "SWM-02",
-        "SWM-03",
-        "SWM-04",
-        "UNI-03"
+        "UNI-06"
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
@@ -413,7 +402,7 @@
     },
     {
       "case_id": "R16",
-      "query": "high leg cut",
+      "query": "side slit qipao",
       "relevant_ids": [
         "UNI-06"
       ],
@@ -976,22 +965,13 @@
     },
     {
       "case_id": "P6-ZH-UNI-04",
-      "query": "高开叉修女",
+      "query": "镂空修女",
       "relevant_ids": [
         "UNI-04"
       ],
       "expected_empty": false,
       "ranked_ids": [
-        "UNI-04",
-        "ANI-01",
-        "ANI-02",
-        "ANI-03",
-        "FAN-01",
-        "SWM-01",
-        "SWM-02",
-        "SWM-03",
-        "SWM-04",
-        "UNI-03"
+        "UNI-04"
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,

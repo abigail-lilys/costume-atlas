@@ -34,7 +34,7 @@ class P6EvidenceReviewTests(unittest.TestCase):
             self.assertTrue(item["limitations"])
 
     def test_candidate_source_assessments_do_not_upgrade_yaml_evidence(self):
-        self.assertEqual(len(self.assessments["assessments"]), 3)
+        self.assertEqual(len(self.assessments["assessments"]), 5)
         self.assertTrue(all(a["source_ids"] for a in self.assessments["assessments"]))
         self.assertTrue(all(a["pending_questions"] for a in self.assessments["assessments"]))
         self.assertTrue(all(a["review_status"] != "verified" for a in self.assessments["assessments"] if "review_status" in a))
@@ -45,14 +45,14 @@ class P6EvidenceReviewTests(unittest.TestCase):
 
     def test_review_queue_covers_all_aliases_and_relations_without_claiming_verification(self):
         summary = self.queue["summary"]
-        self.assertEqual(summary["alias_items"], 41)
+        self.assertEqual(summary["alias_items"], 42)
         self.assertEqual(summary["relation_items"], 16)
-        self.assertEqual(summary["total_review_items"], 57)
-        self.assertEqual(summary["aliases_with_candidate_sources"], 9)
+        self.assertEqual(summary["total_review_items"], 58)
+        self.assertEqual(summary["aliases_with_candidate_sources"], 11)
         self.assertEqual(summary["relations_with_candidate_sources"], 0)
         self.assertEqual(summary["aliases_verified"], 0)
         self.assertEqual(summary["relations_verified"], 0)
-        self.assertEqual(len(self.queue["aliases"]), 41)
+        self.assertEqual(len(self.queue["aliases"]), 42)
         self.assertEqual(len(self.queue["relations"]), 16)
 
 

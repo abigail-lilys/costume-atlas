@@ -49,7 +49,7 @@ class P9VisualDirectionTests(unittest.TestCase):
         self.assertEqual(len(self.overrides), 19)
 
     def test_each_task_has_custom_concept_action_anchors_and_prompt(self):
-        self.assertEqual(self.queue["queue_version"], "1.2.0")
+        self.assertEqual(self.queue["queue_version"], "1.3.0")
         self.assertEqual(self.queue["images_available"], 3)
         self.assertEqual(self.queue["images_missing"], 19)
         self.assertEqual(len(self.queue["tasks"]), 19)
@@ -90,6 +90,23 @@ class P9VisualDirectionTests(unittest.TestCase):
             self.assertGreaterEqual(rubric["minimum_dimension_scores"]["body_garment_tension"], 3)
             self.assertEqual(len(rubric["dimensions"]), 7)
             self.assertTrue(rubric["hard_failures"])
+
+    def test_uni06_master_art_direction_is_embedded_and_not_counted_as_asset(self):
+        task = next(item for item in self.queue["tasks"] if item["entry_id"] == "UNI-06")
+        spec = task["brief"]["master_art_direction"]
+        self.assertEqual(spec["entry_id"], "UNI-06")
+        self.assertEqual(spec["status"], "master_spec_ready_image_pending")
+        self.assertEqual(spec["identity_lock"]["character"]["age"], 28)
+        self.assertEqual(spec["identity_lock"]["garment_identity"]["exposure_level"], task["brief"]["exposure_level"])
+        self.assertIn("opening.side_slit", spec["identity_lock"]["garment_identity"]["distinction_guard"]["side_slit"])
+        self.assertIn("不是泳装式高腿口", spec["prompt"]["zh"])
+        self.assertTrue(spec["prompt"]["en"])
+        self.assertFalse(spec["provenance_and_status"]["image_created"])
+        self.assertEqual(self.queue["images_available"], 3)
+        self.assertEqual(self.queue["images_missing"], 19)
+        required = task["brief"]["master_art_direction"]["quality_gates"]["required_visible_features"]
+        self.assertGreaterEqual(len(required), 3)
+        self.assertLessEqual(len(required), 7)
 
     def test_existing_assets_are_not_replaced_or_queued(self):
         existing = {"ANI-01", "ANI-03", "UNI-01"}
