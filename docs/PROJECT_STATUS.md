@@ -61,7 +61,7 @@ python3 scripts/query_atlas.py --path-from "比基尼" --path-to "泳装" --max-
 python3 scripts/audit_semantics.py
 python3 scripts/evaluate_retrieval.py --output dist/retrieval_eval.json
 python3 scripts/build_evidence_review_queue.py
-python3 scripts/build_asset_queue.py
+python3 scripts/build_asset_queue.py  # 生成 dist/asset_production_queue.json（queue_version 1.1.0）
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
 python3 -m unittest discover -s tests -v
