@@ -70,3 +70,13 @@
 - 内部检索基准位于 `eval/retrieval_cases.json`，由 `scripts/evaluate_retrieval.py` 运行；该集合只代表当前词条元数据回归，不是外部专业金标准。新增案例必须说明相关词条 ID、判断依据与负向样例。
 - 外部向量服务只通过 `scripts/retrieval_backends.py::VectorSearchBackend` 注入；不将模型、密钥或向量数据库写入仓库。没有适配器时必须回退到确定性检索。
 - 校验失败时不得覆盖既有 `web/data.js` 或 `dist/atlas_ai.json`。
+
+
+## 5. P7 Blind Review and Visual Grounding
+
+- `scripts/prepare_p7_review_packs.py` creates two independently shuffled retrieval review packs and two visual claim review packs. Reviewer packs must not contain P6 reference labels, source case IDs or entry IDs for candidates.
+- `eval/p7/private/answer_key.json` is maintainer-only and must never be sent to annotators. The repository does not enforce filesystem access control; distribute reviewer packs separately.
+- Retrieval ratings use 0–3; visual claim verdicts are `visible`, `not_visible`, `ambiguous`, or `not_assessable`. Missing ratings are missing data, never automatic negatives.
+- `scripts/score_p7_reviews.py` reports exact agreement and Cohen's kappa (quadratic weighted for ordinal retrieval scores, nominal for visual verdicts). Disagreements require human adjudication.
+- P7 visual claims are candidates copied from Frontmatter, not asserted visual truth. Annotators must inspect the actual image and record evidence regions. Missing-image entries are blocked until an image exists.
+- Blind review results never automatically modify `schemas/tags.yaml`, `schemas/relations.yaml` or entry Frontmatter. Knowledge governance rules in P5/P6 remain authoritative.

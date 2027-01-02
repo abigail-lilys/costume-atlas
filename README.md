@@ -10,7 +10,8 @@
 - P3–P6 语义治理：93 个节点、41 条受治理显式别名、352 个规范化检索词项、12 组多义词项、16 条待审核关系边；P6 建立 57 项证据审阅队列
 - 别名与关系图扩展的可解释检索（含组合筛选、可解释路径及可选向量适配协议；默认非向量）
 - 本地 Web 图鉴与 AI JSON 索引（schema_version 3.4.0）；P6 内部评测集 65 条案例，按语言与类型分层统计
-- WebP 服装参考图资产（持续补齐中）
+- P7 双人盲标与视觉主张审阅：25 条分层检索任务（200 个候选判断）、3 张现存图像的 33 项候选视觉主张；盲标包不含参考答案，评分器输出一致性与冲突清单
+- WebP 服装参考图资产（持续补齐中；19 张待制作）
 
 ## 快速开始
 
@@ -34,8 +35,11 @@ python3 scripts/build_evidence_review_queue.py  # 生成 41 别名 + 16 关系�
 python3 scripts/build_asset_queue.py  # 生成 19 张缺失配图任务队列
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
+python3 scripts/prepare_p7_review_packs.py  # 生成 A/B 双人盲标包、内部答案键与视觉审阅任务
 python3 -m unittest discover -s tests -v
 ```
+
+两位审校人完成 JSON 后，使用 `python3 scripts/score_p7_reviews.py --kind retrieval --a <A.json> --b <B.json> --output dist/p7_retrieval_agreement.json` 计算一致性；视觉包将 `--kind` 改为 `visual`。评分器不修改知识数据。
 
 本地浏览器打开 `web/index.html` 即可查看图鉴。AI/RAG 工作流可读取 `dist/atlas_ai.json`；配图状态可读取 `dist/asset_manifest.json`；待审核知识项可读取 `dist/evidence_review_queue.json`；缺失配图任务可读取 `dist/asset_production_queue.json`。
 
@@ -57,8 +61,12 @@ python3 -m unittest discover -s tests -v
 - `docs/P6_EVIDENCE_AND_ASSETS.md`：P6 术语来源审阅、65 条分层评测和配图制作任务队列
 - `docs/P6_RELEASE_REPORT.md`：P6 发布验收与兼容性报告
 - `docs/P6_TERMINOLOGY_SOURCE_NOTES.md`：日文服装术语的候选来源与审阅限制
+- `docs/P7_BLIND_REVIEW_AND_VISUAL_GROUNDING.md`：P7 双人盲标、视觉主张审阅、一致性统计与裁决协议
+- `docs/P7_RELEASE_REPORT.md`：P7 发布验收与测试汇总
 - `research/terminology_sources.json`：结构化候选来源登记册
 - `research/terminology_candidate_assessments.json`：候选概念与待回答的审核问题
+- `research/visual_review_tasks.json`：22 条词目的视觉审阅任务和图像哈希
+- `eval/p7/`：双人盲标任务包；`private/answer_key.json` 仅供维护者
 
 ## 约束
 

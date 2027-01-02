@@ -1,0 +1,474 @@
+{
+  "key_version": "1.0.0",
+  "access": "project_maintainers_only_not_for_annotators",
+  "cases": {
+    "P7-Q001": {
+      "source_case_id": "R01",
+      "slice": "legacy_baseline",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "ANI-03"
+      ],
+      "option_to_entry_id": {
+        "O01": "ANI-03",
+        "O02": "SWM-01",
+        "O03": "SWM-03",
+        "O04": "SWM-02",
+        "O05": "SWM-04",
+        "O06": "UNI-06",
+        "O07": "BND-01",
+        "O08": "ANI-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q002": {
+      "source_case_id": "R03",
+      "slice": "legacy_baseline",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "SWM-01"
+      ],
+      "option_to_entry_id": {
+        "O01": "SWM-01",
+        "O02": "ANI-03",
+        "O03": "SWM-03",
+        "O04": "SWM-02",
+        "O05": "SWM-04",
+        "O06": "BND-01",
+        "O07": "UNI-01",
+        "O08": "LIN-03"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q003": {
+      "source_case_id": "R04",
+      "slice": "legacy_baseline",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "LIN-02"
+      ],
+      "option_to_entry_id": {
+        "O01": "LIN-02",
+        "O02": "FAN-01",
+        "O03": "UNI-01",
+        "O04": "UNI-04",
+        "O05": "SWM-03",
+        "O06": "SWM-02",
+        "O07": "ANI-03",
+        "O08": "ANI-02"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q004": {
+      "source_case_id": "R08",
+      "slice": "legacy_baseline",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "ANI-01",
+        "ANI-02"
+      ],
+      "option_to_entry_id": {
+        "O01": "ANI-01",
+        "O02": "ANI-02",
+        "O03": "UNI-05",
+        "O04": "UNI-01",
+        "O05": "FAN-02",
+        "O06": "SWM-01",
+        "O07": "UNI-06",
+        "O08": "TRD-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q005": {
+      "source_case_id": "R12",
+      "slice": "legacy_baseline",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "UNI-02"
+      ],
+      "option_to_entry_id": {
+        "O01": "UNI-02",
+        "O02": "UNI-01",
+        "O03": "TRD-01",
+        "O04": "LIN-03",
+        "O05": "SWM-04",
+        "O06": "TRD-02",
+        "O07": "FAN-01",
+        "O08": "UNI-06"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q006": {
+      "source_case_id": "R14",
+      "slice": "legacy_baseline",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "UNI-05"
+      ],
+      "option_to_entry_id": {
+        "O01": "UNI-05",
+        "O02": "ANI-01",
+        "O03": "TRD-02",
+        "O04": "BND-01",
+        "O05": "TRD-01",
+        "O06": "FAN-01",
+        "O07": "LIN-01",
+        "O08": "UNI-06"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q007": {
+      "source_case_id": "R16",
+      "slice": "legacy_baseline",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "UNI-06"
+      ],
+      "option_to_entry_id": {
+        "O01": "UNI-06",
+        "O02": "BND-02",
+        "O03": "UNI-05",
+        "O04": "TRD-01",
+        "O05": "LIN-01",
+        "O06": "BND-01",
+        "O07": "SWM-01",
+        "O08": "TRD-02"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q008": {
+      "source_case_id": "R19",
+      "slice": "legacy_baseline",
+      "expected_empty": true,
+      "reference_relevant_ids": [],
+      "option_to_entry_id": {
+        "O01": "UNI-06",
+        "O02": "UNI-03",
+        "O03": "BND-02",
+        "O04": "ANI-02",
+        "O05": "FAN-02",
+        "O06": "SWM-02",
+        "O07": "LIN-02",
+        "O08": "ANI-03"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q009": {
+      "source_case_id": "P6-JA-ANI-01",
+      "slice": "ja_canonical_title",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "ANI-01"
+      ],
+      "option_to_entry_id": {
+        "O01": "ANI-01",
+        "O02": "ANI-03",
+        "O03": "BND-01",
+        "O04": "ANI-02",
+        "O05": "UNI-02",
+        "O06": "SWM-01",
+        "O07": "UNI-06",
+        "O08": "UNI-03"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q010": {
+      "source_case_id": "P6-JA-UNI-03",
+      "slice": "ja_canonical_title",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "UNI-03"
+      ],
+      "option_to_entry_id": {
+        "O01": "UNI-03",
+        "O02": "FAN-01",
+        "O03": "UNI-01",
+        "O04": "TRD-02",
+        "O05": "FAN-02",
+        "O06": "LIN-02",
+        "O07": "BND-01",
+        "O08": "LIN-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q011": {
+      "source_case_id": "P6-JA-UNI-04",
+      "slice": "ja_canonical_title",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "UNI-04"
+      ],
+      "option_to_entry_id": {
+        "O01": "UNI-04",
+        "O02": "SWM-03",
+        "O03": "LIN-03",
+        "O04": "LIN-02",
+        "O05": "BND-02",
+        "O06": "BND-01",
+        "O07": "SWM-04",
+        "O08": "FAN-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q012": {
+      "source_case_id": "P6-JA-SWM-02",
+      "slice": "ja_canonical_title",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "SWM-02"
+      ],
+      "option_to_entry_id": {
+        "O01": "SWM-02",
+        "O02": "SWM-01",
+        "O03": "TRD-01",
+        "O04": "ANI-02",
+        "O05": "FAN-01",
+        "O06": "UNI-05",
+        "O07": "TRD-02",
+        "O08": "UNI-04"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q013": {
+      "source_case_id": "P6-JA-SWM-03",
+      "slice": "ja_canonical_title",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "SWM-03"
+      ],
+      "option_to_entry_id": {
+        "O01": "SWM-03",
+        "O02": "BND-01",
+        "O03": "LIN-02",
+        "O04": "TRD-01",
+        "O05": "LIN-01",
+        "O06": "UNI-03",
+        "O07": "UNI-02",
+        "O08": "LIN-03"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q014": {
+      "source_case_id": "P6-JA-LIN-01",
+      "slice": "ja_canonical_title",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "LIN-01"
+      ],
+      "option_to_entry_id": {
+        "O01": "LIN-01",
+        "O02": "FAN-01",
+        "O03": "BND-01",
+        "O04": "SWM-01",
+        "O05": "SWM-03",
+        "O06": "BND-02",
+        "O07": "ANI-02",
+        "O08": "FAN-02"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q015": {
+      "source_case_id": "P6-JA-FAN-01",
+      "slice": "ja_canonical_title",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "FAN-01"
+      ],
+      "option_to_entry_id": {
+        "O01": "FAN-01",
+        "O02": "SWM-04",
+        "O03": "LIN-01",
+        "O04": "UNI-04",
+        "O05": "LIN-02",
+        "O06": "UNI-02",
+        "O07": "ANI-02",
+        "O08": "SWM-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q016": {
+      "source_case_id": "P6-ZH-ANI-02",
+      "slice": "zh_entry_alias",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "ANI-02"
+      ],
+      "option_to_entry_id": {
+        "O01": "ANI-02",
+        "O02": "UNI-01",
+        "O03": "UNI-02",
+        "O04": "LIN-01",
+        "O05": "SWM-02",
+        "O06": "FAN-01",
+        "O07": "UNI-05",
+        "O08": "UNI-03"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q017": {
+      "source_case_id": "P6-ZH-UNI-01",
+      "slice": "zh_entry_alias",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "UNI-01"
+      ],
+      "option_to_entry_id": {
+        "O01": "UNI-01",
+        "O02": "ANI-02",
+        "O03": "UNI-06",
+        "O04": "UNI-05",
+        "O05": "TRD-02",
+        "O06": "FAN-02",
+        "O07": "LIN-03",
+        "O08": "LIN-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q018": {
+      "source_case_id": "P6-ZH-UNI-04",
+      "slice": "zh_entry_alias",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "UNI-04"
+      ],
+      "option_to_entry_id": {
+        "O01": "UNI-04",
+        "O02": "ANI-01",
+        "O03": "ANI-02",
+        "O04": "ANI-03",
+        "O05": "FAN-01",
+        "O06": "TRD-02",
+        "O07": "LIN-02",
+        "O08": "UNI-02"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q019": {
+      "source_case_id": "P6-ZH-SWM-02",
+      "slice": "zh_entry_alias",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "SWM-02"
+      ],
+      "option_to_entry_id": {
+        "O01": "SWM-02",
+        "O02": "UNI-01",
+        "O03": "LIN-03",
+        "O04": "BND-01",
+        "O05": "UNI-06",
+        "O06": "FAN-01",
+        "O07": "FAN-02",
+        "O08": "ANI-02"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q020": {
+      "source_case_id": "P6-ZH-LIN-01",
+      "slice": "zh_entry_alias",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "LIN-01"
+      ],
+      "option_to_entry_id": {
+        "O01": "LIN-01",
+        "O02": "LIN-02",
+        "O03": "LIN-03",
+        "O04": "UNI-01",
+        "O05": "UNI-02",
+        "O06": "TRD-01",
+        "O07": "SWM-03",
+        "O08": "TRD-02"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q021": {
+      "source_case_id": "P6-ZH-BND-01",
+      "slice": "zh_entry_alias",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "BND-01"
+      ],
+      "option_to_entry_id": {
+        "O01": "BND-01",
+        "O02": "FAN-02",
+        "O03": "LIN-02",
+        "O04": "SWM-01",
+        "O05": "TRD-02",
+        "O06": "UNI-01",
+        "O07": "UNI-05",
+        "O08": "TRD-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q022": {
+      "source_case_id": "P6-ZH-BND-02",
+      "slice": "zh_entry_alias",
+      "expected_empty": false,
+      "reference_relevant_ids": [
+        "BND-02"
+      ],
+      "option_to_entry_id": {
+        "O01": "BND-02",
+        "O02": "ANI-02",
+        "O03": "ANI-03",
+        "O04": "UNI-04",
+        "O05": "UNI-01",
+        "O06": "LIN-03",
+        "O07": "ANI-01",
+        "O08": "UNI-05"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q023": {
+      "source_case_id": "P6-NEG-01",
+      "slice": "negative_unknown",
+      "expected_empty": true,
+      "reference_relevant_ids": [],
+      "option_to_entry_id": {
+        "O01": "SWM-04",
+        "O02": "ANI-02",
+        "O03": "FAN-02",
+        "O04": "TRD-01",
+        "O05": "UNI-02",
+        "O06": "UNI-04",
+        "O07": "TRD-02",
+        "O08": "SWM-03"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q024": {
+      "source_case_id": "P6-NEG-02",
+      "slice": "negative_unknown",
+      "expected_empty": true,
+      "reference_relevant_ids": [],
+      "option_to_entry_id": {
+        "O01": "FAN-02",
+        "O02": "SWM-03",
+        "O03": "LIN-03",
+        "O04": "ANI-02",
+        "O05": "BND-01",
+        "O06": "SWM-04",
+        "O07": "BND-02",
+        "O08": "LIN-02"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    },
+    "P7-Q025": {
+      "source_case_id": "P6-NEG-03",
+      "slice": "negative_unknown",
+      "expected_empty": true,
+      "reference_relevant_ids": [],
+      "option_to_entry_id": {
+        "O01": "SWM-02",
+        "O02": "LIN-02",
+        "O03": "FAN-01",
+        "O04": "UNI-03",
+        "O05": "ANI-02",
+        "O06": "UNI-06",
+        "O07": "BND-01",
+        "O08": "SWM-01"
+      },
+      "candidate_pool_note": "候选池由系统 top-k、历史参考正例（隐藏加入）和确定性干扰项组成；不覆盖全库，不能单独计算全库召回率。"
+    }
+  }
+}

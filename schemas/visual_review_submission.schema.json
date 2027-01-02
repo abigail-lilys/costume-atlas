@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://costume-atlas.local/schemas/visual_review_submission.schema.json",
+  "title": "Costume Atlas P7 Visual Review Submission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["submission_version", "pack_id", "reviewer_id", "reviewed_at", "tasks"],
+  "properties": {
+    "submission_version": {"type": "string", "const": "1.0.0"},
+    "pack_id": {"type": "string", "const": "P7-VISUAL-DOUBLE-BLIND-01"},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "reviewed_at": {"type": "string", "format": "date-time"},
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "entry_id", "image_sha256", "annotations"],
+        "properties": {
+          "task_id": {"type": "string", "pattern": "^VIS-[A-Z]{3}-[0-9]{2}$"},
+          "entry_id": {"type": "string", "pattern": "^[A-Z]{3}-[0-9]{2}$"},
+          "image_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["claim_id", "verdict", "confidence", "evidence_region", "note"],
+              "properties": {
+                "claim_id": {"type": "string", "minLength": 1},
+                "verdict": {"enum": ["visible", "not_visible", "ambiguous", "not_assessable"]},
+                "confidence": {"enum": ["low", "medium", "high"]},
+                "evidence_region": {"type": "string"},
+                "note": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

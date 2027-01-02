@@ -1,0 +1,704 @@
+{
+  "pack_version": "1.0.0",
+  "pack_id": "P7-VISUAL-DOUBLE-BLIND-01",
+  "annotator": "A",
+  "reviewer_id": null,
+  "reviewed_at": null,
+  "status": "unannotated_template",
+  "verdict_scale": {
+    "visible": "图像中有明确可见证据",
+    "not_visible": "图像构图完整且该特征明确不存在",
+    "ambiguous": "有线索但无法可靠判定",
+    "not_assessable": "图像角度、遮挡或媒介限制使其无法判断"
+  },
+  "tasks": [
+    {
+      "task_id": "VIS-ANI-01",
+      "entry_id": "ANI-01",
+      "entry_names": {
+        "zh": "经典兔女郎",
+        "ja": "バニーガール",
+        "en": "Classic Bunny Girl"
+      },
+      "image_path": "images/01-animal/ANI-01.webp",
+      "asset_status": "available_pending_visual_review",
+      "provenance_status": "pending_source_license_review",
+      "image_sha256": "167c8fd510494535f03464174108de81af2d6e1d12bbe170ae010ee769daaa1b",
+      "candidate_claims": [
+        {
+          "claim_id": "ANI-01-C006",
+          "source_field": "tags_material",
+          "value_id": "mat.pvc",
+          "dimension": "material",
+          "label_zh": "漆皮/PVC",
+          "label_ja": "エナメル",
+          "label_en": "vinyl",
+          "definition": "",
+          "visual_cues": [
+            "高对比硬边高光",
+            "反光集中于曲率最大处",
+            "折痕生硬锐利"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C004",
+          "source_field": "tags_silhouette",
+          "value_id": "sil.strapless",
+          "dimension": "silhouette",
+          "label_zh": "无肩带构型",
+          "label_ja": "ストラップレス",
+          "label_en": "strapless construction",
+          "definition": "上身没有肩带，主要由上缘、内衬或结构支撑固定。",
+          "visual_cues": [
+            "肩部无承重肩带",
+            "上缘横向环绕躯干"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C003",
+          "source_field": "tags_silhouette",
+          "value_id": "sil.highleg",
+          "dimension": "silhouette",
+          "label_zh": "高开叉轮廓",
+          "label_ja": "ハイレグライン",
+          "label_en": "high-leg cut",
+          "definition": "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
+          "visual_cues": [
+            "裤脚线高于胯骨",
+            "腿口向腰侧上扬"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C012",
+          "source_field": "tags_state",
+          "value_id": "st.intact",
+          "dimension": "state",
+          "label_zh": "完好/标准穿着",
+          "label_ja": "",
+          "label_en": "intact",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C010",
+          "source_field": "tags_accessory",
+          "value_id": "acc.wrist_cuffs",
+          "dimension": "accessory",
+          "label_zh": "假袖口",
+          "label_ja": "カフス",
+          "label_en": "wrist_cuffs",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C001",
+          "source_field": "garment_forms",
+          "value_id": "form.bodysuit",
+          "dimension": "garment_forms",
+          "label_zh": "连体紧身衣",
+          "label_ja": "",
+          "label_en": "bodysuit",
+          "definition": "A close-fitting one-piece garment covering the torso and usually the crotch.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C008",
+          "source_field": "tags_accessory",
+          "value_id": "acc.bunny_ears",
+          "dimension": "accessory",
+          "label_zh": "兔耳发箍",
+          "label_ja": "ウサ耳",
+          "label_en": "bunny_ears",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C007",
+          "source_field": "tags_material",
+          "value_id": "mat.satin",
+          "dimension": "material",
+          "label_zh": "缎面/丝绸",
+          "label_ja": "サテン / シルク",
+          "label_en": "satin",
+          "definition": "",
+          "visual_cues": [
+            "丝滑流动渐变高光",
+            "轻薄垂坠",
+            "易形成密集细褶"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C009",
+          "source_field": "tags_accessory",
+          "value_id": "acc.bowtie",
+          "dimension": "accessory",
+          "label_zh": "领结/领圈",
+          "label_ja": "蝶ネクタイ",
+          "label_en": "bowtie",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C005",
+          "source_field": "tags_opening",
+          "value_id": "opening.backless",
+          "dimension": "opening",
+          "label_zh": "露背开口",
+          "label_ja": "バックレス",
+          "label_en": "open-back",
+          "definition": "背部大面积不覆盖，形成连续的背部负空间。",
+          "visual_cues": [
+            "肩胛骨至腰部区域大面积裸露",
+            "由侧缝或系带维持衣身"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C002",
+          "source_field": "style_themes",
+          "value_id": "theme.bunny_girl",
+          "dimension": "style_themes",
+          "label_zh": "兔女郎主题",
+          "label_ja": "",
+          "label_en": "bunny girl",
+          "definition": "The recognizable bunny-ear, bowtie and cuff visual motif.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-01-C011",
+          "source_field": "tags_accessory",
+          "value_id": "acc.fishnets",
+          "dimension": "accessory",
+          "label_zh": "渔网袜",
+          "label_ja": "網タイツ",
+          "label_en": "fishnet_stockings",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        }
+      ],
+      "instructions": "只判断图像中可见或可合理辨认的服装设计证据；无法由图像判断的语境/主题请选 not_assessable，不要从词条文字反推画面。"
+    },
+    {
+      "task_id": "VIS-ANI-03",
+      "entry_id": "ANI-03",
+      "entry_names": {
+        "zh": "奶牛比基尼",
+        "ja": "牛柄ビキニ",
+        "en": "Cow Print Bikini"
+      },
+      "image_path": "images/01-animal/ANI-03.webp",
+      "asset_status": "available_pending_visual_review",
+      "provenance_status": "pending_source_license_review",
+      "image_sha256": "8cfc3d1473bf0963f00f0cc15dec0ae1d5c741086fcfcf7077fa5d4e93a2fe1f",
+      "candidate_claims": [
+        {
+          "claim_id": "ANI-03-C003",
+          "source_field": "style_themes",
+          "value_id": "theme.cow_print",
+          "dimension": "style_themes",
+          "label_zh": "奶牛斑纹主题",
+          "label_ja": "",
+          "label_en": "cow print",
+          "definition": "Cow-pattern markings used as the main visual motif.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C002",
+          "source_field": "style_themes",
+          "value_id": "theme.animal_motif",
+          "dimension": "style_themes",
+          "label_zh": "动物拟态主题",
+          "label_ja": "",
+          "label_en": "animal motif",
+          "definition": "A design organized around an animal identity or animal-inspired visual cues.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C006",
+          "source_field": "tags_material",
+          "value_id": "mat.satin",
+          "dimension": "material",
+          "label_zh": "缎面/丝绸",
+          "label_ja": "サテン / シルク",
+          "label_en": "satin",
+          "definition": "",
+          "visual_cues": [
+            "丝滑流动渐变高光",
+            "轻薄垂坠",
+            "易形成密集细褶"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C009",
+          "source_field": "tags_state",
+          "value_id": "st.intact",
+          "dimension": "state",
+          "label_zh": "完好/标准穿着",
+          "label_ja": "",
+          "label_en": "intact",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C001",
+          "source_field": "garment_forms",
+          "value_id": "form.bikini",
+          "dimension": "garment_forms",
+          "label_zh": "比基尼",
+          "label_ja": "",
+          "label_en": "bikini",
+          "definition": "A two-piece swimwear construction with separate upper and lower pieces.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C007",
+          "source_field": "tags_accessory",
+          "value_id": "acc.choker",
+          "dimension": "accessory",
+          "label_zh": "项圈/Choker",
+          "label_ja": "チョーカー",
+          "label_en": "choker",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C005",
+          "source_field": "tags_silhouette",
+          "value_id": "sil.highleg",
+          "dimension": "silhouette",
+          "label_zh": "高开叉轮廓",
+          "label_ja": "ハイレグライン",
+          "label_en": "high-leg cut",
+          "definition": "裤脚线高于胯骨，改变腿口与髋部外轮廓。",
+          "visual_cues": [
+            "裤脚线高于胯骨",
+            "腿口向腰侧上扬"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C004",
+          "source_field": "tags_silhouette",
+          "value_id": "sil.halterneck",
+          "dimension": "silhouette",
+          "label_zh": "挂脖构型",
+          "label_ja": "ホルターネック",
+          "label_en": "halter neckline",
+          "definition": "肩带绕颈或在颈后固定，肩部与锁骨区域开放。",
+          "visual_cues": [
+            "肩带向颈后汇合",
+            "颈后承担上身固定"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "ANI-03-C008",
+          "source_field": "tags_accessory",
+          "value_id": "acc.bell",
+          "dimension": "accessory",
+          "label_zh": "铃铛",
+          "label_ja": "鈴",
+          "label_en": "bell",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        }
+      ],
+      "instructions": "只判断图像中可见或可合理辨认的服装设计证据；无法由图像判断的语境/主题请选 not_assessable，不要从词条文字反推画面。"
+    },
+    {
+      "task_id": "VIS-UNI-01",
+      "entry_id": "UNI-01",
+      "entry_names": {
+        "zh": "法式情趣女仆",
+        "ja": "フレンチメイド",
+        "en": "French Maid"
+      },
+      "image_path": "images/02-uniform/UNI-01.webp",
+      "asset_status": "available_pending_visual_review",
+      "provenance_status": "pending_source_license_review",
+      "image_sha256": "d92a31228f23b087eb45be8d874c6551639eb989525c5d6537d88b80465dff6b",
+      "candidate_claims": [
+        {
+          "claim_id": "UNI-01-C007",
+          "source_field": "tags_material",
+          "value_id": "mat.sheer",
+          "dimension": "material",
+          "label_zh": "薄纱/透视",
+          "label_ja": "シースルー",
+          "label_en": "see-through",
+          "definition": "",
+          "visual_cues": [
+            "叠加处不透明度高",
+            "边缘半透呈现肤色透出"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C010",
+          "source_field": "tags_accessory",
+          "value_id": "acc.thighhighs",
+          "dimension": "accessory",
+          "label_zh": "过膝袜",
+          "label_ja": "ニーソックス",
+          "label_en": "thighhighs",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C008",
+          "source_field": "tags_material",
+          "value_id": "mat.satin",
+          "dimension": "material",
+          "label_zh": "缎面/丝绸",
+          "label_ja": "サテン / シルク",
+          "label_en": "satin",
+          "definition": "",
+          "visual_cues": [
+            "丝滑流动渐变高光",
+            "轻薄垂坠",
+            "易形成密集细褶"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C005",
+          "source_field": "tags_opening",
+          "value_id": "opening.keyhole",
+          "dimension": "opening",
+          "label_zh": "钥匙孔镂空",
+          "label_ja": "キーホールカットアウト",
+          "label_en": "keyhole cut-out",
+          "definition": "由衣料围合、边界相对明确的局部开口。",
+          "visual_cues": [
+            "领口或胸前局部开洞",
+            "开口边缘由衣料包围"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C011",
+          "source_field": "tags_accessory",
+          "value_id": "acc.choker",
+          "dimension": "accessory",
+          "label_zh": "项圈/Choker",
+          "label_ja": "チョーカー",
+          "label_en": "choker",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C002",
+          "source_field": "garment_forms",
+          "value_id": "form.apron",
+          "dimension": "garment_forms",
+          "label_zh": "围裙",
+          "label_ja": "",
+          "label_en": "apron",
+          "definition": "A protective or decorative apron garment, worn alone or layered over other clothing.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C012",
+          "source_field": "tags_state",
+          "value_id": "st.intact",
+          "dimension": "state",
+          "label_zh": "完好/标准穿着",
+          "label_ja": "",
+          "label_en": "intact",
+          "definition": "",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C003",
+          "source_field": "style_themes",
+          "value_id": "theme.maid",
+          "dimension": "style_themes",
+          "label_zh": "女仆主题",
+          "label_ja": "",
+          "label_en": "maid",
+          "definition": "Maid-uniform visual language such as apron, headpiece and related styling.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C009",
+          "source_field": "tags_accessory",
+          "value_id": "acc.garter",
+          "dimension": "accessory",
+          "label_zh": "吊袜带",
+          "label_ja": "ガーターベルト",
+          "label_en": "garter_belt",
+          "definition": "",
+          "visual_cues": [
+            "腰带延伸竖带至袜口扣夹",
+            "大腿处勒出轻微肉感"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C006",
+          "source_field": "tags_material",
+          "value_id": "mat.lace",
+          "dimension": "material",
+          "label_zh": "蕾丝",
+          "label_ja": "レース",
+          "label_en": "lace",
+          "definition": "",
+          "visual_cues": [
+            "规律花卉/藤蔓镂空边缘",
+            "常用于领口/袖口/底裤饰边"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C004",
+          "source_field": "tags_opening",
+          "value_id": "opening.backless",
+          "dimension": "opening",
+          "label_zh": "露背开口",
+          "label_ja": "バックレス",
+          "label_en": "open-back",
+          "definition": "背部大面积不覆盖，形成连续的背部负空间。",
+          "visual_cues": [
+            "肩胛骨至腰部区域大面积裸露",
+            "由侧缝或系带维持衣身"
+          ],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        },
+        {
+          "claim_id": "UNI-01-C001",
+          "source_field": "garment_forms",
+          "value_id": "form.dress",
+          "dimension": "garment_forms",
+          "label_zh": "连衣裙",
+          "label_ja": "",
+          "label_en": "dress",
+          "definition": "A one-piece dress or dress-like uniform garment.",
+          "visual_cues": [],
+          "claim_origin": "existing_frontmatter_candidate_not_visual_truth",
+          "annotation": {
+            "verdict": null,
+            "confidence": null,
+            "evidence_region": "",
+            "note": ""
+          }
+        }
+      ],
+      "instructions": "只判断图像中可见或可合理辨认的服装设计证据；无法由图像判断的语境/主题请选 not_assessable，不要从词条文字反推画面。"
+    }
+  ]
+}
