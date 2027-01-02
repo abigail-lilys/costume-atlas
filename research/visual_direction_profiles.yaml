@@ -1,0 +1,66 @@
+version: "1.0.0"
+principle: "concept-first editorial illustration; preserve garment-body tension and garment structure"
+profiles:
+  motion_cover:
+    label: 动势封面
+    purpose: 把动作峰值和服装响应合成一个强记忆点。
+    composition: "全身或大半身 3/4 视角；主动作沿对角线展开；保留清楚的负形；允许有理由的镜头透视，不强制低机位。"
+    camera: "选择能同时读出动作链与关键服装结构的 3/4 视角；透视强化只施加在一个前景部位。"
+    light: "方向性主光塑造人物体积，窄轮廓光分离服装边缘；主焦点拥有最高对比。"
+    graphic_language: "少量斜向线、边缘编号或动作阶段标记；不覆盖服装关键结构。"
+    hierarchy: [动作剪影, 服装结构, 身体与服装受力, 表情与配件, 技术注释]
+    prompt_cues: [single readable action, clear weight-bearing foot, counter-rotation through torso, fabric lag follows motion, intentional negative space]
+  fashion_editorial:
+    label: 时装编辑照
+    purpose: 以角色态度和服装剪裁建立成熟、鲜明的时装气质。
+    composition: "非对称站姿或转身姿态；重心明确；镜头距离按服装主特征选择；允许杂志式标题留白。"
+    camera: "平视或略低的 3/4 镜头优先；只有在剪裁或角色气质需要时采用高角度。"
+    light: "大面积柔光建立材质，辅以局部硬光刻画接缝、金属和服装边缘。"
+    graphic_language: "编辑式标题、细线分栏、色块或编号；字体与服装主题形成对比或呼应。"
+    hierarchy: [角色姿态与表情, 主剪影, 关键剪裁, 材质特写, 编辑文字]
+    prompt_cues: [adult fashion editorial attitude, asymmetrical posture, coherent garment silhouette, deliberate crop, restrained editorial typography]
+  structure_detail:
+    label: 结构特写
+    purpose: 用一个结构细节作为视觉钩子，同时保留足够的全身识别证据。
+    composition: "一个大型结构特写搭配小型全身识别图；局部裁切必须说明观察对象；细节窗不互相重复。"
+    camera: "主视图选择结构最清楚的角度；特写采用近距离但不夸大连接关系。"
+    light: "柔硬结合；接缝和扣件有清晰边缘，皮肤与布料接触处保持体积。"
+    graphic_language: "结构箭头、节点编号、材料小样；标注不替代真实结构。"
+    hierarchy: [结构钩子, 连接方式, 全身识别, 材质证据, 编号]
+    prompt_cues: [one dominant garment construction detail, true attachment points, accurate seam logic, small full-look reference, clean callout lines]
+  silhouette_poster:
+    label: 剪影海报
+    purpose: 让服装轮廓、主题符号和图形负形在缩略图中具有高辨识度。
+    composition: "明确的外轮廓和肢体负形；大色块控制在 2–4 组；背景可图形化但不干扰结构。"
+    camera: "选择轮廓最可读的侧面或 3/4 视角；避免对称站军姿。"
+    light: "逆光或侧逆光塑造边缘；局部反光只放在材质焦点。"
+    graphic_language: "超大标题、主题符号、局部遮挡和不对称留白；不堆满装饰。"
+    hierarchy: [服装外轮廓, 主题符号, 动作方向, 材质强调, 标题]
+    prompt_cues: [iconic readable silhouette, strong negative shape, controlled two-to-four color masses, purposeful backlight, no decorative clutter]
+  material_atmosphere:
+    label: 材质叙事
+    purpose: 让布料重量、透光、表面和运动状态共同建立情绪。
+    composition: "人物主视图与一处材质近景配合；自由边缘可进入画面边缘，但必须能追溯到固定点和重力。"
+    camera: "中近景或 3/4 全身，优先观察织物层次与身体姿势的关系。"
+    light: "逆光、侧光或局部柔光表现纱层、缎面和针织；高光宽度与材质一致。"
+    graphic_language: "柔和边界、半透明色层、纹理采样和少量留白；避免甜腻滤镜覆盖结构。"
+    hierarchy: [材质轮廓, 身体动作, 服装锚点, 透光与褶皱, 色彩注释]
+    prompt_cues: [material-specific fold behavior, gravity-led drape, layered transparency, fabric weight is visible, texture follows surface curvature]
+  hardware_geometry:
+    label: 五金几何
+    purpose: 把环扣、拉链、连接件与皮带受力路径转化为强图形语言。
+    composition: "主体穿着视图搭配一个五金连接特写；节点、带路和固定方向可读；几何线不虚构结构。"
+    camera: "优先选择能读出连接顺序和固定点的 3/4 或局部近景。"
+    light: "金属采用小而明确的高亮，皮革/PVC 采用不同宽度的反射。"
+    graphic_language: "圆环、线段、节点编号和局部网格；图形必须对应真实五金与皮带。"
+    hierarchy: [五金节点, 带路与连接, 整体剪影, 材质反光, 技术标注]
+    prompt_cues: [load-bearing hardware nodes, continuous strap routing, realistic buckle closure, distinct metal and leather reflections, no floating hardware]
+  motion_triptych:
+    label: 三拍动态页
+    purpose: 当动作的预备、峰值和余势能解释服装结构时，以三拍呈现时间变化。
+    composition: "一格主峰值 + 两格较小的预备与余势；三格必须是同一动作连续变化，不是重复摆姿势。"
+    camera: "三格保持视角或以有意的镜头变化建立节奏；动作因果保持一致。"
+    light: "维持同一场景的光源方向；峰值格对比最高，停顿格降低信息密度。"
+    graphic_language: "简洁分格、阶段小标记和节奏留白；不使用无关速度线。"
+    hierarchy: [峰值动作, 前后阶段差异, 服装惯性, 结构信息, 注释]
+    prompt_cues: [three distinct beats of one motion, preparation peak follow-through, consistent character and garment design, readable change between frames, motion causes fabric response]

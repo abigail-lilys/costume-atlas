@@ -13853,7 +13853,7 @@ window.ATLAS_DATA = {
     },
     "note": "Deterministic alias/lexical retrieval with multi-facet filters and explainable graph paths; no embeddings are bundled."
   },
-  "generated_at": "2027-01-02T08:39:19.304402+00:00",
+  "generated_at": "2027-01-02T12:13:46.106173+00:00",
   "total_entries": 22,
   "entries": [
     {

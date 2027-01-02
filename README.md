@@ -11,7 +11,8 @@
 - 别名与关系图扩展的可解释检索（含组合筛选、可解释路径及可选向量适配协议；默认非向量）
 - 本地 Web 图鉴与 AI JSON 索引（schema_version 3.5.0）；P8 新增独立词条设计原型/变体关系层，默认不改变检索排序
 - P7 双人盲标与视觉主张审阅：25 条分层检索任务（200 个候选判断）、3 张现存图像的 33 项候选视觉主张；盲标包不含参考答案，评分器输出一致性与冲突清单
-- WebP 服装参考图资产（持续补齐中；19 张待制作）
+- WebP 服装参考图资产（持续补齐中；19 张待制作，当前覆盖率 13.6%）
+- P9 成人同人本编辑视觉系统：7 种画面模式、19 条缺图任务的词条级视觉方向、结构化 prompt blueprint 与 7 项人工 QC（≥22/28）
 
 ## 快速开始
 
@@ -32,7 +33,7 @@ python3 scripts/query_atlas.py --path-from "比基尼" --path-to "泳装" --max-
 python3 scripts/audit_semantics.py  # 多义别名、别名审校与关系来源状态审计
 python3 scripts/evaluate_retrieval.py --output dist/retrieval_eval.json  # 65 条分层内部检索回归评测
 python3 scripts/build_evidence_review_queue.py  # 生成 41 别名 + 16 关系的人工审阅队列
-python3 scripts/build_asset_queue.py  # 生成 19 张缺失配图任务队列
+python3 scripts/build_asset_queue.py  # 生成 19 张缺失配图任务队列（queue_version 1.2.0，含视觉方向与 QC）
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
 python3 scripts/prepare_p7_review_packs.py  # 生成 A/B 双人盲标包、内部答案键与视觉审阅任务
@@ -47,7 +48,12 @@ python3 -m unittest discover -s tests -v
 
 - `AGENTS.md`：AI/自动化协作约定
 - `docs/ASSET_PRODUCTION_SPEC.md`：配图制作与质量验收规范
-- `docs/IMAGE_CREATION_GUIDE.md`：人物与服装视觉表现指南
+- `docs/IMAGE_CREATION_GUIDE.md`：成人同人本张力、材质与服装视觉表现
+- `docs/DOUJINSHI_EDITORIAL_VISUAL_SYSTEM.md`：概念、构图、版式、画面模式与最低 QC
+- `docs/P9_VISUAL_SYSTEM_RELEASE.md`：P9 视觉系统升级内容、验证结果与未完成事项
+- `research/DOUJINSHI_VISUAL_RESEARCH.md`：同人本封面与动态服装的外部研究及方法转化
+- `research/visual_direction_profiles.yaml`：七种视觉模式定义
+- `research/asset_direction_overrides.yaml`：逐词条视觉方向配置
 - `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md`：人物动态、重心与布料运动规范
 - `docs/PROJECT_STATUS.md`：当前项目进度与后续工作
 - `docs/P0_FIXES.md`：Stage03 P0 修复记录与验证结果

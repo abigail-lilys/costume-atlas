@@ -6,8 +6,12 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist" / "asset_production_queue.json"
+PROFILE_PATH = ROOT / "research" / "visual_direction_profiles.yaml"
+OVERRIDE_PATH = ROOT / "research" / "asset_direction_overrides.yaml"
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_index import parse_frontmatter
 
@@ -25,9 +29,106 @@ def first_section_body(body: str, heading_pattern: str) -> str:
     return re.sub(r"\s+", " ", match.group(1)).strip() if match else ""
 
 
+def load_visual_direction() -> tuple[dict, dict]:
+    """Load editorial visual profiles and manually curated per-entry overrides."""
+    profiles_doc = yaml.safe_load(PROFILE_PATH.read_text(encoding="utf-8")) or {}
+    overrides_doc = yaml.safe_load(OVERRIDE_PATH.read_text(encoding="utf-8")) or {}
+    profiles = profiles_doc.get("profiles", {})
+    overrides = overrides_doc.get("entries", {})
+    if not profiles or not overrides:
+        raise ValueError("视觉方向配置缺少 profiles 或 entries。")
+    for entry_id, direction in overrides.items():
+        profile_id = direction.get("profile")
+        if profile_id not in profiles:
+            raise ValueError(f"{entry_id} 引用了未知视觉模式：{profile_id}")
+        required = ("concept", "action", "phase", "camera", "anchors", "tension", "palette", "motif")
+        missing = [key for key in required if not direction.get(key)]
+        if missing:
+            raise ValueError(f"{entry_id} 缺少视觉方向字段：{', '.join(missing)}")
+    return profiles, overrides
+
+
+def build_art_direction(entry_id: str, exposure_level: int, profiles: dict, overrides: dict) -> dict:
+    """Compile a structured, editable prompt blueprint. It is not an image or QC result."""
+    if entry_id not in overrides:
+        raise ValueError(f"缺少 {entry_id} 的人工视觉方向配置。")
+    direction = overrides[entry_id]
+    profile_id = direction["profile"]
+    profile = profiles[profile_id]
+    anchors = direction["anchors"]
+    if not 3 <= len(anchors) <= 5:
+        raise ValueError(f"{entry_id} 的 anchors 必须有 3–5 项，当前为 {len(anchors)}。")
+
+    coverage = (
+        "严格忠实词条的 exposure_level 与实际服装覆盖结构；高暴露词条不得被擅自增加遮挡或不透明内层，"
+        "低暴露词条也不得擅自增加开口或减少覆盖。"
+    )
+    prompt_parts = [
+        "原创日系二次元成人同人本时装图鉴插画，角色明确为成年虚构人物；成熟的成人主题时装编辑表达，"
+        "具有鲜明角色气质、服装结构和身体—服装张力，不描绘露骨性行为。",
+        f"视觉概念：{direction['concept']}",
+        f"动作与阶段：{direction['action']}（{direction['phase']}）。",
+        f"镜头：{direction['camera']}",
+        f"画面模式：{profile['label']}。构图要求：{profile['composition']} 镜头要求：{profile['camera']}",
+        f"必须准确可见的服装锚点：{'、'.join(anchors)}。",
+        f"身体与服装关系：{direction['tension']}",
+        f"次级运动：{direction.get('secondary_motion', '仅出现由主动作引起的轻微余势。')}",
+        f"材质与光影：{profile['light']} 配色：{direction['palette']}",
+        f"编辑设计：{profile['graphic_language']} 视觉母题：{direction['motif']}",
+        f"视觉层级：{' → '.join(profile['hierarchy'])}。",
+        coverage,
+        "真实标题、编号与成人向标识在后期排版添加，插画层不要生成伪文字；预留不遮挡服装结构的边角位置。",
+        "保证人体比例、关节、手足、服装接缝和连接件可信；主焦点清楚，背景低干扰，禁止结构与标签矛盾。",
+    ]
+    if exposure_level >= 4:
+        prompt_parts.append(
+            "该词条本身属于高暴露设计，按原始剪裁与暴露等级准确呈现；重点仍是可读的服装结构、真实锚点、"
+            "边缘受力与材质表现，不要凭空添加或删除服装部件。"
+        )
+    else:
+        prompt_parts.append("按词条原有覆盖程度呈现，不因成人主题自动提高暴露度。")
+
+    negative_prompt = [
+        "未成年、儿童化或年龄模糊角色",
+        "露骨性行为或生殖器描绘",
+        "擅自改变词条覆盖程度、开口、系带或闭合结构",
+        "服装锚点缺失、错误连接、漂浮扣件或不连续带路",
+        "无支撑的飞扬布料、随机褶皱、与动作相反的布料惯性",
+        "错误人体比例、反关节、重复肢体、畸形手指或脚部",
+        "图案和高光不服从布料曲面、纹理像平面贴纸",
+        "无意义速度线、无因果强风、杂乱背景、伪文字、水印",
+    ]
+    return {
+        "profile_id": profile_id,
+        "profile_label": profile["label"],
+        "concept": direction["concept"],
+        "action": direction["action"],
+        "action_phase": direction["phase"],
+        "camera_direction": direction["camera"],
+        "composition": profile["composition"],
+        "camera_guidance": profile["camera"],
+        "visual_hierarchy": profile["hierarchy"],
+        "must_show_anchors": anchors,
+        "body_garment_tension": direction["tension"],
+        "secondary_motion": direction.get("secondary_motion", "仅保留由主动作引起的自然余势。"),
+        "lighting": profile["light"],
+        "palette": direction["palette"],
+        "graphic_language": profile["graphic_language"],
+        "visual_motif": direction["motif"],
+        "profile_prompt_cues": profile["prompt_cues"],
+        "positive_prompt_blueprint": "\n".join(prompt_parts),
+        "negative_prompt_blueprint": negative_prompt,
+        "distribution_mark_guidance": "若用于实际 R18 封面/目录/宣传页，按发布活动与平台规范在清楚可辨处标明成人向等级；内部图鉴资产由站点级成人提示承担，不让标识覆盖服装结构。",
+        "typography_production_note": "标题、R18/成人向标记、版权和编号由排版阶段后置添加；不要让图像模型生成文字。",
+        "reference_policy": "只分析公开参考中的构图机制；不得复制角色、签名画风、标题字样或整页版式。",
+        "status": "brief_only_not_generated_or_reviewed",
+    }
+
+
 def main() -> int:
     tasks = []
     all_entries = []
+    profiles, overrides = load_visual_direction()
     for md in sorted((ROOT / "data").rglob("*.md")):
         raw = md.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(raw)
@@ -101,6 +202,8 @@ def main() -> int:
                 "忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。"
             )
 
+        art_direction = build_art_direction(meta["id"], exposure_n, profiles, overrides)
+
         tasks.append({
             "task_id": f"IMG-{meta['id']}",
             "entry_id": meta["id"],
@@ -128,12 +231,41 @@ def main() -> int:
                 "instruction": instruction,
                 "coverage_constraints": coverage_constraints,
                 "tension_checklist": [
-                    "细带/开叉边缘是否有陷入感",
-                    "布料少的部位是否有被撑开的紧张感",
-                    "高光是否顺着最鼓弧线",
-                    "网袜/纹理是否随曲面变形",
-                    "第一眼是否先看到衣服咬住身体",
+                    "锚定点、连接点与受力方向是否能从画面追溯",
+                    "是否按本词条的实际材质表现拉伸、压缩、悬垂或连续包覆",
+                    "皮肤压痕、布面绷紧或支撑痕迹是否适度且符合服装结构",
+                    "图案、纹理与高光是否随曲面和褶皱变化",
+                    "第一眼是否有明确主焦点，第二眼能否读懂服装结构",
                 ],
+                "art_direction": art_direction,
+                "visual_qc_rubric": {
+                    "scale_per_dimension": "0-4",
+                    "maximum_score": 28,
+                    "minimum_total_score": 22,
+                    "minimum_dimension_scores": {
+                        "garment_structure_fidelity": 3,
+                        "body_garment_tension": 3,
+                    },
+                    "dimensions": [
+                        {"id": "thumbnail_read", "label": "缩略图识别与主焦点"},
+                        {"id": "concept_emotion_moment", "label": "概念、情绪与瞬间"},
+                        {"id": "camera_composition_negative_space", "label": "镜头、构图与负形"},
+                        {"id": "garment_structure_fidelity", "label": "剪影与词条结构忠实度"},
+                        {"id": "body_garment_tension", "label": "身体—服装锚定与张力"},
+                        {"id": "motion_material_physics", "label": "动作因果、布料物理与材质"},
+                        {"id": "lighting_color_editorial_finish", "label": "光影、色彩与编辑完成度"},
+                    ],
+                    "hard_failures": [
+                        "角色成年性不明确",
+                        "关键服装结构与词条矛盾",
+                        "人体、手足或关节严重错误",
+                        "服装连接或受力关系不成立",
+                        "关键识别结构丢失且无补充视图",
+                        "可见水印或伪文字污染",
+                        "创作者/生成来源、日期或许可信息缺失",
+                    ],
+                    "policy": "内部编辑 QC 提案，需由人工填写；生成 brief 不代表图片通过审核。",
+                },
             },
             "acceptance_checks": [
                 "服装主轮廓清晰且与词条一致",
@@ -159,14 +291,14 @@ def main() -> int:
     total = len(all_entries)
     available = sum(1 for _, exists in all_entries if exists)
     payload = {
-        "queue_version": "1.1.0",
+        "queue_version": "1.2.0",
         "total_entries": total,
         "images_available": available,
         "images_missing": len(tasks),
         "coverage_percent": round(available / total * 100, 1) if total else 0,
         "policy": (
             "仅统计真实存在且由词条引用的文件；任务项、提示词、预览和占位图不计为完成。"
-            "brief 保留词条原文结构描述与可执行的张力检查，不再自动降敏改写 anatomy。"
+            "brief 保留词条原文结构描述；1.2.0 增加按词条定制的编辑视觉方向、结构化 prompt blueprint 与 7 项人工 QC。"
         ),
         "tasks": tasks,
     }

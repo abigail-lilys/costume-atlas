@@ -2,12 +2,14 @@
 
 ### 配图最低标准（一句话）
 
-如果去掉衣服后，身体上还留有被勒过、被撑过、被切割过的痕迹感，这张图才算合格。详细标准见：
+如果去掉衣服后，身体上还留有被勒过、被撑过、被切割过的痕迹感，这张图才算合格。不同材质可用包覆、支撑、拉伸、压缩、垂坠或表面张力作为相应证据；不要机械地给所有衣物添加勒痕。详细标准见：
 
 - `docs/ASSET_PRODUCTION_SPEC.md`（格式、命名、硬性质量）
-- `docs/IMAGE_CREATION_GUIDE.md`（同人本张力、材质、咬合关系）
+- `docs/IMAGE_CREATION_GUIDE.md`（成人同人本张力、材质、咬合关系）
+- `docs/DOUJINSHI_EDITORIAL_VISUAL_SYSTEM.md`（概念、构图、编辑式视觉层级与 7 项 QC）
+- `research/DOUJINSHI_VISUAL_RESEARCH.md`（外部学习来源与方法转化）
 
-缺失配图任务由 `python3 scripts/build_asset_queue.py` 生成，输出 `dist/asset_production_queue.json`（`queue_version` **1.1.0**）：保留词条原文结构描述，按 `exposure_level` 分级约束，并附带 `tension_checklist`；不再做强制降敏改写。
+缺失配图任务由 `python3 scripts/build_asset_queue.py` 生成，输出 `dist/asset_production_queue.json`（`queue_version` **1.2.0**）：保留词条原文结构描述，按词条提供不同的视觉模式、动作、镜头、锚点、材质与版式方向，输出结构化 prompt blueprint 和 7 项人工 QC；按 `exposure_level` 忠实处理服装覆盖，不做强制降敏改写。
 
 ### 最短命令路径
 
@@ -34,7 +36,9 @@ python3 scripts/audit_images.py
 | `README.md` | 项目总览与快速开始 |
 | `docs/PROJECT_STATUS.md` | 当前规模与下一步 |
 | `docs/ASSET_PRODUCTION_SPEC.md` | 配图硬性规范 |
-| `docs/IMAGE_CREATION_GUIDE.md` | 材质、剪裁与视觉表现 |
+| `docs/IMAGE_CREATION_GUIDE.md` | 成人同人本张力、材质、剪裁与视觉表现 |
+| `docs/DOUJINSHI_EDITORIAL_VISUAL_SYSTEM.md` | 概念、构图、版式和最低视觉 QC |
+| `research/DOUJINSHI_VISUAL_RESEARCH.md` | 同人本封面、动态服装与参考分析 |
 | `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md` | 人物动态、重心与布料运动 |
 | `schemas/entry.schema.json` | 词条字段规范 |
 | `schemas/tags.yaml` | 标签、结构维度与治理 |
@@ -87,8 +91,10 @@ python3 scripts/audit_images.py
 1. 阅读对应词条 Frontmatter，确认 `id`、`category`、剪裁标签、材质标签和配件标签。
 2. 阅读：
    - `docs/ASSET_PRODUCTION_SPEC.md`（格式、命名、硬性质量）
-   - `docs/IMAGE_CREATION_GUIDE.md`（材质、剪裁、视觉表现）
-   - `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md`（动态姿势的动作链、重心、布料惯性与褶皱）
+   - `docs/IMAGE_CREATION_GUIDE.md`（成人同人本张力、材质、剪裁）
+   - `docs/DOUJINSHI_EDITORIAL_VISUAL_SYSTEM.md`（概念、镜头、版式和人工 QC）
+   - `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md`（动作链、重心、布料惯性与褶皱）
+   - `research/asset_direction_overrides.yaml`（词条级视觉方向）
 3. 出图后自检：动作因果、支撑与重心、布料受力、材质高光、关键结构、全身完整和背景干扰。
 4. 导出为 WebP，文件名严格使用词条 ID，放入 `images/<category-dir>/`。
 5. 运行图像与索引相关脚本（见 3.3）。
@@ -98,7 +104,7 @@ python3 scripts/audit_images.py
 python3 scripts/build_asset_queue.py
 ```
 
-确认 `dist/asset_production_queue.json` 的 `queue_version` 为 `1.1.0`，且 brief 含 `tension_checklist`。
+确认 `dist/asset_production_queue.json` 的 `queue_version` 为 `1.2.0`，且每个任务有 `art_direction`（包含正/负向 prompt blueprint）、`visual_qc_rubric` 与 `tension_checklist`。
 
 ### 3.3 完整验证命令
 
@@ -124,7 +130,7 @@ python3 -m unittest discover -s tests -v
 - `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.5.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议
 - `dist/asset_manifest.json`：配图覆盖率与文件状态清单
 - `dist/evidence_review_queue.json`：待审核知识项（若已生成）
-- `dist/asset_production_queue.json`：缺失配图任务队列（若已生成；`queue_version` 1.1.0，含分级约束与张力检查项）
+- `dist/asset_production_queue.json`：缺失配图任务队列（若已生成；`queue_version` 1.2.0，含词条级视觉方向、prompt blueprint、分级覆盖约束与 7 项 QC）
 
 校验失败时不得覆盖既有 `web/data.js` 或 `dist/atlas_ai.json`。
 
@@ -161,8 +167,10 @@ python3 -m unittest discover -s tests -v
 - 不要把 `editorial_hypothesis` / `needs_review` 标成 `verified`。
 - 不要提交非 WebP、或文件名与词条 ID 不一致的图片。
 - 不要为了主题跨界修改既有词条 ID 或 `category` 前缀。
-- 正文「视觉与绘制要点」优先描述身体与布料的咬合关系、材质高光与结构张力，避免空泛的 sexy / beautiful 类表述。
-- 动态姿势必须交代动作动词、动作阶段、支撑脚与重心；布料褶皱必须能追溯到固定点、受力方向或重力，不得用无来源的飞扬特效替代人体与服装动力学。
+- 正文「视觉与绘制要点」优先描述身体与布料的咬合关系、材质响应与结构张力；每张图另需明确概念、动作/状态、镜头与第一眼主焦点，避免空泛的 sexy / beautiful 类表述。
+- 动态姿势必须交代动作动词、动作阶段、支撑脚与重心；布料褶皱必须能追溯到固定点、材料属性、受力方向或重力，不得用无来源的飞扬特效替代人体与服装动力学。
+- 不要把低机位、3/4 侧面、全身三视图和统一色卡固定为所有资产的模板；按概念选择视觉模式，允许有理由的局部裁切、特写和非对称排版。
+- 成人主题服装图像必须使用明确成年角色，按词条 `exposure_level` 忠实呈现覆盖结构，不擅自增加遮挡或开口；不描绘露骨性行为。
 - 新增关系边必须带 `rationale`，并如实填写证据状态；无外部证据时保持 `needs_review` 与 `evidence_gap`。
 - 变更 schema、标签字典或关系图后，必须跑通 `validate.py` 与 `build_index.py` 再视为完成。
 
@@ -182,6 +190,7 @@ python3 -m unittest discover -s tests -v
 - 文件存在于正确路径，文件名 = 词条 ID，格式为 WebP
 - 通过 `docs/ASSET_PRODUCTION_SPEC.md` 硬性门槛
 - 通过 `docs/IMAGE_CREATION_GUIDE.md` 的张力与咬合检查
+- 通过 `docs/DOUJINSHI_EDITORIAL_VISUAL_SYSTEM.md` 的 7 项 QC：总分 ≥22/28，结构忠实度与身体—服装张力均 ≥3/4，且无硬性失败项
 - `python3 scripts/audit_images.py` 与 `python3 scripts/build_asset_manifest.py` 通过
 
-仅有词条、提示词或临时预览，不计入配图完成。
+仅有词条、提示词、视觉 brief、草图或临时预览，不计入配图完成。
