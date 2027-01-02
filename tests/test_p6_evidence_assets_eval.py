@@ -74,14 +74,25 @@ class P6AssetQueueTests(unittest.TestCase):
             self.assertLessEqual(len(task["brief"]["must_show_features"]), 5)
             self.assertGreaterEqual(len(task["brief"]["tag_inventory"]), len(task["brief"]["must_show_features"]))
             self.assertTrue(task["acceptance_checks"])
-            self.assertIn("不描绘裸体或露点", task["brief"]["coverage_constraints"])
-            self.assertNotIn("全裸", task["brief"]["anatomy_notes"])
+            # 成年底线仍在；
+            constraints = " ".join(task["brief"]["coverage_constraints"])
+            self.assertIn("成年", constraints)
+            self.assertIn("tension_checklist", task["brief"])
+            self.assertGreaterEqual(len(task["brief"]["tension_checklist"]), 3)
             self.assertIsNone(task["provenance"]["creator_or_model"])
 
     def test_existing_image_assets_are_not_in_the_production_queue(self):
         existing_ids = {"ANI-01", "ANI-03", "UNI-01"}
         queued_ids = {task["entry_id"] for task in self.queue["tasks"]}
         self.assertFalse(existing_ids & queued_ids)
+
+    def test_brief_preserves_entry_anatomy_without_forced_desensitization(self):
+        """词条原文里的结构描述不应被脚本强制改成‘不透明内层’式说明书。"""
+        for task in self.queue["tasks"]:
+            notes = task["brief"].get("anatomy_notes") or ""
+            # 允许高暴露结构描述出现在 brief；禁止再出现旧的强制降敏占位句
+            self.assertNotIn("不透明贴身内层与装饰细带", notes)
+            self.assertNotIn("关键部位由不透明几何贴片与内层服装完整覆盖", notes)
 
 
 class P6RetrievalEvaluationTests(unittest.TestCase):
