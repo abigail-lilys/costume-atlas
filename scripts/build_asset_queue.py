@@ -126,7 +126,7 @@ def build_art_direction(entry_id: str, exposure_level: int, profiles: dict, over
     )
     prompt_parts = [
         "原创日系二次元成人同人本时装图鉴插画，角色明确为成年虚构人物；成熟的成人主题时装编辑表达，"
-        "具有鲜明角色气质、服装结构和身体—服装张力，不描绘露骨性行为。",
+        "具有鲜明角色气质、服装结构和身体—服装张力。",
         f"视觉概念：{direction['concept']}",
         f"动作与阶段：{direction['action']}（{direction['phase']}）。",
         f"镜头：{direction['camera']}",
@@ -151,7 +151,6 @@ def build_art_direction(entry_id: str, exposure_level: int, profiles: dict, over
 
     negative_prompt = [
         "未成年、儿童化或年龄模糊角色",
-        "露骨性行为或生殖器描绘",
         "擅自改变词条覆盖程度、开口、系带或闭合结构",
         "服装锚点缺失、错误连接、漂浮扣件或不连续带路",
         "无支撑的飞扬布料、随机褶皱、与动作相反的布料惯性",
