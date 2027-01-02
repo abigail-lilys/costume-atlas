@@ -47,6 +47,8 @@ python3 -m unittest discover -s tests -v
 
 - `AGENTS.md`：AI/自动化协作约定
 - `docs/ASSET_PRODUCTION_SPEC.md`：配图制作与质量验收规范
+- `docs/IMAGE_CREATION_GUIDE.md`：人物与服装视觉表现指南
+- `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md`：人物动态、重心与布料运动规范
 - `docs/PROJECT_STATUS.md`：当前项目进度与后续工作
 - `docs/P0_FIXES.md`：Stage03 P0 修复记录与验证结果
 - `schemas/entry.schema.json`：词条字段规范
@@ -66,6 +68,7 @@ python3 -m unittest discover -s tests -v
 - `research/terminology_sources.json`：结构化候选来源登记册
 - `research/terminology_candidate_assessments.json`：候选概念与待回答的审核问题
 - `research/visual_review_tasks.json`：22 条词目的视觉审阅任务和图像哈希
+- `research/asset_pilots/UNI-06-dynamic-motion-brief.md`：旗袍动态视觉样板 brief（未生成资产）
 - `eval/p7/`：双人盲标任务包；`private/answer_key.json` 仅供维护者
 
 ## 约束

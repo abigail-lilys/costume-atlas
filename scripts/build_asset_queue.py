@@ -88,8 +88,8 @@ def main() -> int:
                 "tag_inventory": tag_inventory,
                 "anatomy_notes": anatomy,
                 "visual_notes": visual,
-                "instruction": "以明确成年角色、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
-                "coverage_constraints": ["关键身体部位服装覆盖视要求而定，要紧扣主题，不要擅自修改"]
+                "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+                "coverage_constraints": ["关键身体部位保持不透明服装覆盖", "不描绘裸体或露点", "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"]
             },
             "acceptance_checks": [
                 "服装主轮廓清晰且与词条一致",

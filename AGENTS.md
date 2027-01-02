@@ -42,7 +42,8 @@ python3 scripts/audit_images.py
 | `README.md` | 项目总览与快速开始 |
 | `docs/PROJECT_STATUS.md` | 当前规模与下一步 |
 | `docs/ASSET_PRODUCTION_SPEC.md` | 配图硬性规范 |
-| `docs/IMAGE_CREATION_GUIDE.md` | 同人本张力出图技巧 |
+| `docs/IMAGE_CREATION_GUIDE.md` | 材质、剪裁与视觉表现 |
+| `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md` | 人物动态、重心与布料运动 |
 | `schemas/entry.schema.json` | 词条字段规范 |
 | `schemas/tags.yaml` | 标签、结构维度与治理 |
 | `schemas/facets.yaml` | 三维分类注册表 |
@@ -83,18 +84,19 @@ python3 scripts/audit_images.py
 ### 3.1 新增或修改词条
 
 1. 阅读 `schemas/tags.yaml` 与 `schemas/facets.yaml`，确认所有结构标签和三维分类 ID 均已注册。
-2. 按现有 Markdown Frontmatter 格式更新 `data/**/*.md`。不要因主题跨界而修改既有 ID 或目录；`category` 仍须与 ID 前缀一致。
+2. 按现有 Markdown Frontmatter 格式更新 `data/**/*.md`。不要因主题跨界而修改既有 ID 或 `category`；`category` 仍须与 ID 前缀一致。
 3. 若需要新标签或 facet，先更新对应注册表，并同步更新/检查 JSON Schema（字段命名空间或类型有变化时）。
 4. 正文「服装解构」与「视觉与绘制要点」优先写清结构如何作用于身体，避免空泛形容词。配图相关表达参考 `docs/IMAGE_CREATION_GUIDE.md`。
 5. 安装依赖并执行验证（见 3.3）。
 
 ### 3.2 制作或更新配图
 
-1. 阅读对应词条 Frontmatter 与正文解构，提取 3–5 个必须被看见的结构特征。
+1. 阅读对应词条 Frontmatter，确认 `id`、`category`、剪裁标签、材质标签和配件标签。
 2. 阅读：
-   - `docs/ASSET_PRODUCTION_SPEC.md`（格式、命名、硬性质量门槛）
-   - `docs/IMAGE_CREATION_GUIDE.md`（张力、咬合、材质、光影）
-3. 出图后自检：勒痕/陷入、撑开感、材质高光、重心、全身完整、背景干净。
+   - `docs/ASSET_PRODUCTION_SPEC.md`（格式、命名、硬性质量）
+   - `docs/IMAGE_CREATION_GUIDE.md`（材质、剪裁、视觉表现）
+   - `docs/DYNAMIC_FIGURE_AND_CLOTH_MOTION.md`（动态姿势的动作链、重心、布料惯性与褶皱）
+3. 出图后自检：动作因果、支撑与重心、布料受力、材质高光、关键结构、全身完整和背景干扰。
 4. 导出为 WebP，文件名严格使用词条 ID，放入 `images/<category-dir>/`。
 5. 运行图像与索引相关脚本（见 3.3）。
 
@@ -131,7 +133,7 @@ python3 -m unittest discover -s tests -v
 ## 4. Machine-Readable Rules
 
 - `exposure_level` 范围为 1（保守/全包）至 5（极简/大面积镂空）。
-- `rating` 范围为 1\~5。
+- `rating` 范围为 1~5。
 - `danbooru_tags` 仅存放小写下划线英文标签，不含权重语法或空格。
 - 所有数组去重；同一标签不得在同一字段重复出现。
 - 未注册的 `tags_*` 或三维 facet ID 必须阻止索引构建。
@@ -160,6 +162,7 @@ python3 -m unittest discover -s tests -v
 - 不要提交非 WebP、或文件名与词条 ID 不一致的图片。
 - 不要为了主题跨界修改既有词条 ID 或 `category` 前缀。
 - 正文「视觉与绘制要点」优先描述身体与布料的咬合关系、材质高光与结构张力，避免空泛的 sexy / beautiful 类表述。
+- 动态姿势必须交代动作动词、动作阶段、支撑脚与重心；布料褶皱必须能追溯到固定点、受力方向或重力，不得用无来源的飞扬特效替代人体与服装动力学。
 - 新增关系边必须带 `rationale`，并如实填写证据状态；无外部证据时保持 `needs_review` 与 `evidence_gap`。
 - 变更 schema、标签字典或关系图后，必须跑通 `validate.py` 与 `build_index.py` 再视为完成。
 
