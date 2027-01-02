@@ -1,14 +1,13 @@
 # AGENTS.md — Costume Atlas 协作协议
 
-## 0. 5 分钟上手（人类合作者先看这里）
+### 配图最低标准（一句话）
 
-### 你最常做的 3 件事
+如果去掉衣服后，身体上还留有被勒过、被撑过、被切割过的痕迹感，这张图才算合格。详细标准见：
 
-| 你想做的事 | 先读这些 | 然后做什么 |
-|-----------|----------|-----------|
-| 新增 / 修改词条 | `schemas/entry.schema.json`、`schemas/tags.yaml`、`schemas/facets.yaml`、任意一个现有 `data/**/*.md` | 复制现有词条 → 改 Frontmatter → 写正文 → 跑校验 |
-| 制作 / 验收配图 | `docs/ASSET_PRODUCTION_SPEC.md`、`docs/IMAGE_CREATION_GUIDE.md` | 按词条结构出图 → 自检张力与咬合 → 导出 WebP → 按 ID 命名放入 `images/` |
-| 查询 / 调试检索 | `README.md` 快速开始 | 跑 `scripts/query_atlas.py` 与 `scripts/validate.py` |
+- `docs/ASSET_PRODUCTION_SPEC.md`（格式、命名、硬性质量）
+- `docs/IMAGE_CREATION_GUIDE.md`（同人本张力、材质、咬合关系）
+
+缺失配图任务由 `python3 scripts/build_asset_queue.py` 生成，输出 `dist/asset_production_queue.json`（`queue_version` **1.1.0**）：保留词条原文结构描述，按 `exposure_level` 分级约束，并附带 `tension_checklist`；不再做强制降敏改写。
 
 ### 最短命令路径
 
@@ -99,6 +98,13 @@ python3 scripts/audit_images.py
 3. 出图后自检：动作因果、支撑与重心、布料受力、材质高光、关键结构、全身完整和背景干扰。
 4. 导出为 WebP，文件名严格使用词条 ID，放入 `images/<category-dir>/`。
 5. 运行图像与索引相关脚本（见 3.3）。
+6. 需要刷新待补图任务列表时运行：
+
+```bash
+python3 scripts/build_asset_queue.py
+```
+
+确认 `dist/asset_production_queue.json` 的 `queue_version` 为 `1.1.0`，且 brief 含 `tension_checklist`。
 
 ### 3.3 完整验证命令
 
@@ -124,7 +130,7 @@ python3 -m unittest discover -s tests -v
 - `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.4.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议
 - `dist/asset_manifest.json`：配图覆盖率与文件状态清单
 - `dist/evidence_review_queue.json`：待审核知识项（若已生成）
-- `dist/asset_production_queue.json`：缺失配图任务（若已生成）
+- `dist/asset_production_queue.json`：缺失配图任务队列（若已生成；`queue_version` 1.1.0，含分级约束与张力检查项）
 
 校验失败时不得覆盖既有 `web/data.js` 或 `dist/atlas_ai.json`。
 
