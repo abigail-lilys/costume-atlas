@@ -66,7 +66,7 @@
     height: 140px; background: linear-gradient(135deg, #202636, #141822);
     display: flex; align-items: center; justify-content: center; position: relative; color: var(--muted); font-size: 12px; overflow: hidden;
   }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; }
   .badge-id {
     position: absolute; top: 8px; left: 8px; background: rgba(15,17,21,.78); border: 1px solid var(--border);
     padding: 2px 7px; border-radius: 5px; font-size: 11px; font-family: ui-monospace, monospace; color: var(--accent);
@@ -84,6 +84,69 @@
   .pill.cut { color: var(--tag-cut); }
   .pill.mat { color: var(--tag-mat); }
   .pill.acc { color: var(--tag-acc); }
+  .entry-lineage {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 14px 0;
+    background: rgba(124,156,255,.045);
+  }
+  .entry-lineage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .entry-lineage-title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .entry-lineage-status {
+    font-size: 10px;
+    color: var(--tag-acc);
+    border: 1px solid rgba(255,209,102,.35);
+    border-radius: 5px;
+    padding: 3px 6px;
+  }
+  .entry-lineage-group { margin-top: 10px; }
+  .entry-lineage-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .entry-lineage-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .entry-lineage-link:hover { border-color: var(--accent); }
+  .entry-lineage-link strong { color: var(--accent); }
+  .entry-lineage-link small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .entry-lineage-arrow {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 7px 0;
+  }
+  .entry-lineage-detail {
+    font-size: 12px;
+    color: #cbd4e6;
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+  .entry-lineage-detail strong { color: var(--text); }
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,.68); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
   }
@@ -213,6 +276,7 @@
     const FACET_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.facet_definitions) || {};
     const TAG_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.tag_definitions) || {};
     const SEMANTIC_REGISTRY = (window.ATLAS_DATA && window.ATLAS_DATA.semantic_registry) || {};
+    const ENTRY_RELATIONS = (window.ATLAS_DATA && window.ATLAS_DATA.entry_relations) || {};
 
     function normalizeSemanticTerm(value) {
       return String(value || "").normalize("NFKC").toLowerCase().replace(/[_-]/g, " ").replace(/\s+/g, " ").trim();
@@ -416,6 +480,93 @@
       });
     }
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderEntryRelations(entry) {
+      const relations = Array.isArray(ENTRY_RELATIONS.relations)
+        ? ENTRY_RELATIONS.relations
+        : [];
+      const types = ENTRY_RELATIONS.relation_types || {};
+
+      // rejected 关系保留在数据中供审计，但不作为活跃导航展示。
+      const active = relations.filter(edge =>
+        edge.review_status !== "rejected" &&
+        edge.type === "variant_of"
+      );
+
+      const parents = active.filter(edge => edge.source_entry === entry.id);
+      const children = active.filter(edge => edge.target_entry === entry.id);
+
+      if (!parents.length && !children.length) return "";
+
+      const statusLabel = status => {
+        if (status === "needs_review") return "待审核 · 编辑假设";
+        if (status === "verified") return "已审核";
+        return status || "状态未知";
+      };
+
+      const renderLink = (id, label) => {
+        const target = DATA.find(item => item.id === id);
+        if (!target) return "";
+        return `
+          <button type="button" class="entry-lineage-link"
+            data-entry-id="${escapeHtml(target.id)}">
+            <strong>${escapeHtml(target.id)}</strong>
+            · ${escapeHtml(target.name_zh || "未命名词条")}
+            <small>${escapeHtml(target.name_ja || "")} · ${escapeHtml(target.name_en || "")}</small>
+          </button>
+        `;
+      };
+
+      const renderGroup = (label, edges, endpoint) => {
+        if (!edges.length) return "";
+        return `
+          <div class="entry-lineage-group">
+            <div class="entry-lineage-label">${label}</div>
+            ${edges.map(edge => {
+              const targetId = edge[endpoint];
+              const type = types[edge.type] || {};
+              const rationale = escapeHtml(edge.rationale || "暂无设计说明");
+              const anchors = (edge.retained_anchors || [])
+                .map(escapeHtml).join("、");
+              const transformations = (edge.transformations || [])
+                .map(escapeHtml).join("；");
+
+              return `
+                ${renderLink(targetId, label)}
+                <div class="entry-lineage-detail">
+                  <div>关系：${escapeHtml(type.zh || edge.type)}</div>
+                  <div>状态：${escapeHtml(statusLabel(edge.review_status))}</div>
+                  <div>设计依据：${rationale}</div>
+                  ${anchors ? `<div><strong>保留锚点：</strong>${anchors}</div>` : ""}
+                  ${transformations ? `<div><strong>结构变化：</strong>${transformations}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      };
+
+      return `
+        <section class="entry-lineage">
+          <div class="entry-lineage-head">
+            <div class="entry-lineage-title">设计谱系 · P8</div>
+            <span class="entry-lineage-status">关系独立于语义网络</span>
+          </div>
+          ${renderGroup("设计原型", parents, "target_entry")}
+          ${parents.length && children.length
+            ? '<div class="entry-lineage-arrow">设计谱系延伸</div>'
+            : ""}
+          ${renderGroup("衍生变体", children, "source_entry")}
+        </section>
+      `;
+    }
+
     function openModal(e) {
       const modal = document.getElementById("modal");
       const danbooruStr = (e.danbooru_tags || []).join(", ");
@@ -439,6 +590,7 @@
           ["闭合与固定", e.tags_closure || []],
           ["连接与五金", e.tags_connection || []]
         ].map(([label, values]) => `${label}：${values.map(id => `${facetLabel(label === "轮廓与穿着构型" ? "tags_silhouette" : label === "开口与镂空" ? "tags_opening" : label === "闭合与固定" ? "tags_closure" : "tags_connection", id)} (${id})`).join("、") || "未标注"}`).join("\n")}</pre>
+        ${renderEntryRelations(e)}
         <div class="group-title">语义关联网络（P3）</div>
         <pre>${(() => {
           const own = new Set(e.semantic_node_ids || []);
@@ -464,6 +616,13 @@
         <div class="group-title">解构笔记</div>
         <pre>${(e.body_markdown || "无").replace(/</g,"&lt;")}</pre>
       `;
+      modal.querySelectorAll(".entry-lineage-link").forEach(button => {
+        button.addEventListener("click", event => {
+          event.stopPropagation();
+          const target = DATA.find(item => item.id === button.dataset.entryId);
+          if (target) openModal(target);
+        });
+      });
       modal.querySelector("#copyTagsBtn").onclick = () => navigator.clipboard.writeText(danbooruStr);
       modal.querySelector("#copyJsonBtn").onclick = () => navigator.clipboard.writeText(jsonStr);
       document.getElementById("modalBg").classList.add("open");

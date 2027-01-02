@@ -56,10 +56,11 @@ python3 scripts/audit_images.py
 2. **字段与类型约束**：`schemas/entry.schema.json`，采用 JSON Schema Draft 2020-12。
 3. **三维分类词汇**：`schemas/facets.yaml`。`garment_forms`、`style_themes`、`wearing_contexts` 只能使用已注册 ID。
 4. **规范结构标签**：`schemas/tags.yaml` 中的 `structure_dimensions`。四个字段为 `tags_silhouette`、`tags_opening`、`tags_closure`、`tags_connection`；`legacy_cut_migrations` 是全部旧 `cut.*` 标签的强制映射表。新查询优先使用这四个字段，`tags_cut` 只为兼容保留。
-5. **语义治理与关系图**：`schemas/tags.yaml` 的 `governance` 管理别名与生命周期；`schemas/relations.yaml` 管理上下位、常见组合、结构相似和冲突提示。每条关系必须包含 `rationale`。
+5. **语义治理与概念关系图**：`schemas/tags.yaml` 的 `governance` 管理别名与生命周期；`schemas/relations.yaml` 管理概念节点之间的上下位、常见组合、结构相似和冲突提示。每条关系必须包含 `rationale`。
 6. **P5 别名证据治理**：`governance.aliases` 每条记录必须声明 `status`、`review_status`、`evidence_basis`、`evidence_records` 与待审核时的 `evidence_gap`。`needs_review` 别名仍可用于兼容检索，但不得称为专业确认术语；`retired` 或 `rejected` 别名不得进入实时解析索引。标记 `verified` / `rejected` 必须有审核人、ISO 日期和来源记录；编辑假设不得标记为 `verified`。
 7. **关系来源账本**：`schemas/relations.yaml` 每条边保留 `rationale`、`evidence_basis`、`review_status`、`evidence_records`、`evidence_gap`。`verified` / `rejected` 必须记录 reviewer、reviewed_at 和 provenance evidence；不能把编辑性理由伪装成外部来源。
 8. **稳定 ID**：`<CATEGORY_CODE>-<2位数字>`，例如 `ANI-01`、`UNI-04`、`SWM-02`。文件名格式为 `<ID>-<slug>.md`。
+9. **词条级设计关系**：`schemas/entry_relations.yaml` 管理具体词条之间的原型/变体关系；端点必须是词条 ID，不得混入 `semantic_registry` 概念节点。
 
 `category`（ANI/UNI/SWM/LIN/FAN/BND/TRD）是为旧 ID、目录结构和历史检索保留的 legacy 分类；新语义检索优先使用三个可多选的 facet 字段：
 
@@ -120,7 +121,7 @@ python3 -m unittest discover -s tests -v
 ### 3.4 构建产物
 
 - `web/data.js`：供 `web/index.html` 本地加载
-- `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.4.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议
+- `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.5.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议
 - `dist/asset_manifest.json`：配图覆盖率与文件状态清单
 - `dist/evidence_review_queue.json`：待审核知识项（若已生成）
 - `dist/asset_production_queue.json`：缺失配图任务队列（若已生成；`queue_version` 1.1.0，含分级约束与张力检查项）

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Costume Atlas · 服装结构图鉴</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161920;
+    --card: #1b1f29;
+    --border: #2a3040;
+    --text: #e6e9f0;
+    --muted: #8b94a7;
+    --accent: #7c9cff;
+    --accent-soft: rgba(124, 156, 255, 0.14);
+    --tag-cut: #ff7a90;
+    --tag-mat: #6ad3ff;
+    --tag-acc: #ffd166;
+    --tag-st: #7ee787;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+    background: var(--bg); color: var(--text); display: grid; grid-template-columns: 290px 1fr; min-height: 100vh;
+  }
+  aside {
+    background: var(--panel); border-right: 1px solid var(--border); padding: 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  h1 { font-size: 16px; margin: 0 0 4px; letter-spacing: .3px; }
+  .sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  input[type="text"], select {
+    width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 10px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--accent); }
+  .group { margin-bottom: 16px; }
+  .group-title { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; padding: 4px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; user-select: none; transition: .15s;
+  }
+  .chip:hover { color: var(--text); border-color: #414b63; }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .mode-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .path-panel { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 8px; }
+  .path-panel label { display:block; color:var(--muted); font-size:11px; margin:2px 0 5px; }
+  .path-result { font-size:11px; color:#cbd4e6; min-height:28px; white-space:pre-wrap; word-break:break-word; }
+  .btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 10px;
+    border-radius: 7px; font-size: 12px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0c1020; font-weight: 600; }
+  main { padding: 20px 24px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+  .stats { font-size: 13px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    cursor: pointer; transition: transform .15s, border-color .15s; display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .thumb {
+    height: 140px; background: linear-gradient(135deg, #202636, #141822);
+    display: flex; align-items: center; justify-content: center; position: relative; color: var(--muted); font-size: 12px; overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .badge-id {
+    position: absolute; top: 8px; left: 8px; background: rgba(15,17,21,.78); border: 1px solid var(--border);
+    padding: 2px 7px; border-radius: 5px; font-size: 11px; font-family: ui-monospace, monospace; color: var(--accent);
+  }
+  .badge-exp {
+    position: absolute; top: 8px; right: 8px; background: rgba(15,17,21,.78); border: 1px solid var(--border);
+    padding: 2px 7px; border-radius: 5px; font-size: 11px; color: var(--tag-acc);
+  }
+  .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .title-zh { font-size: 15px; font-weight: 600; }
+  .title-sub { font-size: 12px; color: var(--muted); }
+  .summary { font-size: 12px; color: #b7bfd1; line-height: 1.45; margin-top: 2px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 8px; }
+  .pill { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+  .pill.cut { color: var(--tag-cut); }
+  .pill.mat { color: var(--tag-mat); }
+  .pill.acc { color: var(--tag-acc); }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,.68); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; width: min(760px, 100%);
+    max-height: 88vh; overflow-y: auto; padding: 22px;
+  }
+  pre {
+    background: #0b0d12; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+    overflow-x: auto; font-size: 12px; line-height: 1.5; color: #cbd4e6; white-space: pre-wrap;
+  }
+  @media (max-width: 820px) {
+    body { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+  <aside>
+    <h1>Costume Atlas</h1>
+    <div class="sub">多维标签图鉴 · 别名与关系图扩展检索</div>
+    <input id="q" type="text" placeholder="搜索 ID / 中日英 / 别名 / Tag..." />
+    <div class="group-title">兼容目录分类（保留旧 ID 分组）</div>
+    <select id="cat">
+      <option value="">全部目录分类 (ALL)</option>
+      <option value="ANI">ANI · 动物拟态与看板娘</option>
+      <option value="UNI">UNI · 制服与职业改编</option>
+      <option value="SWM">SWM · 泳装与极简布料</option>
+      <option value="LIN">LIN · 内衣与贴身衣物</option>
+      <option value="FAN">FAN · 幻想与科幻</option>
+      <option value="BND">BND · 束缚与材质癖好</option>
+      <option value="TRD">TRD · 流行梗与针织变体</option>
+    </select>
+    <div class="mode-row">
+      <button class="btn" id="modeBtn">标签模式: AND</button>
+      <button class="btn" id="resetBtn">重置筛选</button>
+    </div>
+    <div id="facets"></div>
+    <div class="path-panel">
+      <div class="group-title">知识关系路径 (P4)</div>
+      <label for="pathFrom">起点概念 / 节点 ID</label>
+      <input id="pathFrom" type="text" placeholder="例如：比基尼 / form.bikini" />
+      <label for="pathTo">终点概念 / 节点 ID</label>
+      <input id="pathTo" type="text" placeholder="例如：泳装 / context.swimwear" />
+      <button class="btn" id="pathBtn">查找最短关系路径</button>
+      <pre class="path-result" id="pathResult">输入两个概念，查看可解释的关系路径。</pre>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="stats" id="stats">加载中...</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn primary" id="exportBtn">导出筛选结果 JSON</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <!-- 如果已运行 build_index.py，会自动加载本地生成的 data.js -->
+  <script src="./data.js"></script>
+  <script>
+    const FALLBACK = {
+      entries: [
+        {
+          id: "ANI-01", name_zh: "经典兔女郎", name_ja: "バニーガール", name_en: "Classic Bunny Girl",
+          category: "ANI", exposure_level: 3, rating: 5,
+          tags_cut: ["cut.highleg", "cut.strapless", "cut.backless"],
+          tags_material: ["mat.pvc", "mat.satin"],
+          tags_accessory: ["acc.bunny_ears", "acc.bowtie", "acc.wrist_cuffs", "acc.fishnets"],
+          tags_state: ["st.intact"],
+          danbooru_tags: ["playboy_bunny", "bunny_ears", "bowtie", "wrist_cuffs", "fishnet_pantyhose", "highleg"],
+          summary: "高开叉抹胸连体紧身衣搭配标志性兔耳、领结、假袖口与网袜。",
+          image_path: "../images/01-animal/ANI-01.webp",
+          body_markdown: "示范数据：运行 python3 scripts/build_index.py 后自动载入你的全部 data/**/*.md 词条。"
+        },
+        {
+          id: "ANI-02", name_zh: "逆兔女郎", name_ja: "逆バニー", name_en: "Reverse Bunny Suit",
+          category: "ANI", exposure_level: 5, rating: 5,
+          tags_cut: ["cut.highleg", "cut.backless", "cut.strapless", "cut.sideboob"],
+          tags_material: ["mat.pvc", "mat.fishnet"],
+          tags_accessory: ["acc.bunny_ears", "acc.bowtie", "acc.wrist_cuffs", "acc.fishnets"],
+          tags_state: ["st.intact"],
+          danbooru_tags: ["reverse_bunny_suit", "bunny_ears", "bowtie", "wrist_cuffs", "fishnet_pantyhose"],
+          summary: "对经典兔女郎遮挡区做拓扑反转，保留全部符号配饰，制造极强视觉反差。",
+          image_path: "../images/01-animal/ANI-02.webp",
+          body_markdown: "保留符号锚点：兔耳、领结、假袖口、圆球尾、网袜。"
+        },
+        {
+          id: "TRD-01", name_zh: "童贞杀手毛衣", name_ja: "童貞を殺すセーター", name_en: "Virgin Killer Sweater",
+          category: "TRD", exposure_level: 4, rating: 4,
+          tags_cut: ["cut.backless", "cut.sideboob", "cut.halterneck"],
+          tags_material: ["mat.ribbed_knit"],
+          tags_accessory: ["acc.thighhighs"],
+          tags_state: ["st.intact"],
+          danbooru_tags: ["virgin_killer_sweater", "backless", "sideboob", "ribbed_sweater"],
+          summary: "高领无袖粗针织结构，大露背并暴露两侧胸部外缘，拉伸处罗纹产生微透感。",
+          image_path: "../images/07-trend/TRD-01.webp",
+          body_markdown: "绘制重点：粗针织罗纹随胸廓曲面拉伸变宽。"
+        }
+      ]
+    };
+
+    const DATA = (window.ATLAS_DATA && Array.isArray(window.ATLAS_DATA.entries) && window.ATLAS_DATA.entries.length)
+      ? window.ATLAS_DATA.entries
+      : FALLBACK.entries;
+
+    const DIM_KEYS = [
+      { key: "garment_forms", label: "服装形态 (form)" },
+      { key: "style_themes", label: "风格主题 (theme)" },
+      { key: "wearing_contexts", label: "使用语境 (context)" },
+      { key: "tags_silhouette", label: "轮廓与穿着构型 (sil)" },
+      { key: "tags_opening", label: "开口与镂空 (opening)" },
+      { key: "tags_closure", label: "闭合与固定 (closure)" },
+      { key: "tags_connection", label: "连接与五金 (connection)" },
+      { key: "tags_cut", label: "旧版剪裁标签（兼容） (cut)" },
+      { key: "tags_material", label: "材质与物理 (mat)" },
+      { key: "tags_accessory", label: "核心配件 (acc)" },
+      { key: "tags_state", label: "动态状态 (st)" }
+    ];
+
+    const FACET_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.facet_definitions) || {};
+    const TAG_DEFINITIONS = (window.ATLAS_DATA && window.ATLAS_DATA.tag_definitions) || {};
+    const SEMANTIC_REGISTRY = (window.ATLAS_DATA && window.ATLAS_DATA.semantic_registry) || {};
+
+    function normalizeSemanticTerm(value) {
+      return String(value || "").normalize("NFKC").toLowerCase().replace(/[_-]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function resolveSemanticQuery(query) {
+      const normalized = normalizeSemanticTerm(query);
+      const aliasIndex = SEMANTIC_REGISTRY.alias_index || {};
+      const direct = new Set();
+      const expanded = new Set();
+      Object.keys(aliasIndex).sort((a, b) => b.length - a.length).forEach(term => {
+        if (term.length >= 2 && normalized.includes(term)) {
+          (aliasIndex[term] || []).forEach(id => direct.add(id));
+        }
+      });
+      const migrations = SEMANTIC_REGISTRY.legacy_cut_migrations || {};
+      Array.from(direct).forEach(id => {
+        if (migrations[id] && migrations[id].id) expanded.add(migrations[id].id);
+      });
+      const types = SEMANTIC_REGISTRY.relation_types || {};
+      (SEMANTIC_REGISTRY.relations || []).forEach(edge => {
+        const config = types[edge.type] || {};
+        if (config.query_expansion === "target" && direct.has(edge.source)) expanded.add(edge.target);
+        if (config.query_expansion === "neighbor") {
+          if (direct.has(edge.source)) expanded.add(edge.target);
+          if (config.symmetric && direct.has(edge.target)) expanded.add(edge.source);
+        }
+      });
+      direct.forEach(id => expanded.delete(id));
+      return { direct, expanded };
+    }
+
+    function findAliasAmbiguities(query) {
+      const normalized = normalizeSemanticTerm(query);
+      const collisions = SEMANTIC_REGISTRY.alias_collisions || {};
+      return Object.entries(collisions).filter(([term]) => term.length >= 2 && normalized.includes(term));
+    }
+
+    function findGraphPath(start, end, maxDepth = 3) {
+      const nodes = SEMANTIC_REGISTRY.nodes || {};
+      const types = SEMANTIC_REGISTRY.relation_types || {};
+      const adjacency = new Map();
+      const add = (from, to, edge) => {
+        if (!adjacency.has(from)) adjacency.set(from, []);
+        adjacency.get(from).push({ to, edge });
+      };
+      (SEMANTIC_REGISTRY.relations || []).forEach(edge => {
+        const config = types[edge.type] || {};
+        add(edge.source, edge.target, { ...edge, traversal_type: edge.type });
+        if (config.inverse && edge.source !== edge.target) {
+          add(edge.target, edge.source, { ...edge, source: edge.target, target: edge.source, traversal_type: config.inverse });
+        }
+      });
+      if (!nodes[start] || !nodes[end]) return null;
+      const queue = [{ node: start, path: [start], edges: [] }];
+      while (queue.length) {
+        const current = queue.shift();
+        if (current.node === end) return current;
+        if (current.edges.length >= maxDepth) continue;
+        (adjacency.get(current.node) || []).sort((a,b) => a.to.localeCompare(b.to)).forEach(next => {
+          if (current.path.includes(next.to)) return;
+          queue.push({
+            node: next.to,
+            path: [...current.path, next.to],
+            edges: [...current.edges, {
+              type: next.edge.traversal_type,
+              rationale: next.edge.rationale,
+              evidence_basis: next.edge.evidence_basis || "unspecified",
+              review_status: next.edge.review_status || "needs_review"
+            }]
+          });
+        });
+      }
+      return null;
+    }
+
+    function resolveNodeInput(value) {
+      const raw = String(value || "").trim();
+      const nodes = SEMANTIC_REGISTRY.nodes || {};
+      if (nodes[raw]) return [raw];
+      const normalized = normalizeSemanticTerm(raw);
+      return (SEMANTIC_REGISTRY.alias_index || {})[normalized] || [];
+    }
+
+    function facetLabel(field, id) {
+      const item = ((FACET_DEFINITIONS[field] || []).concat(TAG_DEFINITIONS[field] || []))
+        .find(x => x.id === id);
+      return item ? item.zh : (id.split(".")[1] || id);
+    }
+
+    function facetSummary(entry) {
+      return [
+        { key: "garment_forms", label: "服装形态" },
+        { key: "style_themes", label: "风格主题" },
+        { key: "wearing_contexts", label: "使用语境" }
+      ].map(group => {
+        const values = entry[group.key] || [];
+        const names = values.map(id => `${facetLabel(group.key, id)} (${id})`).join("、") || "未标注";
+        return `${group.label}：${names}`;
+      }).join("\n");
+    }
+
+    let selectedTags = new Set();
+    let matchMode = "AND";
+
+    function buildFacets() {
+      const box = document.getElementById("facets");
+      box.innerHTML = "";
+      DIM_KEYS.forEach(dim => {
+        const vals = new Set();
+        DATA.forEach(e => (e[dim.key] || []).forEach(t => vals.add(t)));
+        if (!vals.size) return;
+        const g = document.createElement("div");
+        g.className = "group";
+        g.innerHTML = `<div class="group-title"><span>${dim.label}</span><span>${vals.size}</span></div>`;
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        Array.from(vals).sort().forEach(tag => {
+          const c = document.createElement("span");
+          c.className = "chip" + (selectedTags.has(tag) ? " active" : "");
+          c.textContent = facetLabel(dim.key, tag);
+          c.title = `${facetLabel(dim.key, tag)} · ${tag}`;
+          c.onclick = () => {
+            selectedTags.has(tag) ? selectedTags.delete(tag) : selectedTags.add(tag);
+            buildFacets(); render();
+          };
+          chips.appendChild(c);
+        });
+        g.appendChild(chips);
+        box.appendChild(g);
+      });
+    }
+
+    function filteredEntries() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const cat = document.getElementById("cat").value;
+      const need = Array.from(selectedTags);
+      const semanticQuery = q ? resolveSemanticQuery(q) : { direct: new Set(), expanded: new Set() };
+      const queryNodes = new Set([...semanticQuery.direct, ...semanticQuery.expanded]);
+      const filtered = DATA.filter(e => {
+        if (cat && e.category !== cat) return false;
+        if (q) {
+          const blob = (e.search_blob || [e.id, e.name_zh, e.name_ja, e.name_en, ...(e.danbooru_tags || []), e.summary].join(" ")).toLowerCase();
+          const ownNodes = new Set(e.semantic_node_ids || []);
+          const semanticHit = Array.from(queryNodes).some(id => ownNodes.has(id));
+          if (!semanticHit && !blob.includes(q)) return false;
+        }
+        if (need.length) {
+          const own = new Set(DIM_KEYS.flatMap(dim => e[dim.key] || []));
+          return matchMode === "AND" ? need.every(t => own.has(t)) : need.some(t => own.has(t));
+        }
+        return true;
+      });
+      if (q && queryNodes.size) {
+        filtered.sort((a, b) => {
+          const score = e => {
+            const own = new Set(e.semantic_node_ids || []);
+            let value = 0;
+            semanticQuery.direct.forEach(id => { if (own.has(id)) value += 5; });
+            semanticQuery.expanded.forEach(id => { if (own.has(id)) value += 2; });
+            return value;
+          };
+          return score(b) - score(a) || String(a.id).localeCompare(String(b.id));
+        });
+      }
+      return filtered;
+    }
+
+    function render() {
+      const list = filteredEntries();
+      const queryText = document.getElementById("q").value.trim();
+      const ambiguityCount = queryText ? findAliasAmbiguities(queryText).length : 0;
+      document.getElementById("stats").textContent = `当前显示 ${list.length} / ${DATA.length} 个词条` +
+        (window.ATLAS_DATA ? "（已连接 data.js）" : "（内置示范数据）") +
+        (ambiguityCount ? ` · 检测到 ${ambiguityCount} 个多义别名，请结合维度筛选` : "");
+      const grid = document.getElementById("grid");
+      grid.innerHTML = list.map(e => `
+        <div class="card" data-id="${e.id}">
+          <div class="thumb">
+            ${e.image_path ? `<img src="${e.image_path}" alt="${e.name_zh}" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend','<span>本地无图 · ${e.id}</span>')" />` : `<span>${e.id}</span>`}
+            <span class="badge-id">${e.id}</span>
+            <span class="badge-exp">露肤 ${e.exposure_level}/5</span>
+          </div>
+          <div class="card-body">
+            <div class="title-zh">${e.name_zh}</div>
+            <div class="title-sub">${e.name_ja} · ${e.name_en}</div>
+            <div class="title-sub">${(e.garment_forms || []).map(id => facetLabel("garment_forms", id)).join("、")}</div>
+            <div class="summary">${e.summary || ""}</div>
+            <div class="tag-row">
+              ${(e.tags_silhouette || []).slice(0,1).map(t => `<span class="pill cut">${facetLabel("tags_silhouette", t)}</span>`).join("")}
+              ${(e.tags_opening || []).slice(0,1).map(t => `<span class="pill cut">${facetLabel("tags_opening", t)}</span>`).join("")}
+              ${(e.tags_cut || []).slice(0,1).map(t => `<span class="pill cut" title="旧版兼容标签">${t.split('.')[1]}</span>`).join("")}
+              ${(e.tags_material || []).slice(0,2).map(t => `<span class="pill mat">${t.split('.')[1]}</span>`).join("")}
+              ${(e.tags_accessory || []).slice(0,2).map(t => `<span class="pill acc">${t.split('.')[1]}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+      grid.querySelectorAll(".card").forEach(el => {
+        el.onclick = () => openModal(DATA.find(x => x.id === el.dataset.id));
+      });
+    }
+
+    function openModal(e) {
+      const modal = document.getElementById("modal");
+      const danbooruStr = (e.danbooru_tags || []).join(", ");
+      const jsonStr = JSON.stringify(e, null, 2);
+      modal.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:start; gap:12px;">
+          <div>
+            <div style="font-size:12px; color:var(--accent); font-family:monospace;">${e.id} · 旧目录 ${e.category} · 露肤度 ${e.exposure_level}/5</div>
+            <h2 style="margin:4px 0 4px;">${e.name_zh}</h2>
+            <div style="color:var(--muted); font-size:13px;">${e.name_ja} / ${e.name_en}</div>
+          </div>
+          <button class="btn" onclick="document.getElementById('modalBg').classList.remove('open')">关闭</button>
+        </div>
+        <p style="font-size:13px; color:#cbd4e6; line-height:1.6;">${e.summary || ""}</p>
+        <div class="group-title">三维分类映射</div>
+        <pre>${facetSummary(e)}</pre>
+        <div class="group-title">服装结构拆解（P2）</div>
+        <pre>${[
+          ["轮廓与穿着构型", e.tags_silhouette || []],
+          ["开口与镂空", e.tags_opening || []],
+          ["闭合与固定", e.tags_closure || []],
+          ["连接与五金", e.tags_connection || []]
+        ].map(([label, values]) => `${label}：${values.map(id => `${facetLabel(label === "轮廓与穿着构型" ? "tags_silhouette" : label === "开口与镂空" ? "tags_opening" : label === "闭合与固定" ? "tags_closure" : "tags_connection", id)} (${id})`).join("、") || "未标注"}`).join("\n")}</pre>
+        <div class="group-title">语义关联网络（P3）</div>
+        <pre>${(() => {
+          const own = new Set(e.semantic_node_ids || []);
+          const nodes = SEMANTIC_REGISTRY.nodes || {};
+          const types = SEMANTIC_REGISTRY.relation_types || {};
+          const related = (SEMANTIC_REGISTRY.relations || []).filter(edge => own.has(edge.source) || own.has(edge.target)).slice(0, 12);
+          if (!related.length) return "暂无已登记的语义关系";
+          return related.map(edge => {
+            const source = nodes[edge.source] || {};
+            const target = nodes[edge.target] || {};
+            const sourceName = source.zh || edge.source;
+            const targetName = target.zh || edge.target;
+            const review = edge.review_status === "needs_review" ? "待审核编辑假设" : (edge.review_status || "状态未知");
+            return `${sourceName} — ${types[edge.type]?.zh || edge.type} → ${targetName}\n审核状态：${review}\n依据：${edge.rationale}`;
+          }).join("\n\n");
+        })()}</pre>
+        <div style="display:flex; gap:8px; margin:12px 0;">
+          <button class="btn primary" id="copyTagsBtn">复制 Danbooru Tags</button>
+          <button class="btn" id="copyJsonBtn">复制 AI JSON</button>
+        </div>
+        <div class="group-title">标准英文标签</div>
+        <pre>${danbooruStr}</pre>
+        <div class="group-title">解构笔记</div>
+        <pre>${(e.body_markdown || "无").replace(/</g,"&lt;")}</pre>
+      `;
+      modal.querySelector("#copyTagsBtn").onclick = () => navigator.clipboard.writeText(danbooruStr);
+      modal.querySelector("#copyJsonBtn").onclick = () => navigator.clipboard.writeText(jsonStr);
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    document.getElementById("modalBg").onclick = (ev) => {
+      if (ev.target.id === "modalBg") ev.currentTarget.classList.remove("open");
+    };
+    document.getElementById("q").oninput = render;
+    document.getElementById("cat").onchange = render;
+    document.getElementById("modeBtn").onclick = (ev) => {
+      matchMode = matchMode === "AND" ? "OR" : "AND";
+      ev.target.textContent = `标签模式: ${matchMode}`;
+      render();
+    };
+    document.getElementById("resetBtn").onclick = () => {
+      selectedTags.clear(); document.getElementById("q").value = ""; document.getElementById("cat").value = "";
+      buildFacets(); render();
+    };
+    document.getElementById("pathBtn").onclick = () => {
+      const fromRaw = document.getElementById("pathFrom").value;
+      const toRaw = document.getElementById("pathTo").value;
+      const starts = resolveNodeInput(fromRaw);
+      const ends = resolveNodeInput(toRaw);
+      const output = document.getElementById("pathResult");
+      if (!starts.length || !ends.length) {
+        output.textContent = "未找到起点或终点。请使用注册节点 ID，或输入已登记别名。";
+        return;
+      }
+      const paths = [];
+      starts.forEach(start => ends.forEach(end => {
+        const path = findGraphPath(start, end, 3);
+        if (path) paths.push({ start, end, path });
+      }));
+      if (!paths.length) {
+        output.textContent = "在 3 条关系边以内没有找到路径。";
+        return;
+      }
+      const nodes = SEMANTIC_REGISTRY.nodes || {};
+      output.textContent = paths.slice(0, 5).map(({start, end, path}) => {
+        const route = path.path.map(id => `${nodes[id]?.zh || id} (${id})`).join(" → ");
+        const details = path.edges.map(edge => {
+          const status = edge.review_status === "needs_review" ? "待审核假设" : edge.review_status;
+          return `  [${edge.type} · ${status}] ${edge.rationale}`;
+        }).join("\n");
+        return `${route}\n${details}`;
+      }).join("\n\n") + ((starts.length > 1 || ends.length > 1) ? "\n\n注意：输入别名存在多义，以上展示候选路径。" : "");
+    };
+    document.getElementById("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(filteredEntries(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "filtered_atlas.json"; a.click();
+    };
+
+    buildFacets(); render();
+  </script>
+</body>
+</html>

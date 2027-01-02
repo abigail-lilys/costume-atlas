@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from semantic_registry import build_semantic_registry, entry_semantics  # noqa: E402
+from entry_relations import build_entry_relation_index  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 WEB_DATA_JS = ROOT / "web" / "data.js"
@@ -18,6 +19,7 @@ DIST_AI_JSON = ROOT / "dist" / "atlas_ai.json"
 FACETS_PATH = ROOT / "schemas" / "facets.yaml"
 TAGS_PATH = ROOT / "schemas" / "tags.yaml"
 RELATIONS_PATH = ROOT / "schemas" / "relations.yaml"
+ENTRY_RELATIONS_PATH = ROOT / "schemas" / "entry_relations.yaml"
 
 SEARCH_TAG_FIELDS = (
     "tags_cut",
@@ -76,7 +78,19 @@ def build_search_blob(meta: dict) -> str:
 def ensure_validation_passes() -> None:
     """Run the authoritative validator before touching generated indexes."""
     validator = ROOT / "scripts" / "validate.py"
-    result = subprocess.run([sys.executable, str(validator)], cwd=ROOT, check=False)
+    result = subprocess.run(
+        [sys.executable, str(validator)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.stdout:
+        sys.stdout.write(result.stdout)
+        sys.stdout.flush()
+    if result.stderr:
+        sys.stderr.write(result.stderr)
+        sys.stderr.flush()
     if result.returncode != 0:
         print("ERROR: 校验未通过，已中止索引构建；现有索引文件未改动。")
         raise SystemExit(result.returncode or 1)
@@ -104,6 +118,9 @@ def main():
             meta["search_blob"] = build_search_blob(meta)
             entries.append(meta)
 
+    entry_relations_doc = yaml.safe_load(ENTRY_RELATIONS_PATH.read_text(encoding="utf-8"))
+    entry_relation_index = build_entry_relation_index(entry_relations_doc, entries)
+
     facet_definitions = {
         field: config.get("items", [])
         for field, config in facets_doc.get("dimensions", {}).items()
@@ -120,7 +137,7 @@ def main():
             tag_definitions[field] = dimension.get("items", [])
 
     payload = {
-        "schema_version": "3.4.0",
+        "schema_version": "3.5.0",
         "registry_versions": {
             "entry_schema": "3.1.0",
             "structure_tags": str(tags_doc.get("structure_version", "unknown")),
@@ -130,10 +147,12 @@ def main():
             "semantic_governance": semantic_registry["version"],
             "relations": semantic_registry["relation_version"],
             "alias_evidence_governance": "1.0.0",
+            "entry_relations": entry_relation_index["version"],
         },
         "facet_definitions": facet_definitions,
         "tag_definitions": tag_definitions,
         "semantic_registry": semantic_registry,
+        "entry_relations": entry_relation_index,
         "retrieval": {
             "method": "alias-aware-lexical-plus-faceted-filters-plus-explainable-graph-paths",
             "supported_filters": [
@@ -190,7 +209,8 @@ def main():
     print(f"OK: 已构建 {len(entries)} 个词条")
     print(f"  -> AI 索引: {DIST_AI_JSON}")
     print(f"  -> Web 数据: {WEB_DATA_JS}")
-    print(f"  -> 语义节点: {len(semantic_registry['nodes'])} | 别名索引: {len(semantic_registry['alias_index'])} | 多义别名: {len(semantic_registry['alias_collisions'])} | 关系边: {len(semantic_registry['relations'])}")
+    print(f"  -> 语义节点: {len(semantic_registry['nodes'])} | 别名索引: {len(semantic_registry['alias_index'])} | 多义别名: {len(semantic_registry['alias_collisions'])} | 概念关系边: {len(semantic_registry['relations'])}")
+    print(f"  -> P8 词条关系边: {entry_relation_index['summary']['total']} | 待审核: {entry_relation_index['summary']['needs_review']}")
 
 if __name__ == "__main__":
     main()

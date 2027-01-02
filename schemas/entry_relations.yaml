@@ -1,0 +1,30 @@
+version: "0.1.0"
+relation_types:
+  variant_of:
+    zh: 设计变体
+    en: design variant
+    direction: directed
+    description: A specific entry is a recognizable design variant of another entry.
+    query_expansion: opt_in
+relations:
+  - source_entry: ANI-02
+    type: variant_of
+    target_entry: ANI-01
+    rationale: >-
+      逆兔女郎保留经典兔女郎的兔耳、领结、假袖口与腿部装饰识别锚点，
+      同时反转躯干覆盖拓扑，形成独立且可识别的结构变体。
+    retained_anchors:
+      - 兔耳
+      - 领结
+      - 假袖口
+      - 腿部网袜装饰
+    transformations:
+      - 躯干覆盖拓扑反转
+      - 主体衣片缩减为局部几何遮挡或细带结构
+    evidence_basis: editorial_hypothesis
+    review_status: needs_review
+    evidence_records: []
+    evidence_gap: 当前依据为项目词条内部的策展性结构分析，尚无独立审校记录。
+    reviewed_by: null
+    reviewed_at: null
+    review_note: ''

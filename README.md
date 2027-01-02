@@ -9,7 +9,7 @@
 - Draft 2020-12 JSON Schema / 标签与三维分类注册表校验
 - P3–P6 语义治理：93 个节点、41 条受治理显式别名、352 个规范化检索词项、12 组多义词项、16 条待审核关系边；P6 建立 57 项证据审阅队列
 - 别名与关系图扩展的可解释检索（含组合筛选、可解释路径及可选向量适配协议；默认非向量）
-- 本地 Web 图鉴与 AI JSON 索引（schema_version 3.4.0）；P6 内部评测集 65 条案例，按语言与类型分层统计
+- 本地 Web 图鉴与 AI JSON 索引（schema_version 3.5.0）；P8 新增独立词条设计原型/变体关系层，默认不改变检索排序
 - P7 双人盲标与视觉主张审阅：25 条分层检索任务（200 个候选判断）、3 张现存图像的 33 项候选视觉主张；盲标包不含参考答案，评分器输出一致性与冲突清单
 - WebP 服装参考图资产（持续补齐中；19 张待制作）
 
@@ -54,7 +54,9 @@ python3 -m unittest discover -s tests -v
 - `schemas/entry.schema.json`：词条字段规范
 - `schemas/tags.yaml`：旧目录分类、兼容结构标签、P2 结构标签及迁移映射注册表
 - `schemas/facets.yaml`：服装形态、风格主题、使用语境的正交分类注册表
-- `schemas/relations.yaml`：语义关系类型、节点关系边与解释理由
+- `schemas/relations.yaml`：语义关系类型、概念节点关系边与解释理由
+- `schemas/entry_relations.yaml`：词条级设计关系（原型/变体），与概念关系图分离
+- `docs/P8_ENTRY_RELATIONS.md`：P8 词条级设计原型与变体关系规范
 - `docs/P1_FACETS_MIGRATION.md`：P1 Schema 与三维分类迁移记录
 - `docs/P2_STRUCTURE_TAGS.md`：P2 结构标签拆分与兼容迁移记录
 - `docs/P3_SEMANTIC_NETWORK.md`：P3 别名、生命周期、关系图与可解释检索契约

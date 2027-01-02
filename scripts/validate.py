@@ -16,11 +16,13 @@ SCHEMA_PATH = ROOT / "schemas" / "entry.schema.json"
 TAGS_PATH = ROOT / "schemas" / "tags.yaml"
 FACETS_PATH = ROOT / "schemas" / "facets.yaml"
 RELATIONS_PATH = ROOT / "schemas" / "relations.yaml"
+ENTRY_RELATIONS_PATH = ROOT / "schemas" / "entry_relations.yaml"
 
 # The frontmatter parser is shared with the index builder to avoid parser drift.
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_index import parse_frontmatter  # noqa: E402
 from semantic_registry import collect_nodes, normalize_term  # noqa: E402
+from entry_relations import validate_entry_relations  # noqa: E402
 
 TAG_FIELD_PREFIX = {
     "tags_cut": "cut.",
@@ -200,6 +202,7 @@ def main():
         Draft202012Validator.check_schema(schema)
         (categories, registered_tags, registered_facets, registered_structure_tags,
          legacy_cut_migrations, legacy_cut_tags, tags_doc, facets_doc, relations_doc) = load_registries()
+        entry_relations_doc = load_yaml(ENTRY_RELATIONS_PATH)
     except (OSError, json.JSONDecodeError, ValueError, FileNotFoundError) as exc:
         print(f"CONFIG ERROR: {exc}")
         sys.exit(2)
@@ -510,6 +513,10 @@ def main():
                     f"replacement={status_config.get('replacement') or '未指定'}"
                 )
 
+    # P8 keeps concrete entry relationships separate from the concept graph.
+    p8_errors = validate_entry_relations(entry_relations_doc, set(seen_ids))
+    errors.extend(f"[ENTRY_RELATIONS] {message}" for message in p8_errors)
+
     # Conflicts are advisory, not hard errors: patchwork/mixed-material designs may be valid.
     for edge in relations_doc.get("relations", []) or []:
         relation_config = relation_types.get(edge.get("type"), {})
@@ -523,6 +530,7 @@ def main():
                     f"{edge.get('rationale', '')}"
                 )
 
+    print(f"  -> P8 词条关系: {len(entry_relations_doc.get('relations', []) or [])} | 关系类型: {len(entry_relations_doc.get('relation_types', {}) or {})}")
     registered_facet_count = sum(len(values) for values in registered_facets.values())
     print(
         f"已扫描词条: {len(md_files)} 个 | Draft: 2020-12 | "
