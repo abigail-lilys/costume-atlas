@@ -1,0 +1,272 @@
+{
+  "version": "1.0.0",
+  "description": "小规模内部回归集。相关性判断依据当前 22 条词目的名称、摘要、facet 与标签；不是外部行业金标准。",
+  "judgment_scope": "internal_entry_metadata",
+  "cases": [
+    {
+      "case_id": "R01",
+      "query": "奶牛比基尼",
+      "relevant_ids": [
+        "ANI-03"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别动物纹样比基尼",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R02",
+      "query": "前拉链高开叉泳装",
+      "relevant_ids": [
+        "SWM-04"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别前拉链连体泳装",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R03",
+      "query": "微型比基尼",
+      "relevant_ids": [
+        "SWM-01"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别微型比基尼",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R04",
+      "query": "鱼骨束腰吊袜套装",
+      "relevant_ids": [
+        "LIN-02"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别束腰吊袜套装",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R05",
+      "query": "连体网衣 全包丝袜衣",
+      "relevant_ids": [
+        "LIN-03"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别连体网衣",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R06",
+      "query": "童贞杀手毛衣",
+      "relevant_ids": [
+        "TRD-01"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "区分特定流行毛衣词条",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R07",
+      "query": "情趣护士服",
+      "relevant_ids": [
+        "UNI-03"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别医疗制服主题",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R08",
+      "query": "兔女郎",
+      "relevant_ids": [
+        "ANI-01",
+        "ANI-02"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": "ANI",
+      "intent": "广义兔女郎主题，两个变体均相关",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R09",
+      "query": "全包乳胶衣",
+      "relevant_ids": [
+        "BND-02"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别乳胶连体衣",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R10",
+      "query": "O环金属比基尼",
+      "relevant_ids": [
+        "SWM-03"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别五金连接比基尼",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R11",
+      "query": "高开叉旗袍",
+      "relevant_ids": [
+        "UNI-06"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别旗袍形态与高开叉特征",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R12",
+      "query": "裸体围裙",
+      "relevant_ids": [
+        "UNI-02"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别围裙形态",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R13",
+      "query": "经典魅魔装",
+      "relevant_ids": [
+        "FAN-01"
+      ],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "识别幻想恶魔主题造型",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R14",
+      "query": "OL 秘书职业装",
+      "relevant_ids": [
+        "UNI-05"
+      ],
+      "filters": {
+        "style_themes": [
+          "theme.office_wear"
+        ]
+      },
+      "filter_mode": "AND",
+      "category": "UNI",
+      "intent": "结合风格主题筛选办公职业装",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R15",
+      "query": "泳装",
+      "relevant_ids": [
+        "SWM-01",
+        "SWM-02",
+        "SWM-03",
+        "SWM-04",
+        "ANI-03"
+      ],
+      "filters": {
+        "wearing_contexts": [
+          "context.swimwear"
+        ]
+      },
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "泳装语境召回多个形态",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R16",
+      "query": "high leg cut",
+      "relevant_ids": [
+        "UNI-06"
+      ],
+      "filters": {
+        "garment_forms": [
+          "form.qipao"
+        ],
+        "tags_silhouette": [
+          "sil.highleg"
+        ]
+      },
+      "filter_mode": "AND",
+      "category": "UNI",
+      "intent": "英文别名结合形态与结构条件消歧",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R17",
+      "query": "center front zipper",
+      "relevant_ids": [
+        "SWM-04"
+      ],
+      "filters": {
+        "tags_closure": [
+          "closure.front_zip"
+        ]
+      },
+      "filter_mode": "AND",
+      "category": "SWM",
+      "intent": "英文结构别名与目录条件组合检索",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R18",
+      "query": "latex",
+      "relevant_ids": [
+        "BND-02"
+      ],
+      "filters": {
+        "tags_material": [
+          "mat.latex"
+        ]
+      },
+      "filter_mode": "AND",
+      "category": "BND",
+      "intent": "多义英文词通过材质与目录维度消歧",
+      "judgment_basis": "internal_entry_metadata"
+    },
+    {
+      "case_id": "R19",
+      "query": "不存在的量子甲片",
+      "relevant_ids": [],
+      "filters": {},
+      "filter_mode": "AND",
+      "category": null,
+      "intent": "未知词查询的负向回归，不应产生臆造结果",
+      "judgment_basis": "explicit_no_match_expectation",
+      "expected_empty": true
+    }
+  ],
+  "metrics": {
+    "k_values": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "minimum_mrr_at_10": 0.8,
+    "minimum_recall_at_5": 0.85
+  }
+}

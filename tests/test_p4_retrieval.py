@@ -135,7 +135,7 @@ class P4RetrievalTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         output = json.loads(result.stdout)
         self.assertEqual([row["id"] for row in output["results"]], ["ANI-03"])
-        self.assertEqual(output["schema_version"], "3.3.0")
+        self.assertEqual(output["schema_version"], "3.4.0")
 
     def test_cli_relation_path_returns_structured_explanation(self):
         result = subprocess.run(

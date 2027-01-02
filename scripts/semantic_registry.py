@@ -61,42 +61,74 @@ def collect_nodes(tags_doc: dict, facets_doc: dict) -> dict[str, dict[str, Any]]
 
 
 def build_semantic_registry(tags_doc: dict, facets_doc: dict, relations_doc: dict) -> dict:
-    """Build a serializable semantic registry for Web and AI/RAG consumers."""
+    """Build a serializable semantic registry with alias and evidence governance."""
     nodes = collect_nodes(tags_doc, facets_doc)
     governance = tags_doc.get("governance", {}) or {}
     lifecycle = governance.get("lifecycle", {}) or {}
     default_status = lifecycle.get("default_status", "active")
     overrides = lifecycle.get("overrides", {}) or {}
 
-    alias_targets: dict[str, set[str]] = defaultdict(set)
-    node_terms: dict[str, set[str]] = defaultdict(set)
-    for node_id, node in nodes.items():
-        for key in ("zh", "en", "ja", "id"):
-            term = node_id if key == "id" else node.get(key, "")
-            normalized = normalize_term(term)
-            if normalized:
-                alias_targets[normalized].add(node_id)
-                node_terms[node_id].add(term)
-        for term in node.get("aliases", []):
-            normalized = normalize_term(term)
-            if normalized:
-                alias_targets[normalized].add(node_id)
-                node_terms[node_id].add(str(term))
-
-    explicit_aliases = governance.get("aliases", []) or []
-    for alias in explicit_aliases:
-        term = str(alias.get("term", ""))
-        target = str(alias.get("target", ""))
-        normalized = normalize_term(term)
-        if normalized and target:
-            alias_targets[normalized].add(target)
-            node_terms[target].add(term)
-
     for node_id, node in nodes.items():
         override = overrides.get(node_id, {}) or {}
         node["status"] = override.get("status", default_status)
         node["replacement"] = override.get("replacement")
         node["lifecycle_reason"] = override.get("reason", "")
+
+    alias_records: list[dict[str, Any]] = []
+
+    def add_alias_record(term: str, target: str, *, locale: str, source_kind: str,
+                         status: str = "active", review_status: str = "not_applicable",
+                         evidence_basis: str = "canonical_registry_label",
+                         evidence_records: list | None = None, evidence_gap: str = ""):
+        normalized = normalize_term(term)
+        if not normalized or target not in nodes:
+            return
+        alias_records.append({
+            "term": str(term),
+            "normalized_term": normalized,
+            "locale": locale,
+            "target": target,
+            "source_kind": source_kind,
+            "status": status,
+            "review_status": review_status,
+            "evidence_basis": evidence_basis,
+            "evidence_records": list(evidence_records or []),
+            "evidence_gap": evidence_gap,
+        })
+
+    locale_by_key = {"zh": "zh-Hans", "en": "en", "ja": "ja", "id": "und"}
+    for node_id, node in nodes.items():
+        for key, locale in locale_by_key.items():
+            term = node_id if key == "id" else node.get(key, "")
+            if term:
+                add_alias_record(term, node_id, locale=locale, source_kind="canonical_label")
+        for term in node.get("aliases", []):
+            add_alias_record(str(term), node_id, locale="und", source_kind="node_alias")
+
+    explicit_aliases = governance.get("aliases", []) or []
+    for alias in explicit_aliases:
+        add_alias_record(
+            str(alias.get("term", "")), str(alias.get("target", "")),
+            locale=str(alias.get("locale", "und")), source_kind="governed_alias",
+            status=str(alias.get("status", "active")),
+            review_status=str(alias.get("review_status", "needs_review")),
+            evidence_basis=str(alias.get("evidence_basis", "editorial_hypothesis")),
+            evidence_records=alias.get("evidence_records", []) or [],
+            evidence_gap=str(alias.get("evidence_gap", "")),
+        )
+
+    alias_targets: dict[str, set[str]] = defaultdict(set)
+    node_terms: dict[str, set[str]] = defaultdict(set)
+    alias_record_index: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for record in alias_records:
+        alias_record_index[record["normalized_term"]].append(record)
+        target = record["target"]
+        node_status = nodes.get(target, {}).get("status", default_status)
+        # Retired vocabulary remains in the registry/audit trail but is not a live query target.
+        if record["status"] == "retired" or record["review_status"] == "rejected" or node_status == "retired":
+            continue
+        alias_targets[record["normalized_term"]].add(target)
+        node_terms[target].add(record["term"])
 
     alias_index = {
         term: sorted(targets)
@@ -107,12 +139,26 @@ def build_semantic_registry(tags_doc: dict, facets_doc: dict, relations_doc: dic
         term: targets for term, targets in alias_index.items() if len(targets) > 1
     }
     relations = relations_doc.get("relations", []) or []
+    alias_review_summary = {
+        status: sum(1 for record in alias_records
+                    if record["source_kind"] == "governed_alias" and record["review_status"] == status)
+        for status in ("needs_review", "verified", "rejected")
+    }
+    alias_status_summary = {
+        status: sum(1 for record in alias_records
+                    if record["source_kind"] == "governed_alias" and record["status"] == status)
+        for status in ("active", "deprecated", "retired")
+    }
     return {
         "version": str(governance.get("version", "unknown")),
         "default_status": default_status,
         "lifecycle_overrides": overrides,
         "nodes": nodes,
         "node_terms": {key: sorted(values) for key, values in node_terms.items()},
+        "alias_records": alias_records,
+        "alias_record_index": {key: value for key, value in alias_record_index.items()},
+        "alias_review_summary": alias_review_summary,
+        "alias_status_summary": alias_status_summary,
         "alias_index": alias_index,
         "alias_collisions": alias_collisions,
         "relation_version": str(relations_doc.get("version", "unknown")),
@@ -185,9 +231,8 @@ def resolve_query_nodes(query: str, registry: dict) -> tuple[list[str], list[str
 
 
 def diagnose_query_aliases(query: str, registry: dict) -> list[dict[str, Any]]:
-    """Return matched aliases that point to multiple concepts; never guess silently."""
+    """Report ambiguous aliases with locale and editorial-evidence metadata."""
     normalized_query = normalize_term(query)
-    alias_index = registry.get("alias_index", {})
     nodes = registry.get("nodes", {})
     diagnostics = []
     for term, targets in sorted(
@@ -196,19 +241,26 @@ def diagnose_query_aliases(query: str, registry: dict) -> list[dict[str, Any]]:
     ):
         if len(term) < 2 or term not in normalized_query:
             continue
+        records = registry.get("alias_record_index", {}).get(term, [])
+        candidates = []
+        for node_id in targets:
+            node_records = [record for record in records if record.get("target") == node_id]
+            candidates.append({
+                "id": node_id,
+                "kind": nodes.get(node_id, {}).get("kind", "unknown"),
+                "label": nodes.get(node_id, {}).get("zh") or node_id,
+                "status": nodes.get(node_id, {}).get("status", "active"),
+                "locales": sorted({record.get("locale", "und") for record in node_records}),
+                "alias_review_statuses": sorted({record.get("review_status", "not_applicable") for record in node_records}),
+                "evidence_bases": sorted({record.get("evidence_basis", "unspecified") for record in node_records}),
+            })
         diagnostics.append({
             "term": term,
-            "candidates": [
-                {
-                    "id": node_id,
-                    "kind": nodes.get(node_id, {}).get("kind", "unknown"),
-                    "label": nodes.get(node_id, {}).get("zh") or node_id,
-                }
-                for node_id in targets
-            ],
-            "recommendation": "添加服装形态、风格主题、使用语境或结构标签筛选条件以消歧。",
+            "candidates": candidates,
+            "recommendation": "添加服装形态、风格主题、使用语境或结构标签筛选条件以消歧；候选别名的审校状态见 alias_review_status。",
         })
     return diagnostics
+
 
 
 def _matches_filters(

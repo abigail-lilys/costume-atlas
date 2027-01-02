@@ -394,7 +394,7 @@ legacy_cut_migrations:
     field: tags_connection
     id: connection.o_ring
 governance:
-  version: 1.0.0
+  version: 1.1.0
   lifecycle:
     default_status: active
     overrides: {}
@@ -402,123 +402,328 @@ governance:
   - term: 高腿剪裁
     locale: zh-Hans
     target: sil.highleg
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 高腿口
     locale: zh-Hans
     target: sil.highleg
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: high leg cut
     locale: en
     target: sil.highleg
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: ハイレグ
     locale: ja
     target: sil.highleg
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 颈后挂带
     locale: zh-Hans
     target: sil.halterneck
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: halter neckline
     locale: en
     target: sil.halterneck
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 抹胸式
     locale: zh-Hans
     target: sil.strapless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 无肩带上身
     locale: zh-Hans
     target: sil.strapless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 领口钥匙孔
     locale: zh-Hans
     target: opening.keyhole
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: keyhole cutout
     locale: en
     target: opening.keyhole
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 大露背
     locale: zh-Hans
     target: opening.backless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: open back
     locale: en
     target: opening.backless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 侧胸镂空
     locale: zh-Hans
     target: opening.sideboob
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 下胸镂空
     locale: zh-Hans
     target: opening.underboob
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 裆部镂空
     locale: zh-Hans
     target: opening.crotchless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 前中拉链
     locale: zh-Hans
     target: closure.front_zip
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: center front zipper
     locale: en
     target: closure.front_zip
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: O形环
     locale: zh-Hans
     target: connection.o_ring
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 金属圆环连接
     locale: zh-Hans
     target: connection.o_ring
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 奶牛纹
     locale: zh-Hans
     target: theme.cow_print
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 奶牛斑纹
     locale: zh-Hans
     target: theme.cow_print
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: bovine print
     locale: en
     target: theme.cow_print
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 动物纹样
     locale: zh-Hans
     target: theme.animal_motif
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 女仆装
     locale: zh-Hans
     target: theme.maid
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 护士服
     locale: zh-Hans
     target: theme.medical_uniform
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 网眼织物
     locale: zh-Hans
     target: mat.fishnet
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 乳胶面料
     locale: zh-Hans
     target: mat.latex
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 针织衫
     locale: zh-Hans
     target: form.sweater
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 连身紧身衣
     locale: zh-Hans
     target: form.bodysuit
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 泳池海滩穿搭
     locale: zh-Hans
     target: context.swimwear
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 泳装
     locale: zh-Hans
     target: context.swimwear
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 高开叉
     locale: zh-Hans
     target: sil.highleg
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 挂脖
     locale: zh-Hans
     target: sil.halterneck
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 抹胸
     locale: zh-Hans
     target: sil.strapless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 钥匙孔镂空
     locale: zh-Hans
     target: opening.keyhole
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 露背
     locale: zh-Hans
     target: opening.backless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 侧胸开口
     locale: zh-Hans
     target: opening.sideboob
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 下胸开口
     locale: zh-Hans
     target: opening.underboob
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 开裆
     locale: zh-Hans
     target: opening.crotchless
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: 前拉链
     locale: zh-Hans
     target: closure.front_zip
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。
   - term: O形环连接
     locale: zh-Hans
     target: connection.o_ring
+    status: active
+    review_status: needs_review
+    evidence_basis: editorial_hypothesis
+    evidence_records: []
+    evidence_gap: 内部整理的候选别名，尚无独立术语来源或专业审校记录。

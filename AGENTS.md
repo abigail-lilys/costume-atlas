@@ -12,7 +12,9 @@
 3. **三维分类词汇**：`schemas/facets.yaml`。`garment_forms`、`style_themes`、`wearing_contexts` 只能使用已注册 ID。
 4. **规范结构标签**：`schemas/tags.yaml` 中的 `structure_dimensions`。四个字段为 `tags_silhouette`、`tags_opening`、`tags_closure`、`tags_connection`；`legacy_cut_migrations` 是全部旧 `cut.*` 标签的强制映射表。新查询优先使用这四个字段，`tags_cut` 只为兼容保留。
 5. **语义治理与关系图**：`schemas/tags.yaml` 的 `governance` 管理别名与生命周期；`schemas/relations.yaml` 管理上下位、常见组合、结构相似和冲突提示。每条关系必须包含 rationale。
-6. **稳定 ID**：`<CATEGORY_CODE>-<2位数字>`，例如 `ANI-01`、`UNI-04`、`SWM-02`。文件名格式为 `<ID>-<slug>.md`。
+6. **P5 别名证据治理**：`governance.aliases` 每条记录必须声明 `status`、`review_status`、`evidence_basis`、`evidence_records` 与待审核时的 `evidence_gap`。`needs_review` 别名仍可用于兼容检索，但不得称为专业确认术语；`retired` 或 `rejected` 别名不得进入实时解析索引。标记 `verified` / `rejected` 必须有审核人、ISO 日期和来源记录；编辑假设不得标记为 verified。
+7. **关系来源账本**：`schemas/relations.yaml` 每条边保留 `rationale`、`evidence_basis`、`review_status`、`evidence_records`、`evidence_gap`。`verified` / `rejected` 必须记录 reviewer、reviewed_at 和 provenance evidence；不能把编辑性理由伪装成外部来源。
+8. **稳定 ID**：`<CATEGORY_CODE>-<2位数字>`，例如 `ANI-01`、`UNI-04`、`SWM-02`。文件名格式为 `<ID>-<slug>.md`。
 
 `category`（ANI/UNI/SWM/LIN/FAN/BND/TRD）是为旧 ID、目录结构和历史检索保留的 legacy 分类；新语义检索优先使用三个可多选的 facet 字段：
 
@@ -45,7 +47,7 @@
 
 5. 构建产物：
    - `web/data.js`：供 `web/index.html` 本地加载；
-   - `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.3.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议；
+   - `dist/atlas_ai.json`：供外部 AI / RAG / Prompt 工作流读取，当前 `schema_version` 为 `3.4.0`；包含 `semantic_registry`、entry `semantic_node_ids` 和解释性检索字段，并声明组合筛选与向量适配协议；
    - `dist/asset_manifest.json`：配图覆盖率与文件状态清单。
 
 ## 4. Machine-Readable Rules
@@ -57,13 +59,14 @@
 - 未注册的 `tags_*` 或三维 facet ID 必须阻止索引构建。
 - 旧 `tags_cut` 中每个标签必须在 `legacy_cut_migrations` 中有映射，词条必须包含该映射目标；新结构字段为规范查询入口，旧字段仅为兼容保留。
 - 修改 `tags_cut` 时，必须同步检查迁移映射和 P2 结构字段；可运行 `python3 scripts/migrate_structure_tags.py` 幂等补齐映射目标。
-- `governance.aliases` 的每条别名必须指向已注册节点；同一显式别名不得指向多个规范 ID。
+- `governance.aliases` 的每条别名必须指向已注册节点，并声明 `status`、`review_status`、`evidence_basis`、`evidence_records`；同一 locale 下规范化后的显式别名不能重复。`needs_review` 可以保持检索兼容，但必须显示未审核状态；`retired` / `rejected` 不进入实时解析索引。
 - 生命周期默认 `active`；`deprecated` 可在迁移期继续使用但会警告，`retired` 禁止出现在当前词条中。
 - 关系边必须引用已注册节点、带有 rationale，且 `narrower_than` 不得形成循环。
 - `conflicts_with` 只产生人工复核提示，不自动拒绝，以兼容拼贴/混合材质设计。
 - 语义检索是词典别名 + 一跳关系图的确定性扩展，不是内置向量嵌入检索。
 - 多维过滤字段通过 `--form`、`--theme`、`--context`、`--structure-tag`、`--material` 等组合；`--mode AND|OR` 控制筛选语义。
 - 关系路径查询使用 `--path-from` 与 `--path-to`；多义别名必须保留候选并显示歧义，不能静默挑选。
-- `schemas/relations.yaml` 每条关系必须声明 `evidence_basis` 与 `review_status`；未经审核的编辑假设不得标记为已验证。
+- `schemas/relations.yaml` 每条关系必须声明 `evidence_basis`、`review_status`、`evidence_records` 和 `evidence_gap`；未经审核的编辑假设不得标记为已验证。标为 `verified` / `rejected` 必须提供 reviewer、ISO 日期和可追溯来源记录。
+- 内部检索基准位于 `eval/retrieval_cases.json`，由 `scripts/evaluate_retrieval.py` 运行；该集合只代表当前词条元数据回归，不是外部专业金标准。新增案例必须说明相关词条 ID、判断依据与负向样例。
 - 外部向量服务只通过 `scripts/retrieval_backends.py::VectorSearchBackend` 注入；不将模型、密钥或向量数据库写入仓库。没有适配器时必须回退到确定性检索。
 - 校验失败时不得覆盖既有 `web/data.js` 或 `dist/atlas_ai.json`。

@@ -7,9 +7,9 @@
 - 22 个服装词条，7 个兼容目录分类
 - 35 个旧版结构标签 + 10 个规范化结构标签 + 48 个三维分类值（服装形态 / 风格主题 / 使用语境）
 - Draft 2020-12 JSON Schema / 标签与三维分类注册表校验
-- P3/P4 语义治理：93 个节点、41 条显式别名、352 个规范化检索词条、12 组多义词项、16 条待审核关系边
+- P3/P4/P5 语义治理：93 个节点、41 条受治理显式别名、352 个规范化检索词项、12 组多义词项、16 条带来源账本的待审核关系边
 - 别名与关系图扩展的可解释检索（含组合筛选、可解释路径及可选向量适配协议；默认非向量）
-- 本地 Web 图鉴与 AI JSON 索引（schema_version 3.3.0）
+- 本地 Web 图鉴与 AI JSON 索引（schema_version 3.4.0）
 - WebP 服装参考图资产（持续补齐中）
 
 ## 快速开始
@@ -28,7 +28,8 @@ python3 scripts/validate.py
 python3 scripts/build_index.py  # 内部会再次执行校验；失败时不会覆盖旧索引
 python3 scripts/query_atlas.py "奶牛纹比基尼" --form form.bikini --theme theme.cow_print --context context.swimwear --mode AND
 python3 scripts/query_atlas.py --path-from "比基尼" --path-to "泳装" --max-depth 2
-python3 scripts/audit_semantics.py  # 多义别名与关系证据状态审计
+python3 scripts/audit_semantics.py  # 多义别名、别名审校与关系来源状态审计
+python3 scripts/evaluate_retrieval.py --output dist/retrieval_eval.json  # 内部检索回归评测
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
 python3 -m unittest discover -s tests -v
@@ -50,6 +51,7 @@ python3 -m unittest discover -s tests -v
 - `docs/P2_STRUCTURE_TAGS.md`：P2 结构标签拆分与兼容迁移记录
 - `docs/P3_SEMANTIC_NETWORK.md`：P3 别名、生命周期、关系图与可解释检索契约
 - `docs/P4_RETRIEVAL.md`：组合筛选、最短关系路径、多义别名诊断与可插拔向量检索协议
+- `docs/P5_TRUST_AND_EVAL.md`：别名审校、关系来源账本、可信度门禁与检索评测
 
 ## 约束
 

@@ -1,0 +1,339 @@
+{
+  "evaluation_version": "1.0.0",
+  "index_schema_version": "3.4.0",
+  "judgment_scope": "internal_entry_metadata",
+  "metrics": {
+    "case_count": 19,
+    "positive_case_count": 18,
+    "negative_case_count": 1,
+    "top1_accuracy": 1.0,
+    "mrr_at_10": 1.0,
+    "recall_at_k": {
+      "1": 0.927778,
+      "3": 0.977778,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "success_at_k": {
+      "1": 1.0,
+      "3": 1.0,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "negative_no_hit_accuracy": 1.0
+  },
+  "cases": [
+    {
+      "case_id": "R01",
+      "query": "奶牛比基尼",
+      "relevant_ids": [
+        "ANI-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "ANI-03",
+        "SWM-01",
+        "SWM-03",
+        "SWM-02",
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R02",
+      "query": "前拉链高开叉泳装",
+      "relevant_ids": [
+        "SWM-04"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-04",
+        "UNI-03",
+        "SWM-01",
+        "ANI-03",
+        "SWM-02",
+        "SWM-03",
+        "ANI-01",
+        "ANI-02",
+        "BND-02",
+        "FAN-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R03",
+      "query": "微型比基尼",
+      "relevant_ids": [
+        "SWM-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-01",
+        "ANI-03",
+        "SWM-03",
+        "SWM-02",
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R04",
+      "query": "鱼骨束腰吊袜套装",
+      "relevant_ids": [
+        "LIN-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R05",
+      "query": "连体网衣 全包丝袜衣",
+      "relevant_ids": [
+        "LIN-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R06",
+      "query": "童贞杀手毛衣",
+      "relevant_ids": [
+        "TRD-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "TRD-01",
+        "TRD-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R07",
+      "query": "情趣护士服",
+      "relevant_ids": [
+        "UNI-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R08",
+      "query": "兔女郎",
+      "relevant_ids": [
+        "ANI-01",
+        "ANI-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "ANI-01",
+        "ANI-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R09",
+      "query": "全包乳胶衣",
+      "relevant_ids": [
+        "BND-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "BND-02",
+        "FAN-01",
+        "FAN-02",
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R10",
+      "query": "O环金属比基尼",
+      "relevant_ids": [
+        "SWM-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-03",
+        "ANI-03",
+        "SWM-01",
+        "SWM-02",
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R11",
+      "query": "高开叉旗袍",
+      "relevant_ids": [
+        "UNI-06"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-06",
+        "ANI-01",
+        "ANI-02",
+        "ANI-03",
+        "FAN-01",
+        "SWM-01",
+        "SWM-02",
+        "SWM-03",
+        "SWM-04",
+        "UNI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R12",
+      "query": "裸体围裙",
+      "relevant_ids": [
+        "UNI-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-02",
+        "UNI-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R13",
+      "query": "经典魅魔装",
+      "relevant_ids": [
+        "FAN-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "FAN-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R14",
+      "query": "OL 秘书职业装",
+      "relevant_ids": [
+        "UNI-05"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-05"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R15",
+      "query": "泳装",
+      "relevant_ids": [
+        "ANI-03",
+        "SWM-01",
+        "SWM-02",
+        "SWM-03",
+        "SWM-04"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-01",
+        "ANI-03",
+        "SWM-02",
+        "SWM-03",
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R16",
+      "query": "high leg cut",
+      "relevant_ids": [
+        "UNI-06"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-06"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R17",
+      "query": "center front zipper",
+      "relevant_ids": [
+        "SWM-04"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R18",
+      "query": "latex",
+      "relevant_ids": [
+        "BND-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "BND-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true
+    },
+    {
+      "case_id": "R19",
+      "query": "不存在的量子甲片",
+      "relevant_ids": [],
+      "expected_empty": true,
+      "ranked_ids": [],
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "hit_at_1": true
+    }
+  ],
+  "limitations": [
+    "这是基于当前 22 条词目的小规模内部回归集，不是外部行业金标准。",
+    "相关性标签由现有条目元数据整理，仍需设计/服装专业人员独立复核。",
+    "此评测衡量确定性检索；尚未评估任何真实向量模型或线上用户行为。"
+  ]
+}

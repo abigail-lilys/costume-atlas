@@ -1,0 +1,234 @@
+{
+  "nodes": 93,
+  "normalized_alias_terms": 352,
+  "ambiguous_alias_terms": 12,
+  "alias_collisions": [
+    {
+      "term": "body harness",
+      "candidates": [
+        {
+          "id": "acc.harness",
+          "kind": "legacy_tag:accessory",
+          "label": "皮革绑带"
+        },
+        {
+          "id": "form.harness",
+          "kind": "facet:garment_forms",
+          "label": "绑带式穿戴结构"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "fishnet",
+      "candidates": [
+        {
+          "id": "mat.fishnet",
+          "kind": "legacy_tag:material",
+          "label": "网眼织物"
+        },
+        {
+          "id": "theme.fishnet",
+          "kind": "facet:style_themes",
+          "label": "网衣主题"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "keyhole cutout",
+      "candidates": [
+        {
+          "id": "cut.keyhole",
+          "kind": "legacy_tag:cut",
+          "label": "胸前钥匙孔/镂空"
+        },
+        {
+          "id": "opening.keyhole",
+          "kind": "structure_tag:opening",
+          "label": "钥匙孔镂空"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "latex",
+      "candidates": [
+        {
+          "id": "mat.latex",
+          "kind": "legacy_tag:material",
+          "label": "乳胶"
+        },
+        {
+          "id": "theme.latex",
+          "kind": "facet:style_themes",
+          "label": "乳胶材质主题"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "lingerie",
+      "candidates": [
+        {
+          "id": "context.lingerie",
+          "kind": "facet:wearing_contexts",
+          "label": "贴身内衣场景"
+        },
+        {
+          "id": "theme.lingerie",
+          "kind": "facet:style_themes",
+          "label": "内衣主题"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "ハイレグ",
+      "candidates": [
+        {
+          "id": "cut.highleg",
+          "kind": "legacy_tag:cut",
+          "label": "高开叉"
+        },
+        {
+          "id": "sil.highleg",
+          "kind": "structure_tag:silhouette",
+          "label": "高开叉轮廓"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "ホルターネック",
+      "candidates": [
+        {
+          "id": "cut.halterneck",
+          "kind": "legacy_tag:cut",
+          "label": "挂脖"
+        },
+        {
+          "id": "sil.halterneck",
+          "kind": "structure_tag:silhouette",
+          "label": "挂脖构型"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "前拉链",
+      "candidates": [
+        {
+          "id": "closure.front_zip",
+          "kind": "structure_tag:closure",
+          "label": "前中拉链"
+        },
+        {
+          "id": "cut.front_zip",
+          "kind": "legacy_tag:cut",
+          "label": "前拉链"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "大露背",
+      "candidates": [
+        {
+          "id": "cut.backless",
+          "kind": "legacy_tag:cut",
+          "label": "大露背"
+        },
+        {
+          "id": "opening.backless",
+          "kind": "structure_tag:opening",
+          "label": "露背开口"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "挂脖",
+      "candidates": [
+        {
+          "id": "cut.halterneck",
+          "kind": "legacy_tag:cut",
+          "label": "挂脖"
+        },
+        {
+          "id": "sil.halterneck",
+          "kind": "structure_tag:silhouette",
+          "label": "挂脖构型"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "金属圆环连接",
+      "candidates": [
+        {
+          "id": "connection.o_ring",
+          "kind": "structure_tag:connection",
+          "label": "O形金属环连接"
+        },
+        {
+          "id": "cut.o_ring",
+          "kind": "legacy_tag:cut",
+          "label": "金属圆环连接"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    },
+    {
+      "term": "高开叉",
+      "candidates": [
+        {
+          "id": "cut.highleg",
+          "kind": "legacy_tag:cut",
+          "label": "高开叉"
+        },
+        {
+          "id": "sil.highleg",
+          "kind": "structure_tag:silhouette",
+          "label": "高开叉轮廓"
+        }
+      ],
+      "assessment": "requires_context_or_typed_filter"
+    }
+  ],
+  "governed_aliases": 41,
+  "alias_review_status": {
+    "needs_review": 41,
+    "verified": 0,
+    "rejected": 0
+  },
+  "alias_lifecycle_status": {
+    "active": 41,
+    "deprecated": 0,
+    "retired": 0
+  },
+  "aliases_with_evidence_records": 0,
+  "aliases_missing_independent_evidence": 41,
+  "relation_edges": 16,
+  "relations_with_evidence_records": 0,
+  "relations_missing_independent_evidence": 16,
+  "relation_review_status": {
+    "needs_review": 16,
+    "verified": 0,
+    "rejected": 0,
+    "missing": 0
+  },
+  "evidence_basis": {
+    "editorial_hypothesis": 16,
+    "curatorial_definition": 0,
+    "corpus_observation": 0,
+    "external_source": 0,
+    "missing": 0
+  },
+  "limitations": [
+    "Alias collisions are reported, not silently auto-resolved.",
+    "Editorial hypotheses are not external evidence and remain marked needs_review.",
+    "Aliases with needs_review remain queryable for compatibility but are not professionally verified.",
+    "This audit performs structural consistency checks, not a human semantic truth review."
+  ]
+}

@@ -120,7 +120,7 @@ def main():
             tag_definitions[field] = dimension.get("items", [])
 
     payload = {
-        "schema_version": "3.3.0",
+        "schema_version": "3.4.0",
         "registry_versions": {
             "entry_schema": "3.1.0",
             "structure_tags": str(tags_doc.get("structure_version", "unknown")),
@@ -129,6 +129,7 @@ def main():
             "legacy_tags": str(tags_doc.get("version", "unknown")),
             "semantic_governance": semantic_registry["version"],
             "relations": semantic_registry["relation_version"],
+            "alias_evidence_governance": "1.0.0",
         },
         "facet_definitions": facet_definitions,
         "tag_definitions": tag_definitions,
@@ -142,6 +143,27 @@ def main():
             ],
             "filter_modes": ["AND", "OR"],
             "graph_path_max_depth_default": 3,
+            "evaluation": {
+                "cases_file": "eval/retrieval_cases.json",
+                "runner": "scripts/evaluate_retrieval.py",
+                "metrics": ["top1_accuracy", "recall_at_k", "success_at_k", "mrr_at_10", "negative_no_hit_accuracy"],
+                "scope": "internal_curated_regression_set_not_external_gold_standard",
+            },
+            "alias_governance": {
+                "version": semantic_registry["version"],
+                "explicit_alias_count": len(tags_doc.get("governance", {}).get("aliases", []) or []),
+                "review_status": semantic_registry["alias_review_summary"],
+                "lifecycle_status": semantic_registry["alias_status_summary"],
+                "policy": "needs_review aliases remain searchable but must not be described as professionally verified; retired aliases are excluded from live resolution.",
+            },
+            "relation_evidence": {
+                "version": semantic_registry["relation_version"],
+                "review_status": {
+                    status: sum(1 for edge in semantic_registry["relations"] if edge.get("review_status") == status)
+                    for status in ("needs_review", "verified", "rejected")
+                },
+                "policy": "verified/rejected relations require reviewer metadata and provenance evidence records.",
+            },
             "vector_adapter": {
                 "available": False,
                 "contract": "scripts/retrieval_backends.py::VectorSearchBackend",

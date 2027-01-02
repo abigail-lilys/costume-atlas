@@ -3,6 +3,8 @@
 import json
 import re
 import sys
+from datetime import datetime
+from urllib.parse import urlparse
 from pathlib import Path
 
 import yaml
@@ -96,6 +98,97 @@ def format_path(parts):
     return ".".join(str(part) for part in parts) if parts else "(root)"
 
 
+def validate_evidence_records(records, label, errors):
+    """Validate provenance records without pretending editorial notes are sources."""
+    if not isinstance(records, list):
+        errors.append(f"[CONFIG] {label} evidence_records 必须是数组")
+        return False
+    valid_kinds = {"external_source", "internal_entry", "corpus_observation", "expert_review", "curatorial_definition"}
+    valid = True
+    for index, record in enumerate(records):
+        prefix = f"[CONFIG] {label} evidence_records[{index}]"
+        if not isinstance(record, dict):
+            errors.append(f"{prefix} 必须是对象")
+            valid = False
+            continue
+        kind = record.get("kind")
+        if kind not in valid_kinds:
+            errors.append(f"{prefix} kind 无效: {kind}")
+            valid = False
+            continue
+        if not str(record.get("title", "")).strip():
+            errors.append(f"{prefix} 缺少 title")
+            valid = False
+        if kind == "external_source":
+            uri = str(record.get("uri", "")).strip()
+            parsed = urlparse(uri)
+            if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                errors.append(f"{prefix} external_source 必须提供有效 http(s) uri")
+                valid = False
+        elif kind == "internal_entry":
+            if not (record.get("entry_id") or record.get("path")):
+                errors.append(f"{prefix} internal_entry 必须提供 entry_id 或 path")
+                valid = False
+        elif kind == "corpus_observation":
+            if not str(record.get("dataset", "")).strip():
+                errors.append(f"{prefix} corpus_observation 必须提供 dataset")
+                valid = False
+            try:
+                if int(record.get("sample_size", 0)) < 1:
+                    raise ValueError
+            except (TypeError, ValueError):
+                errors.append(f"{prefix} corpus_observation sample_size 必须为正整数")
+                valid = False
+        elif kind == "expert_review":
+            if not str(record.get("reviewer", "")).strip():
+                errors.append(f"{prefix} expert_review 必须提供 reviewer")
+                valid = False
+            if not parse_iso_date(record.get("reviewed_at")):
+                errors.append(f"{prefix} expert_review 必须提供 ISO 日期 reviewed_at")
+                valid = False
+        elif kind == "curatorial_definition":
+            if not str(record.get("curator", "")).strip() or not parse_iso_date(record.get("recorded_at")):
+                errors.append(f"{prefix} curatorial_definition 必须提供 curator 与 ISO 日期 recorded_at")
+                valid = False
+    return valid
+
+
+def parse_iso_date(value):
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return True
+    except ValueError:
+        return False
+
+
+def validate_evidence_basis_match(evidence_basis, evidence_records, label, errors):
+    """Ensure the declared evidence basis is represented by an appropriate record."""
+    expected_kind = {
+        "external_source": "external_source",
+        "corpus_observation": "corpus_observation",
+        "curatorial_definition": "curatorial_definition",
+    }.get(evidence_basis)
+    if expected_kind and not any(
+        isinstance(record, dict) and record.get("kind") == expected_kind
+        for record in (evidence_records or [])
+    ):
+        errors.append(f"[CONFIG] {label} evidence_basis={evidence_basis} 缺少匹配的 {expected_kind} 来源记录")
+
+
+def validate_review_gate(review_status, evidence_basis, evidence_records, reviewed_by, reviewed_at, label, errors):
+    """A reviewed/verified decision must be attributable and backed by records."""
+    if review_status not in {"verified", "rejected"}:
+        return
+    if not str(reviewed_by or "").strip() or not parse_iso_date(reviewed_at):
+        errors.append(f"[CONFIG] {label} 已审核/驳回时必须提供 reviewer 与 ISO 日期")
+    if not evidence_records:
+        errors.append(f"[CONFIG] {label} 不得在没有 provenance evidence_records 时完成审核")
+    if review_status == "verified" and evidence_basis == "editorial_hypothesis":
+        errors.append(f"[CONFIG] {label} 的编辑假设不得标记为 verified")
+
+
 def main():
     errors = []
     warnings = []
@@ -182,6 +275,9 @@ def main():
 
     explicit_aliases = governance.get("aliases", []) or []
     explicit_alias_terms = {}
+    valid_review_statuses = {"needs_review", "verified", "rejected"}
+    valid_alias_statuses = {"active", "deprecated", "retired"}
+    valid_evidence_bases = {"editorial_hypothesis", "curatorial_definition", "corpus_observation", "external_source"}
     for alias in explicit_aliases:
         term = str(alias.get("term", "")).strip()
         target = str(alias.get("target", ""))
@@ -194,12 +290,32 @@ def main():
             errors.append(f"[CONFIG] 别名 {term!r} 指向未注册节点: {target}")
         if locale not in {"zh-Hans", "zh-Hant", "ja", "en", "und"}:
             errors.append(f"[CONFIG] 别名 {term!r} 的 locale 无效: {locale}")
-        if normalized in explicit_alias_terms and explicit_alias_terms[normalized] != target:
+        alias_key = (normalized, locale)
+        if alias_key in explicit_alias_terms:
             errors.append(
-                f"[CONFIG] 显式别名存在歧义: {term!r} -> "
-                f"{explicit_alias_terms[normalized]} / {target}"
+                f"[CONFIG] 显式别名在同一 locale 下重复或冲突: {term!r} ({locale}) -> "
+                f"{explicit_alias_terms[alias_key]} / {target}"
             )
-        explicit_alias_terms[normalized] = target
+        explicit_alias_terms[alias_key] = target
+        alias_status = alias.get("status")
+        review_status = alias.get("review_status")
+        evidence_basis = alias.get("evidence_basis")
+        if alias_status not in valid_alias_statuses:
+            errors.append(f"[CONFIG] 别名 {term!r} status 无效或缺失: {alias_status}")
+        if review_status not in valid_review_statuses:
+            errors.append(f"[CONFIG] 别名 {term!r} review_status 无效或缺失: {review_status}")
+        if evidence_basis not in valid_evidence_bases:
+            errors.append(f"[CONFIG] 别名 {term!r} evidence_basis 无效或缺失: {evidence_basis}")
+        if review_status == "needs_review" and not str(alias.get("evidence_gap", "")).strip():
+            errors.append(f"[CONFIG] 待审核别名 {term!r} 必须说明 evidence_gap")
+        validate_evidence_records(alias.get("evidence_records", []), f"别名 {term!r}", errors)
+        validate_evidence_basis_match(evidence_basis, alias.get("evidence_records") or [], f"别名 {term!r}", errors)
+        if alias_status in {"deprecated", "retired"} and not str(alias.get("reason", "")).strip():
+            errors.append(f"[CONFIG] 别名 {term!r} 进入 {alias_status} 状态时必须填写 reason")
+        validate_review_gate(
+            review_status, evidence_basis, alias.get("evidence_records") or [],
+            alias.get("reviewed_by"), alias.get("reviewed_at"), f"别名 {term!r}", errors,
+        )
         if target in overrides and (overrides[target] or {}).get("status") == "retired":
             errors.append(f"[CONFIG] 别名 {term!r} 不得指向 retired 节点: {target}")
 
@@ -237,6 +353,20 @@ def main():
             errors.append(f"[CONFIG] 关系 review_status 无效或缺失: {source} {relation_id} {target}")
         if edge.get("review_status") == "verified" and edge.get("evidence_basis") == "editorial_hypothesis":
             errors.append(f"[CONFIG] 编辑假设不得标记为 verified: {source} {relation_id} {target}")
+        if edge.get("review_status") == "needs_review" and not str(edge.get("evidence_gap", "")).strip():
+            errors.append(f"[CONFIG] 待审核关系必须说明 evidence_gap: {source} {relation_id} {target}")
+        validate_evidence_records(
+            edge.get("evidence_records", []), f"关系 {source} {relation_id} {target}", errors
+        )
+        validate_evidence_basis_match(
+            edge.get("evidence_basis"), edge.get("evidence_records") or [],
+            f"关系 {source} {relation_id} {target}", errors,
+        )
+        validate_review_gate(
+            edge.get("review_status"), edge.get("evidence_basis"), edge.get("evidence_records") or [],
+            edge.get("reviewed_by"), edge.get("reviewed_at"),
+            f"关系 {source} {relation_id} {target}", errors,
+        )
         config = relation_types[relation_id]
         pair = tuple(sorted((str(source), str(target)))) if config.get("symmetric") else (source, target)
         signature = (relation_id, pair)

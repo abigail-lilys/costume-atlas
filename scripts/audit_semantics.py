@@ -32,7 +32,22 @@ def main():
         "normalized_alias_terms": len(registry["alias_index"]),
         "ambiguous_alias_terms": len(collisions),
         "alias_collisions": collisions,
+        "governed_aliases": len(tags.get("governance", {}).get("aliases", []) or []),
+        "alias_review_status": registry.get("alias_review_summary", {}),
+        "alias_lifecycle_status": registry.get("alias_status_summary", {}),
+        "aliases_with_evidence_records": sum(
+            1 for alias in (tags.get("governance", {}).get("aliases", []) or [])
+            if alias.get("evidence_records")
+        ),
+        "aliases_missing_independent_evidence": sum(
+            1 for alias in (tags.get("governance", {}).get("aliases", []) or [])
+            if alias.get("review_status") == "needs_review" and not alias.get("evidence_records")
+        ),
         "relation_edges": len(edges),
+        "relations_with_evidence_records": sum(1 for edge in edges if edge.get("evidence_records")),
+        "relations_missing_independent_evidence": sum(
+            1 for edge in edges if edge.get("review_status") == "needs_review" and not edge.get("evidence_records")
+        ),
         "relation_review_status": {
             status: sum(1 for edge in edges if edge.get("review_status") == status)
             for status in ("needs_review", "verified", "rejected", "missing")
@@ -44,6 +59,7 @@ def main():
         "limitations": [
             "Alias collisions are reported, not silently auto-resolved.",
             "Editorial hypotheses are not external evidence and remain marked needs_review.",
+            "Aliases with needs_review remain queryable for compatibility but are not professionally verified.",
             "This audit performs structural consistency checks, not a human semantic truth review.",
         ],
     }
