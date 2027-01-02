@@ -26,7 +26,7 @@
 * 每条待补图含：brief、结构要点、`tension_checklist`、验收清单、许可/来源元数据槽位；UNI-06 另嵌入经校验的 master art direction，含显式 canonical taxonomy contract、盘扣闭合语义、穿着者左右投影约定与独立 prompt pack；**没有**创建占位图
 * **1.1.0 政策（保留）**：
   * 不再对 `anatomy_notes` 做强制降敏改写，保留词条原文结构描述
-  * `coverage_constraints` 按 `exposure_level` 分级；高暴露允许咬合/撑开/大面积留白，仍要求成年角色并禁止性行为描写
+  * `coverage_constraints` 按 `exposure_level` 分级；高暴露允许咬合/撑开/大面积留白，仍要求成年角色
   * 验收同时对照 `docs/ASSET_PRODUCTION_SPEC.md` 与 `docs/IMAGE_CREATION_GUIDE.md`
 * P2–P5 未修改图像资产；P6 仅生成任务队列，不生成或替换图片
 
