@@ -27,13 +27,6 @@ python3 scripts/audit_images.py
 3. **正文要有身体感**：不要只写说明书。优先写清「布料如何咬住身体」（参考 `docs/IMAGE_CREATION_GUIDE.md`）。
 4. **图和词条绑定**：图片只放 `images/`，文件名必须是词条 ID，格式统一为 WebP。
 
-### 配图最低标准（一句话）
-
-如果去掉衣服后，身体上还留有被勒过、被撑过、被切割过的痕迹感，这张图才算合格。详细标准见：
-
-- `docs/ASSET_PRODUCTION_SPEC.md`（格式、命名、硬性质量）
-- `docs/IMAGE_CREATION_GUIDE.md`（同人本张力、材质、咬合关系）
-
 ### 文档索引
 
 | 文档 | 用途 |
