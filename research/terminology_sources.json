@@ -1,0 +1,81 @@
+{
+  "registry_version": "1.0.0",
+  "purpose": "P6 terminology research candidates. These records are source leads for human review, not approvals or automatic evidence upgrades.",
+  "accessed_date": "2027-01-02",
+  "sources": [
+    {
+      "source_id": "SRC-JP-FSNAP-HALTER-01",
+      "title": "ホルターネックとは？イラスト付きで解説",
+      "publisher": "FASHIONSNAP",
+      "url": "https://www.fashionsnap.com/dictionary/halter-neck/",
+      "language": "ja",
+      "source_type": "fashion_glossary_with_named_academic_reviewer",
+      "publication_date": null,
+      "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
+      "supports": ["sil.halterneck"],
+      "support_summary": "解释由前身衣片或肩带绕颈支撑的领口构型，并说明肩背开放特征。",
+      "limitations": "可作为日文术语与基本构型的候选依据；不能单独证明本项目的所有中文别名，也不能证明任何搭配关系。"
+    },
+    {
+      "source_id": "SRC-JP-FSNAP-STRAPLESS-01",
+      "title": "ストラップレスネックとは？イラスト付きで解説",
+      "publisher": "FASHIONSNAP",
+      "url": "https://www.fashionsnap.com/dictionary/strapless-neck/",
+      "language": "ja",
+      "source_type": "fashion_glossary_with_named_academic_reviewer",
+      "publication_date": null,
+      "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
+      "supports": ["sil.strapless"],
+      "support_summary": "定义无肩带领口，说明肩臂及胸上部的露出特征。",
+      "limitations": "可作为日文术语与轮廓定义的候选依据；不能自动认证本项目所有中文别名或具体服装条目的标注。"
+    },
+    {
+      "source_id": "SRC-JP-FSNAP-HALTER-KEYHOLE-01",
+      "title": "ホルターキーホールネックとは？イラスト付きで解説",
+      "publisher": "FASHIONSNAP",
+      "url": "https://www.fashionsnap.com/dictionary/halter-keyhole-neck/",
+      "language": "ja",
+      "source_type": "fashion_glossary_with_named_academic_reviewer",
+      "publication_date": null,
+      "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
+      "supports": ["opening.keyhole", "sil.halterneck"],
+      "support_summary": "描述挂脖构型中央具有钥匙孔状开口的复合领口。",
+      "limitations": "只支持特定复合构型的术语候选；不能单独覆盖所有位置、形状与用途的 keyhole opening。"
+    },
+    {
+      "source_id": "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01",
+      "title": "ホルター・ネックライン（ブリタニカ国際大百科事典 小項目事典）",
+      "publisher": "コトバンク / ブリタニカ国際大百科事典 小項目事典",
+      "url": "https://kotobank.jp/word/%E3%81%BB%E3%82%8B%E3%81%9F%E3%83%BC%E3%81%AD%E3%81%A4%E3%81%8F%E3%82%89%E3%81%84%E3%82%93-162624",
+      "language": "ja",
+      "source_type": "encyclopedia_entry_republished_by_dictionary_platform",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": ["sil.halterneck"],
+      "support_summary": "将 halter neckline 解释为衣物从颈部悬挂、肩背开放的领口形态。",
+      "limitations": "为辞典平台转载的百科词条；需审校人判断其适用范围及词条版本信息。"
+    },
+    {
+      "source_id": "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01",
+      "title": "ホルタートップ（デジタル大辞泉）",
+      "publisher": "コトバンク / 小学館デジタル大辞泉",
+      "url": "https://kotobank.jp/word/%E3%81%BB%E3%82%8B%E3%81%9F%E3%83%BC%E3%81%A8%E3%81%A4%E3%81%B7-631674",
+      "language": "ja",
+      "source_type": "dictionary_entry_republished_by_dictionary_platform",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": ["sil.halterneck"],
+      "support_summary": "将 halter top 解释为以颈部悬挂式领口为特征的服装，并列举晚礼服与泳装场景。",
+      "limitations": "可作术语候选来源；不用于确认本项目的特定商品分类或语境枚举。"
+    }
+  ],
+  "review_policy": {
+    "source_candidate_is_not_verified_evidence": true,
+    "required_human_actions": [
+      "核对来源实际支持的定义范围，而不是只看术语相似。",
+      "检查来源作者、编辑/审稿信息、版本与访问日期。",
+      "判断目标中文、日文、英文别名是否是准确同义词，而非近义或局部复合词。",
+      "仅在项目指定审核人完成判断后，才向别名或关系记录写入 evidence_records 并更新 review_status。"
+    ]
+  }
+}

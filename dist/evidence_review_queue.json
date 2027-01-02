@@ -1,0 +1,1167 @@
+{
+  "queue_version": "1.0.0",
+  "source_registry_version": "1.0.0",
+  "generated_from": [
+    "schemas/tags.yaml",
+    "schemas/relations.yaml",
+    "research/terminology_sources.json",
+    "research/terminology_candidate_assessments.json"
+  ],
+  "summary": {
+    "alias_items": 41,
+    "relation_items": 16,
+    "total_review_items": 57,
+    "aliases_with_candidate_sources": 9,
+    "relations_with_candidate_sources": 0,
+    "aliases_verified": 0,
+    "relations_verified": 0,
+    "warning": "候选来源不是已验证证据。不得仅因 source_id 被列入候选队列而更新 YAML 的 evidence_records 或 review_status。"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-JP-FSNAP-HALTER-01",
+      "title": "ホルターネックとは？イラスト付きで解説",
+      "publisher": "FASHIONSNAP",
+      "url": "https://www.fashionsnap.com/dictionary/halter-neck/",
+      "language": "ja",
+      "source_type": "fashion_glossary_with_named_academic_reviewer",
+      "publication_date": null,
+      "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
+      "supports": [
+        "sil.halterneck"
+      ],
+      "support_summary": "解释由前身衣片或肩带绕颈支撑的领口构型，并说明肩背开放特征。",
+      "limitations": "可作为日文术语与基本构型的候选依据；不能单独证明本项目的所有中文别名，也不能证明任何搭配关系。"
+    },
+    {
+      "source_id": "SRC-JP-FSNAP-STRAPLESS-01",
+      "title": "ストラップレスネックとは？イラスト付きで解説",
+      "publisher": "FASHIONSNAP",
+      "url": "https://www.fashionsnap.com/dictionary/strapless-neck/",
+      "language": "ja",
+      "source_type": "fashion_glossary_with_named_academic_reviewer",
+      "publication_date": null,
+      "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
+      "supports": [
+        "sil.strapless"
+      ],
+      "support_summary": "定义无肩带领口，说明肩臂及胸上部的露出特征。",
+      "limitations": "可作为日文术语与轮廓定义的候选依据；不能自动认证本项目所有中文别名或具体服装条目的标注。"
+    },
+    {
+      "source_id": "SRC-JP-FSNAP-HALTER-KEYHOLE-01",
+      "title": "ホルターキーホールネックとは？イラスト付きで解説",
+      "publisher": "FASHIONSNAP",
+      "url": "https://www.fashionsnap.com/dictionary/halter-keyhole-neck/",
+      "language": "ja",
+      "source_type": "fashion_glossary_with_named_academic_reviewer",
+      "publication_date": null,
+      "reviewer": "中川麻子（大妻女子大学家政学部被服学科 准教授）",
+      "supports": [
+        "opening.keyhole",
+        "sil.halterneck"
+      ],
+      "support_summary": "描述挂脖构型中央具有钥匙孔状开口的复合领口。",
+      "limitations": "只支持特定复合构型的术语候选；不能单独覆盖所有位置、形状与用途的 keyhole opening。"
+    },
+    {
+      "source_id": "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01",
+      "title": "ホルター・ネックライン（ブリタニカ国際大百科事典 小項目事典）",
+      "publisher": "コトバンク / ブリタニカ国際大百科事典 小項目事典",
+      "url": "https://kotobank.jp/word/%E3%81%BB%E3%82%8B%E3%81%9F%E3%83%BC%E3%81%AD%E3%81%A4%E3%81%8F%E3%82%89%E3%81%84%E3%82%93-162624",
+      "language": "ja",
+      "source_type": "encyclopedia_entry_republished_by_dictionary_platform",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "sil.halterneck"
+      ],
+      "support_summary": "将 halter neckline 解释为衣物从颈部悬挂、肩背开放的领口形态。",
+      "limitations": "为辞典平台转载的百科词条；需审校人判断其适用范围及词条版本信息。"
+    },
+    {
+      "source_id": "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01",
+      "title": "ホルタートップ（デジタル大辞泉）",
+      "publisher": "コトバンク / 小学館デジタル大辞泉",
+      "url": "https://kotobank.jp/word/%E3%81%BB%E3%82%8B%E3%81%9F%E3%83%BC%E3%81%A8%E3%81%A4%E3%81%B7-631674",
+      "language": "ja",
+      "source_type": "dictionary_entry_republished_by_dictionary_platform",
+      "publication_date": null,
+      "reviewer": null,
+      "supports": [
+        "sil.halterneck"
+      ],
+      "support_summary": "将 halter top 解释为以颈部悬挂式领口为特征的服装，并列举晚礼服与泳装场景。",
+      "limitations": "可作术语候选来源；不用于确认本项目的特定商品分类或语境枚举。"
+    }
+  ],
+  "aliases": [
+    {
+      "queue_id": "alias:sil.highleg:zh-Hans:高腿剪裁",
+      "record_type": "alias",
+      "term": "高腿剪裁",
+      "locale": "zh-Hans",
+      "target": "sil.highleg",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.highleg:zh-Hans:高腿口",
+      "record_type": "alias",
+      "term": "高腿口",
+      "locale": "zh-Hans",
+      "target": "sil.highleg",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.highleg:en:high leg cut",
+      "record_type": "alias",
+      "term": "high leg cut",
+      "locale": "en",
+      "target": "sil.highleg",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.highleg:ja:ハイレグ",
+      "record_type": "alias",
+      "term": "ハイレグ",
+      "locale": "ja",
+      "target": "sil.highleg",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.halterneck:zh-Hans:颈后挂带",
+      "record_type": "alias",
+      "term": "颈后挂带",
+      "locale": "zh-Hans",
+      "target": "sil.halterneck",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-HALTER-01",
+        "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01",
+        "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01",
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
+      "candidate_scope": "日文术语ホルターネック及其基本颈部支撑构型",
+      "pending_questions": [
+        "中文别名‘挂脖’是否在所有本项目语境中等同于 halter neckline？",
+        "‘颈后挂带’是否需要区分 halter strap 与 halter neckline？",
+        "不同服装类型中的背部开放程度是否属于定义必要条件？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.halterneck:en:halter neckline",
+      "record_type": "alias",
+      "term": "halter neckline",
+      "locale": "en",
+      "target": "sil.halterneck",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-HALTER-01",
+        "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01",
+        "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01",
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
+      "candidate_scope": "日文术语ホルターネック及其基本颈部支撑构型",
+      "pending_questions": [
+        "中文别名‘挂脖’是否在所有本项目语境中等同于 halter neckline？",
+        "‘颈后挂带’是否需要区分 halter strap 与 halter neckline？",
+        "不同服装类型中的背部开放程度是否属于定义必要条件？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.strapless:zh-Hans:抹胸式",
+      "record_type": "alias",
+      "term": "抹胸式",
+      "locale": "zh-Hans",
+      "target": "sil.strapless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-STRAPLESS-01"
+      ],
+      "candidate_scope": "日文术语ストラップレスネック及无肩带领口特征",
+      "pending_questions": [
+        "‘抹胸’在中文服装语境中是否总是等同于 strapless neckline？",
+        "是否需要区分 tube top、bandeau 与 strapless dress？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.strapless:zh-Hans:无肩带上身",
+      "record_type": "alias",
+      "term": "无肩带上身",
+      "locale": "zh-Hans",
+      "target": "sil.strapless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-STRAPLESS-01"
+      ],
+      "candidate_scope": "日文术语ストラップレスネック及无肩带领口特征",
+      "pending_questions": [
+        "‘抹胸’在中文服装语境中是否总是等同于 strapless neckline？",
+        "是否需要区分 tube top、bandeau 与 strapless dress？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.keyhole:zh-Hans:领口钥匙孔",
+      "record_type": "alias",
+      "term": "领口钥匙孔",
+      "locale": "zh-Hans",
+      "target": "opening.keyhole",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
+      "candidate_scope": "挂脖领口中央的钥匙孔状复合开口",
+      "pending_questions": [
+        "该来源支持特定复合领口，不能单独覆盖所有 keyhole opening；需要独立通用定义来源。",
+        "是否需要按开口位置（前领、后领、胸前）细分？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.keyhole:en:keyhole cutout",
+      "record_type": "alias",
+      "term": "keyhole cutout",
+      "locale": "en",
+      "target": "opening.keyhole",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
+      "candidate_scope": "挂脖领口中央的钥匙孔状复合开口",
+      "pending_questions": [
+        "该来源支持特定复合领口，不能单独覆盖所有 keyhole opening；需要独立通用定义来源。",
+        "是否需要按开口位置（前领、后领、胸前）细分？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.backless:zh-Hans:大露背",
+      "record_type": "alias",
+      "term": "大露背",
+      "locale": "zh-Hans",
+      "target": "opening.backless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.backless:en:open back",
+      "record_type": "alias",
+      "term": "open back",
+      "locale": "en",
+      "target": "opening.backless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.sideboob:zh-Hans:侧胸镂空",
+      "record_type": "alias",
+      "term": "侧胸镂空",
+      "locale": "zh-Hans",
+      "target": "opening.sideboob",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.underboob:zh-Hans:下胸镂空",
+      "record_type": "alias",
+      "term": "下胸镂空",
+      "locale": "zh-Hans",
+      "target": "opening.underboob",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.crotchless:zh-Hans:裆部镂空",
+      "record_type": "alias",
+      "term": "裆部镂空",
+      "locale": "zh-Hans",
+      "target": "opening.crotchless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:closure.front_zip:zh-Hans:前中拉链",
+      "record_type": "alias",
+      "term": "前中拉链",
+      "locale": "zh-Hans",
+      "target": "closure.front_zip",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:closure.front_zip:en:center front zipper",
+      "record_type": "alias",
+      "term": "center front zipper",
+      "locale": "en",
+      "target": "closure.front_zip",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:connection.o_ring:zh-Hans:O形环",
+      "record_type": "alias",
+      "term": "O形环",
+      "locale": "zh-Hans",
+      "target": "connection.o_ring",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:connection.o_ring:zh-Hans:金属圆环连接",
+      "record_type": "alias",
+      "term": "金属圆环连接",
+      "locale": "zh-Hans",
+      "target": "connection.o_ring",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:theme.cow_print:zh-Hans:奶牛纹",
+      "record_type": "alias",
+      "term": "奶牛纹",
+      "locale": "zh-Hans",
+      "target": "theme.cow_print",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:theme.cow_print:zh-Hans:奶牛斑纹",
+      "record_type": "alias",
+      "term": "奶牛斑纹",
+      "locale": "zh-Hans",
+      "target": "theme.cow_print",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:theme.cow_print:en:bovine print",
+      "record_type": "alias",
+      "term": "bovine print",
+      "locale": "en",
+      "target": "theme.cow_print",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:theme.animal_motif:zh-Hans:动物纹样",
+      "record_type": "alias",
+      "term": "动物纹样",
+      "locale": "zh-Hans",
+      "target": "theme.animal_motif",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:theme.maid:zh-Hans:女仆装",
+      "record_type": "alias",
+      "term": "女仆装",
+      "locale": "zh-Hans",
+      "target": "theme.maid",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:theme.medical_uniform:zh-Hans:护士服",
+      "record_type": "alias",
+      "term": "护士服",
+      "locale": "zh-Hans",
+      "target": "theme.medical_uniform",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:mat.fishnet:zh-Hans:网眼织物",
+      "record_type": "alias",
+      "term": "网眼织物",
+      "locale": "zh-Hans",
+      "target": "mat.fishnet",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:mat.latex:zh-Hans:乳胶面料",
+      "record_type": "alias",
+      "term": "乳胶面料",
+      "locale": "zh-Hans",
+      "target": "mat.latex",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:form.sweater:zh-Hans:针织衫",
+      "record_type": "alias",
+      "term": "针织衫",
+      "locale": "zh-Hans",
+      "target": "form.sweater",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:form.bodysuit:zh-Hans:连身紧身衣",
+      "record_type": "alias",
+      "term": "连身紧身衣",
+      "locale": "zh-Hans",
+      "target": "form.bodysuit",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:context.swimwear:zh-Hans:泳池海滩穿搭",
+      "record_type": "alias",
+      "term": "泳池海滩穿搭",
+      "locale": "zh-Hans",
+      "target": "context.swimwear",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:context.swimwear:zh-Hans:泳装",
+      "record_type": "alias",
+      "term": "泳装",
+      "locale": "zh-Hans",
+      "target": "context.swimwear",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.highleg:zh-Hans:高开叉",
+      "record_type": "alias",
+      "term": "高开叉",
+      "locale": "zh-Hans",
+      "target": "sil.highleg",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.halterneck:zh-Hans:挂脖",
+      "record_type": "alias",
+      "term": "挂脖",
+      "locale": "zh-Hans",
+      "target": "sil.halterneck",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-HALTER-01",
+        "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01",
+        "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01",
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
+      "candidate_scope": "日文术语ホルターネック及其基本颈部支撑构型",
+      "pending_questions": [
+        "中文别名‘挂脖’是否在所有本项目语境中等同于 halter neckline？",
+        "‘颈后挂带’是否需要区分 halter strap 与 halter neckline？",
+        "不同服装类型中的背部开放程度是否属于定义必要条件？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:sil.strapless:zh-Hans:抹胸",
+      "record_type": "alias",
+      "term": "抹胸",
+      "locale": "zh-Hans",
+      "target": "sil.strapless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-STRAPLESS-01"
+      ],
+      "candidate_scope": "日文术语ストラップレスネック及无肩带领口特征",
+      "pending_questions": [
+        "‘抹胸’在中文服装语境中是否总是等同于 strapless neckline？",
+        "是否需要区分 tube top、bandeau 与 strapless dress？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.keyhole:zh-Hans:钥匙孔镂空",
+      "record_type": "alias",
+      "term": "钥匙孔镂空",
+      "locale": "zh-Hans",
+      "target": "opening.keyhole",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [
+        "SRC-JP-FSNAP-HALTER-KEYHOLE-01"
+      ],
+      "candidate_scope": "挂脖领口中央的钥匙孔状复合开口",
+      "pending_questions": [
+        "该来源支持特定复合领口，不能单独覆盖所有 keyhole opening；需要独立通用定义来源。",
+        "是否需要按开口位置（前领、后领、胸前）细分？"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.backless:zh-Hans:露背",
+      "record_type": "alias",
+      "term": "露背",
+      "locale": "zh-Hans",
+      "target": "opening.backless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.sideboob:zh-Hans:侧胸开口",
+      "record_type": "alias",
+      "term": "侧胸开口",
+      "locale": "zh-Hans",
+      "target": "opening.sideboob",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.underboob:zh-Hans:下胸开口",
+      "record_type": "alias",
+      "term": "下胸开口",
+      "locale": "zh-Hans",
+      "target": "opening.underboob",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:opening.crotchless:zh-Hans:开裆",
+      "record_type": "alias",
+      "term": "开裆",
+      "locale": "zh-Hans",
+      "target": "opening.crotchless",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:closure.front_zip:zh-Hans:前拉链",
+      "record_type": "alias",
+      "term": "前拉链",
+      "locale": "zh-Hans",
+      "target": "closure.front_zip",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    },
+    {
+      "queue_id": "alias:connection.o_ring:zh-Hans:O形环连接",
+      "record_type": "alias",
+      "term": "O形环连接",
+      "locale": "zh-Hans",
+      "target": "connection.o_ring",
+      "lifecycle_status": "active",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "内部整理的候选别名，尚无独立术语来源或专业审校记录。",
+      "candidate_source_ids": [],
+      "candidate_scope": "尚未检索到可直接支持此别名的候选来源。",
+      "pending_questions": [
+        "检索独立词典、专业教材或专家审核，并确认语义范围。"
+      ],
+      "next_action": "human_review_before_any_status_change"
+    }
+  ],
+  "relations": [
+    {
+      "queue_id": "relation:theme.cow_print:narrower_than:theme.animal_motif",
+      "record_type": "relation",
+      "source": "theme.cow_print",
+      "relation_type": "narrower_than",
+      "target": "theme.animal_motif",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:form.catsuit:narrower_than:form.bodysuit",
+      "record_type": "relation",
+      "source": "form.catsuit",
+      "relation_type": "narrower_than",
+      "target": "form.bodysuit",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:form.bikini:commonly_combined_with:context.swimwear",
+      "record_type": "relation",
+      "source": "form.bikini",
+      "relation_type": "commonly_combined_with",
+      "target": "context.swimwear",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:form.qipao:commonly_combined_with:theme.east_asian_traditional",
+      "record_type": "relation",
+      "source": "form.qipao",
+      "relation_type": "commonly_combined_with",
+      "target": "theme.east_asian_traditional",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:form.corset:commonly_combined_with:theme.corset",
+      "record_type": "relation",
+      "source": "form.corset",
+      "relation_type": "commonly_combined_with",
+      "target": "theme.corset",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:form.harness:commonly_combined_with:theme.bondage",
+      "record_type": "relation",
+      "source": "form.harness",
+      "relation_type": "commonly_combined_with",
+      "target": "theme.bondage",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:mat.latex:commonly_combined_with:theme.latex",
+      "record_type": "relation",
+      "source": "mat.latex",
+      "relation_type": "commonly_combined_with",
+      "target": "theme.latex",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:mat.fishnet:commonly_combined_with:theme.fishnet",
+      "record_type": "relation",
+      "source": "mat.fishnet",
+      "relation_type": "commonly_combined_with",
+      "target": "theme.fishnet",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:form.sweater:commonly_combined_with:theme.viral_knitwear",
+      "record_type": "relation",
+      "source": "form.sweater",
+      "relation_type": "commonly_combined_with",
+      "target": "theme.viral_knitwear",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:connection.o_ring:commonly_combined_with:theme.hardware_accent",
+      "record_type": "relation",
+      "source": "connection.o_ring",
+      "relation_type": "commonly_combined_with",
+      "target": "theme.hardware_accent",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:theme.lingerie:commonly_combined_with:context.lingerie",
+      "record_type": "relation",
+      "source": "theme.lingerie",
+      "relation_type": "commonly_combined_with",
+      "target": "context.lingerie",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:theme.office_wear:commonly_combined_with:context.office_fashion",
+      "record_type": "relation",
+      "source": "theme.office_wear",
+      "relation_type": "commonly_combined_with",
+      "target": "context.office_fashion",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:theme.medical_uniform:commonly_combined_with:context.occupational_roleplay",
+      "record_type": "relation",
+      "source": "theme.medical_uniform",
+      "relation_type": "commonly_combined_with",
+      "target": "context.occupational_roleplay",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:sil.halterneck:commonly_combined_with:opening.backless",
+      "record_type": "relation",
+      "source": "sil.halterneck",
+      "relation_type": "commonly_combined_with",
+      "target": "opening.backless",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:theme.minimalist_swimwear:commonly_combined_with:context.swimwear",
+      "record_type": "relation",
+      "source": "theme.minimalist_swimwear",
+      "relation_type": "commonly_combined_with",
+      "target": "context.swimwear",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    },
+    {
+      "queue_id": "relation:mat.latex:conflicts_with:mat.ribbed_knit",
+      "record_type": "relation",
+      "source": "mat.latex",
+      "relation_type": "conflicts_with",
+      "target": "mat.ribbed_knit",
+      "review_status": "needs_review",
+      "evidence_basis": "editorial_hypothesis",
+      "existing_evidence_record_count": 0,
+      "evidence_gap": "当前仅有编辑性解释，尚无独立来源或专家审核；不得作为已证实事实。",
+      "candidate_source_ids": [],
+      "pending_questions": [
+        "该关系描述的是定义关系、常见共现、包含关系还是设计判断？",
+        "是否有直接来源支持关系本身，而不仅是两个端点术语各自存在？",
+        "若只能由现有词条观察得到，应使用 corpus_observation 并记录样本范围；否则保持待审核。"
+      ],
+      "next_action": "human_review_relation_claim_and_source"
+    }
+  ]
+}

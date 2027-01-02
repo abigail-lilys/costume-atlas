@@ -1,0 +1,24 @@
+{
+  "assessment_version": "1.0.0",
+  "status": "candidate_sources_pending_human_review",
+  "assessments": [
+    {
+      "node_id": "sil.halterneck",
+      "source_ids": ["SRC-JP-FSNAP-HALTER-01", "SRC-JP-KOTOBANK-BRITANNICA-HALTER-01", "SRC-JP-KOTOBANK-SHOGAKUKAN-HALTER-TOP-01", "SRC-JP-FSNAP-HALTER-KEYHOLE-01"],
+      "candidate_scope": "日文术语ホルターネック及其基本颈部支撑构型",
+      "pending_questions": ["中文别名‘挂脖’是否在所有本项目语境中等同于 halter neckline？", "‘颈后挂带’是否需要区分 halter strap 与 halter neckline？", "不同服装类型中的背部开放程度是否属于定义必要条件？"]
+    },
+    {
+      "node_id": "sil.strapless",
+      "source_ids": ["SRC-JP-FSNAP-STRAPLESS-01"],
+      "candidate_scope": "日文术语ストラップレスネック及无肩带领口特征",
+      "pending_questions": ["‘抹胸’在中文服装语境中是否总是等同于 strapless neckline？", "是否需要区分 tube top、bandeau 与 strapless dress？"]
+    },
+    {
+      "node_id": "opening.keyhole",
+      "source_ids": ["SRC-JP-FSNAP-HALTER-KEYHOLE-01"],
+      "candidate_scope": "挂脖领口中央的钥匙孔状复合开口",
+      "pending_questions": ["该来源支持特定复合领口，不能单独覆盖所有 keyhole opening；需要独立通用定义来源。", "是否需要按开口位置（前领、后领、胸前）细分？"]
+    }
+  ]
+}

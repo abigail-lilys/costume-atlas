@@ -124,17 +124,18 @@ class P5RetrievalEvaluationTests(unittest.TestCase):
         cases = json.loads((ROOT / "eval" / "retrieval_cases.json").read_text(encoding="utf-8"))
         report = evaluate(payload, cases, limit=10)
         metrics = report["metrics"]
-        self.assertEqual(metrics["case_count"], 19)
-        self.assertEqual(metrics["positive_case_count"], 18)
+        self.assertEqual(metrics["case_count"], 65)
+        self.assertEqual(metrics["positive_case_count"], 61)
         self.assertEqual(metrics["negative_no_hit_accuracy"], 1.0)
         self.assertGreaterEqual(metrics["mrr_at_10"], cases["metrics"]["minimum_mrr_at_10"])
         self.assertGreaterEqual(metrics["recall_at_k"]["5"], cases["metrics"]["minimum_recall_at_5"])
-        self.assertTrue(all(case["hit_at_1"] for case in report["cases"]))
+        self.assertTrue(all(case["hit_at_1"] for case in report["cases"] if not case["expected_empty"]))
+        self.assertTrue(all(not case["ranked_ids"] for case in report["cases"] if case["expected_empty"]))
 
     def test_evaluation_fixture_declares_its_limited_judgment_scope(self):
         cases = json.loads((ROOT / "eval" / "retrieval_cases.json").read_text(encoding="utf-8"))
-        self.assertEqual(cases["judgment_scope"], "internal_entry_metadata")
-        self.assertIn("不是外部行业金标准", cases["description"])
+        self.assertEqual(cases["judgment_scope"], "internal_entry_metadata_and_synthetic_negative_controls")
+        self.assertIn("非独立专家标注", cases["description"])
 
 
 if __name__ == "__main__":

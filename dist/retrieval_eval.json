@@ -1,16 +1,31 @@
 {
-  "evaluation_version": "1.0.0",
+  "evaluation_version": "2.0.0",
   "index_schema_version": "3.4.0",
-  "judgment_scope": "internal_entry_metadata",
+  "judgment_scope": "internal_entry_metadata_and_synthetic_negative_controls",
+  "annotation_policy": {
+    "expert_independent_annotation": false,
+    "user_behavior_data": false,
+    "new_case_count": 46,
+    "new_case_origins": [
+      "entry_name_ja",
+      "entry_alias_0",
+      "synthetic_negative"
+    ],
+    "limitations": [
+      "精确日文名称和词条别名较多，可能高估真实口语查询表现。",
+      "相关词条 ID 由当前项目自身的 Frontmatter 映射，仍需服装/设计专业人员独立判断。",
+      "负向查询是合成控制项，不代表真实用户的误检分布。"
+    ]
+  },
   "metrics": {
-    "case_count": 19,
-    "positive_case_count": 18,
-    "negative_case_count": 1,
+    "case_count": 65,
+    "positive_case_count": 61,
+    "negative_case_count": 4,
     "top1_accuracy": 1.0,
     "mrr_at_10": 1.0,
     "recall_at_k": {
-      "1": 0.927778,
-      "3": 0.977778,
+      "1": 0.978689,
+      "3": 0.993443,
       "5": 1.0,
       "10": 1.0
     },
@@ -21,6 +36,64 @@
       "10": 1.0
     },
     "negative_no_hit_accuracy": 1.0
+  },
+  "slice_metrics": {
+    "ja_canonical_title": {
+      "case_count": 22,
+      "positive_case_count": 22,
+      "negative_case_count": 0,
+      "top1_accuracy": 1.0,
+      "mrr_at_10": 1.0,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "negative_no_hit_accuracy": 0.0
+    },
+    "legacy_baseline": {
+      "case_count": 19,
+      "positive_case_count": 18,
+      "negative_case_count": 1,
+      "top1_accuracy": 1.0,
+      "mrr_at_10": 1.0,
+      "recall_at_k": {
+        "1": 0.927778,
+        "3": 0.977778,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "negative_no_hit_accuracy": 1.0
+    },
+    "negative_unknown": {
+      "case_count": 3,
+      "positive_case_count": 0,
+      "negative_case_count": 3,
+      "top1_accuracy": null,
+      "mrr_at_10": null,
+      "recall_at_k": {
+        "1": null,
+        "3": null,
+        "5": null,
+        "10": null
+      },
+      "negative_no_hit_accuracy": 1.0
+    },
+    "zh_entry_alias": {
+      "case_count": 21,
+      "positive_case_count": 21,
+      "negative_case_count": 0,
+      "top1_accuracy": 1.0,
+      "mrr_at_10": 1.0,
+      "recall_at_k": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "negative_no_hit_accuracy": 0.0
+    }
   },
   "cases": [
     {
@@ -39,7 +112,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R02",
@@ -62,7 +139,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R03",
@@ -80,7 +161,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R04",
@@ -94,7 +179,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R05",
@@ -108,7 +197,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R06",
@@ -123,7 +216,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R07",
@@ -137,7 +234,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R08",
@@ -153,7 +254,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R09",
@@ -170,7 +275,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R10",
@@ -188,7 +297,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "en",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R11",
@@ -211,7 +324,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R12",
@@ -226,7 +343,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R13",
@@ -240,7 +361,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R14",
@@ -254,7 +379,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "en",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R15",
@@ -276,7 +405,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R16",
@@ -290,7 +423,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "en",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R17",
@@ -304,7 +441,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "en",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R18",
@@ -318,7 +459,11 @@
       ],
       "first_relevant_rank": 1,
       "reciprocal_rank": 1.0,
-      "hit_at_1": true
+      "hit_at_1": true,
+      "slice": "legacy_baseline",
+      "query_language": "en",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
     },
     {
       "case_id": "R19",
@@ -328,12 +473,876 @@
       "ranked_ids": [],
       "first_relevant_rank": null,
       "reciprocal_rank": 0.0,
-      "hit_at_1": true
+      "hit_at_1": false,
+      "slice": "legacy_baseline",
+      "query_language": "zh",
+      "query_type": "legacy_regression",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-ANI-01",
+      "query": "バニーガール",
+      "relevant_ids": [
+        "ANI-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "ANI-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-ANI-02",
+      "query": "逆バニー",
+      "relevant_ids": [
+        "ANI-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "ANI-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-ANI-03",
+      "query": "牛柄ビキニ",
+      "relevant_ids": [
+        "ANI-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "ANI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-UNI-01",
+      "query": "フレンチメイド",
+      "relevant_ids": [
+        "UNI-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-UNI-02",
+      "query": "裸エプロン",
+      "relevant_ids": [
+        "UNI-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-UNI-03",
+      "query": "ナース服",
+      "relevant_ids": [
+        "UNI-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-UNI-04",
+      "query": "シスター / 修道女",
+      "relevant_ids": [
+        "UNI-04"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-UNI-05",
+      "query": "オフィスレディ",
+      "relevant_ids": [
+        "UNI-05"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-05"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-UNI-06",
+      "query": "チャイナドレス",
+      "relevant_ids": [
+        "UNI-06"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-06"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-SWM-01",
+      "query": "マイクロビキニ",
+      "relevant_ids": [
+        "SWM-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-SWM-02",
+      "query": "スリングショット水着",
+      "relevant_ids": [
+        "SWM-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-SWM-03",
+      "query": "Oリングビキニ",
+      "relevant_ids": [
+        "SWM-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-03",
+        "BND-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-SWM-04",
+      "query": "前ファスナー競泳水着",
+      "relevant_ids": [
+        "SWM-04"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-04",
+        "BND-02",
+        "FAN-02",
+        "UNI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-LIN-01",
+      "query": "ベビードール",
+      "relevant_ids": [
+        "LIN-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-LIN-02",
+      "query": "コルセット & ガーターベルト",
+      "relevant_ids": [
+        "LIN-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-02",
+        "LIN-01",
+        "UNI-01",
+        "UNI-03",
+        "UNI-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-LIN-03",
+      "query": "ボディストッキング",
+      "relevant_ids": [
+        "LIN-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-FAN-01",
+      "query": "サキュバス衣装",
+      "relevant_ids": [
+        "FAN-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "FAN-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-FAN-02",
+      "query": "プラグスーツ / ボディスーツ",
+      "relevant_ids": [
+        "FAN-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "FAN-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-BND-01",
+      "query": "ボディハーネス",
+      "relevant_ids": [
+        "BND-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "BND-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-BND-02",
+      "query": "ラテックススーツ",
+      "relevant_ids": [
+        "BND-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "BND-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-TRD-01",
+      "query": "童貞を殺すセーター",
+      "relevant_ids": [
+        "TRD-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "TRD-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-JA-TRD-02",
+      "query": "穴あきタートルネック",
+      "relevant_ids": [
+        "TRD-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "TRD-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "ja_canonical_title",
+      "query_language": "ja",
+      "query_type": "canonical_title",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-ANI-02",
+      "query": "反转兔女郎",
+      "relevant_ids": [
+        "ANI-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "ANI-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-ANI-03",
+      "query": "乳牛纹泳装",
+      "relevant_ids": [
+        "ANI-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "ANI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-UNI-01",
+      "query": "短裙女仆",
+      "relevant_ids": [
+        "UNI-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-UNI-02",
+      "query": "仅围裙",
+      "relevant_ids": [
+        "UNI-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-02",
+        "UNI-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-UNI-03",
+      "query": "修身护士装",
+      "relevant_ids": [
+        "UNI-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-UNI-04",
+      "query": "高开叉修女",
+      "relevant_ids": [
+        "UNI-04"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-04",
+        "ANI-01",
+        "ANI-02",
+        "ANI-03",
+        "FAN-01",
+        "SWM-01",
+        "SWM-02",
+        "SWM-03",
+        "SWM-04",
+        "UNI-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-UNI-05",
+      "query": "紧身套裙",
+      "relevant_ids": [
+        "UNI-05"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-05"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-UNI-06",
+      "query": "中华风",
+      "relevant_ids": [
+        "UNI-06"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "UNI-06"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-SWM-01",
+      "query": "极小比基尼",
+      "relevant_ids": [
+        "SWM-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-01",
+        "ANI-03",
+        "SWM-03",
+        "SWM-02",
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-SWM-02",
+      "query": "V字泳衣",
+      "relevant_ids": [
+        "SWM-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-SWM-03",
+      "query": "圆环泳装",
+      "relevant_ids": [
+        "SWM-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-SWM-04",
+      "query": "拉链竞泳",
+      "relevant_ids": [
+        "SWM-04"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-LIN-01",
+      "query": "蕾丝睡裙",
+      "relevant_ids": [
+        "LIN-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-01",
+        "LIN-02",
+        "LIN-03",
+        "UNI-01",
+        "UNI-02",
+        "UNI-04",
+        "UNI-06"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-LIN-02",
+      "query": "紧身胸衣套装",
+      "relevant_ids": [
+        "LIN-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-LIN-03",
+      "query": "全身网袜",
+      "relevant_ids": [
+        "LIN-03"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "LIN-03"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-FAN-01",
+      "query": "恶魔装",
+      "relevant_ids": [
+        "FAN-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "FAN-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-FAN-02",
+      "query": "驾驶服",
+      "relevant_ids": [
+        "FAN-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "FAN-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-BND-01",
+      "query": "皮带束缚",
+      "relevant_ids": [
+        "BND-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "BND-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-BND-02",
+      "query": "胶衣",
+      "relevant_ids": [
+        "BND-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "BND-02"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-TRD-01",
+      "query": "露背高领毛衣",
+      "relevant_ids": [
+        "TRD-01"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "TRD-01",
+        "LIN-01",
+        "TRD-02",
+        "UNI-02",
+        "UNI-06",
+        "ANI-01",
+        "ANI-02",
+        "LIN-02",
+        "SWM-02",
+        "SWM-04"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-ZH-TRD-02",
+      "query": "开胸毛衣",
+      "relevant_ids": [
+        "TRD-02"
+      ],
+      "expected_empty": false,
+      "ranked_ids": [
+        "TRD-02",
+        "FAN-01",
+        "LIN-03",
+        "UNI-01",
+        "UNI-04",
+        "UNI-06",
+        "TRD-01"
+      ],
+      "first_relevant_rank": 1,
+      "reciprocal_rank": 1.0,
+      "hit_at_1": true,
+      "slice": "zh_entry_alias",
+      "query_language": "zh",
+      "query_type": "governed_or_entry_alias",
+      "annotation_status": "provisional_internal_metadata"
+    },
+    {
+      "case_id": "P6-NEG-01",
+      "query": "不存在的星际云纹袖套",
+      "relevant_ids": [],
+      "expected_empty": true,
+      "ranked_ids": [],
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "hit_at_1": false,
+      "slice": "negative_unknown",
+      "query_language": "zh",
+      "query_type": "negative_control",
+      "annotation_status": "synthetic_control_not_user_data"
+    },
+    {
+      "case_id": "P6-NEG-02",
+      "query": "不存在的磁悬浮鱼鳞披风",
+      "relevant_ids": [],
+      "expected_empty": true,
+      "ranked_ids": [],
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "hit_at_1": false,
+      "slice": "negative_unknown",
+      "query_language": "zh",
+      "query_type": "negative_control",
+      "annotation_status": "synthetic_control_not_user_data"
+    },
+    {
+      "case_id": "P6-NEG-03",
+      "query": "不存在的月面陶瓷羽织",
+      "relevant_ids": [],
+      "expected_empty": true,
+      "ranked_ids": [],
+      "first_relevant_rank": null,
+      "reciprocal_rank": 0.0,
+      "hit_at_1": false,
+      "slice": "negative_unknown",
+      "query_language": "zh",
+      "query_type": "negative_control",
+      "annotation_status": "synthetic_control_not_user_data"
     }
   ],
   "limitations": [
-    "这是基于当前 22 条词目的小规模内部回归集，不是外部行业金标准。",
-    "相关性标签由现有条目元数据整理，仍需设计/服装专业人员独立复核。",
-    "此评测衡量确定性检索；尚未评估任何真实向量模型或线上用户行为。"
+    "这是基于当前 22 条词目元数据与合成负向控制构建的内部回归集，不是外部行业金标准。",
+    "日文标题与中文别名案例并非独立专家标注，可能高估精确术语检索表现。",
+    "此评测衡量确定性检索；尚未评估任何真实向量模型或线上用户行为。",
+    "正式发布前仍需要多名服装/设计专业人员对查询意图与相关词条进行盲标。"
   ]
 }

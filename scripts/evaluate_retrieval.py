@@ -33,6 +33,7 @@ def evaluate(payload: dict[str, Any], cases_doc: dict[str, Any], limit: int = 10
     negative_correct = 0
     recall_totals = {k: 0.0 for k in (1, 3, 5, 10)}
     success_totals = {k: 0.0 for k in (1, 3, 5, 10)}
+    slice_rows: dict[str, list[dict[str, Any]]] = {}
 
     for index, case in enumerate(cases, start=1):
         case_id = str(case.get("case_id", f"case-{index}"))
@@ -60,7 +61,7 @@ def evaluate(payload: dict[str, Any], cases_doc: dict[str, Any], limit: int = 10
             negative_correct += int(not ranked_ids)
             first_rank = None
             reciprocal_rank = 0.0
-            hit_at_1 = not ranked_ids
+            hit_at_1 = False
         else:
             positive_case_count += 1
             first_rank = next((rank for rank, value in enumerate(ranked_ids, start=1) if value in relevant), None)
@@ -72,7 +73,7 @@ def evaluate(payload: dict[str, Any], cases_doc: dict[str, Any], limit: int = 10
                 found = set(ranked_ids[:k]) & relevant
                 recall_totals[k] += len(found) / len(relevant)
                 success_totals[k] += int(bool(found))
-        rows.append({
+        row = {
             "case_id": case_id,
             "query": query,
             "relevant_ids": sorted(relevant),
@@ -81,10 +82,46 @@ def evaluate(payload: dict[str, Any], cases_doc: dict[str, Any], limit: int = 10
             "first_relevant_rank": first_rank,
             "reciprocal_rank": round(reciprocal_rank, 6),
             "hit_at_1": bool(hit_at_1),
-        })
+            "slice": str(case.get("slice", "unspecified")),
+            "query_language": str(case.get("query_language", "unspecified")),
+            "query_type": str(case.get("query_type", "unspecified")),
+            "annotation_status": str(case.get("annotation_status", "unspecified")),
+        }
+        rows.append(row)
+        slice_rows.setdefault(row["slice"], []).append(row)
 
     count = len(cases)
     denominator = max(1, positive_case_count)
+
+    def summarize_rows(group: list[dict[str, Any]]) -> dict[str, Any]:
+        positives = [item for item in group if not item["expected_empty"]]
+        negatives = [item for item in group if item["expected_empty"]]
+        pden = max(1, len(positives))
+        top1 = (sum(bool(item["hit_at_1"]) for item in positives) / pden) if positives else None
+        mrr = (sum(float(item["reciprocal_rank"]) for item in positives) / pden) if positives else None
+        recall = {}
+        for k in (1, 3, 5, 10):
+            if not positives:
+                recall[str(k)] = None
+                continue
+            total = 0.0
+            for item in positives:
+                relevant_ids = set(item["relevant_ids"])
+                found = set(item["ranked_ids"][:k]) & relevant_ids
+                total += len(found) / max(1, len(relevant_ids))
+            recall[str(k)] = round(total / pden, 6)
+        negative_accuracy = sum(not item["ranked_ids"] for item in negatives) / max(1, len(negatives))
+        return {
+            "case_count": len(group),
+            "positive_case_count": len(positives),
+            "negative_case_count": len(negatives),
+            "top1_accuracy": round(top1, 6) if top1 is not None else None,
+            "mrr_at_10": round(mrr, 6) if mrr is not None else None,
+            "recall_at_k": recall,
+            "negative_no_hit_accuracy": round(negative_accuracy, 6),
+        }
+
+    slice_metrics = {name: summarize_rows(group) for name, group in sorted(slice_rows.items())}
     metrics = {
         "case_count": count,
         "positive_case_count": positive_case_count,
@@ -99,12 +136,15 @@ def evaluate(payload: dict[str, Any], cases_doc: dict[str, Any], limit: int = 10
         "evaluation_version": cases_doc.get("version", "unknown"),
         "index_schema_version": payload.get("schema_version"),
         "judgment_scope": cases_doc.get("judgment_scope", "unspecified"),
+        "annotation_policy": cases_doc.get("annotation_policy", {}),
         "metrics": metrics,
+        "slice_metrics": slice_metrics,
         "cases": rows,
         "limitations": [
-            "这是基于当前 22 条词目的小规模内部回归集，不是外部行业金标准。",
-            "相关性标签由现有条目元数据整理，仍需设计/服装专业人员独立复核。",
+            "这是基于当前 22 条词目元数据与合成负向控制构建的内部回归集，不是外部行业金标准。",
+            "日文标题与中文别名案例并非独立专家标注，可能高估精确术语检索表现。",
             "此评测衡量确定性检索；尚未评估任何真实向量模型或线上用户行为。",
+            "正式发布前仍需要多名服装/设计专业人员对查询意图与相关词条进行盲标。",
         ],
     }
 
@@ -130,6 +170,10 @@ def main() -> int:
     thresholds = load_json(args.cases).get("metrics", {})
     actual = report["metrics"]
     failures = []
+    if actual["positive_case_count"] < int(thresholds.get("minimum_positive_cases", 0)):
+        failures.append("positive_case_count")
+    if actual["negative_case_count"] < int(thresholds.get("minimum_negative_cases", 0)):
+        failures.append("negative_case_count")
     if actual["mrr_at_10"] < float(thresholds.get("minimum_mrr_at_10", 0)):
         failures.append("mrr_at_10")
     if actual["recall_at_k"].get("5", 0) < float(thresholds.get("minimum_recall_at_5", 0)):

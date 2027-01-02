@@ -1,0 +1,2199 @@
+{
+  "queue_version": "1.0.0",
+  "total_entries": 22,
+  "images_available": 3,
+  "images_missing": 19,
+  "coverage_percent": 13.6,
+  "policy": "仅统计真实存在且由词条引用的文件；任务项、提示词、预览和占位图不计为完成。",
+  "tasks": [
+    {
+      "task_id": "IMG-ANI-02",
+      "entry_id": "ANI-02",
+      "names": {
+        "zh": "逆兔女郎",
+        "ja": "逆バニー",
+        "en": "Reverse Bunny Suit"
+      },
+      "category": "ANI",
+      "source_entry": "data/01-animal/ANI-02-reverse-bunny.md",
+      "expected_image_path": "../images/01-animal/ANI-02.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "对经典兔女郎“遮挡区域”做拓扑反转，保留全部标志性符号配饰，以极简遮挡制造强烈的视觉反差。",
+        "garment_forms": [
+          "form.bodysuit"
+        ],
+        "style_themes": [
+          "theme.bunny_girl"
+        ],
+        "wearing_contexts": [
+          "context.performance_costume",
+          "context.cosplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.strapless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.strapless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.strapless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.fishnet"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.bunny_ears"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.bowtie"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.wrist_cuffs"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.fishnets"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "- **保留符号（识别锚点）**：兔耳发箍、立领领结、纽扣假袖口、圆球兔尾、网袜/过膝袜。 - **反转区域**：传统紧身抹胸连体衣覆盖躯干；逆兔女郎将躯干改为不透明贴身内层与装饰细带，关键部位由不透明几何贴片与内层服装完整覆盖。",
+        "visual_notes": "- **材质对比**：光面漆皮配饰/高跟鞋的**硬边高光** 与 皮肤的**柔和次表面阴影**形成强烈对比。 - **符号密度**：虽然躯干布料极少，但颈部（领结）、腕部（袖口）、腿部（网袜）的装饰密度反而更高，视觉重心会自然被引导至面部与躯干中轴线。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-UNI-02",
+      "entry_id": "UNI-02",
+      "names": {
+        "zh": "裸体围裙",
+        "ja": "裸エプロン",
+        "en": "Naked Apron"
+      },
+      "category": "UNI",
+      "source_entry": "data/02-uniform/UNI-02-naked-apron.md",
+      "expected_image_path": "../images/02-uniform/UNI-02.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "仅穿戴单层围裙而无内搭，依靠侧面与背面的系带结构营造留白张力。",
+        "garment_forms": [
+          "form.apron"
+        ],
+        "style_themes": [
+          "theme.domestic_apron"
+        ],
+        "wearing_contexts": [
+          "context.domestic_roleplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "颈后与腰后蝴蝶结系带是唯一支撑点，侧面大面积敞开。",
+        "visual_notes": "45° 侧视图与背面系带视角表现力最强，布料随站姿自然垂坠遮挡。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-UNI-03",
+      "entry_id": "UNI-03",
+      "names": {
+        "zh": "情趣护士服",
+        "ja": "ナース服",
+        "en": "Nurse Uniform"
+      },
+      "category": "UNI",
+      "source_entry": "data/02-uniform/UNI-03-nurse-uniform.md",
+      "expected_image_path": "../images/02-uniform/UNI-03.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "贴身前拉链或前排扣短裙，强调洁净职业符号与局部拉开时的反差。",
+        "garment_forms": [
+          "form.dress"
+        ],
+        "style_themes": [
+          "theme.medical_uniform"
+        ],
+        "wearing_contexts": [
+          "context.occupational_roleplay",
+          "context.cosplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.garter"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thighhighs"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.unzipped"
+          }
+        ],
+        "anatomy_notes": "护士帽十字徽章、收腰修身裙身、白丝吊带袜构成标准三件套。",
+        "visual_notes": "纯白面料上柔和灰蓝阴影是塑形关键，前拉链开口形成纵向视觉引导。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-UNI-04",
+      "entry_id": "UNI-04",
+      "names": {
+        "zh": "魔改修女服",
+        "ja": "シスター / 修道女",
+        "en": "Altered Nun Habit"
+      },
+      "category": "UNI",
+      "source_entry": "data/02-uniform/UNI-04-nun-outfit.md",
+      "expected_image_path": "../images/02-uniform/UNI-04.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "保留头纱与十字架等庄重宗教元素，通过胸口镂空与高开叉长袍制造禁欲反差。",
+        "garment_forms": [
+          "form.robe"
+        ],
+        "style_themes": [
+          "theme.religious_iconography"
+        ],
+        "wearing_contexts": [
+          "context.roleplay",
+          "context.cosplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.choker"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.garter"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.pantyhose"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "黑白头纱（Veil）、领部白围领与胸前金属十字吊坠是不可缺失的识别锚点。",
+        "visual_notes": "大面积沉重黑色与局部高亮度肌肤、金色金属配饰形成强烈明暗对比。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-UNI-05",
+      "entry_id": "UNI-05",
+      "names": {
+        "zh": "OL 秘书职业装",
+        "ja": "オフィスレディ",
+        "en": "Office Lady"
+      },
+      "category": "UNI",
+      "source_entry": "data/02-uniform/UNI-05-office-lady.md",
+      "expected_image_path": "../images/02-uniform/UNI-05.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "极度克制的日常职场装束，核心张力来自贴身剪裁、微透面料与着装凌乱状态。",
+        "garment_forms": [
+          "form.blouse_skirt_set"
+        ],
+        "style_themes": [
+          "theme.office_wear"
+        ],
+        "wearing_contexts": [
+          "context.office_fashion",
+          "context.roleplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.pantyhose"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.pantyhose"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.disheveled"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.torn"
+          }
+        ],
+        "anatomy_notes": "修身白衬衫、高腰包臀窄裙（Pencil Skirt）与连裤黑丝。",
+        "visual_notes": "裙摆与衬衫纽扣处的张力褶皱、黑丝边缘高光渐变是核心质感表达。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-UNI-06",
+      "entry_id": "UNI-06",
+      "names": {
+        "zh": "高开叉旗袍",
+        "ja": "チャイナドレス",
+        "en": "China Dress / Qipao"
+      },
+      "category": "UNI",
+      "source_entry": "data/02-uniform/UNI-06-china-dress.md",
+      "expected_image_path": "../images/02-uniform/UNI-06.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "立领盘扣与及腰高开叉构成的修身长裙，常见水滴镂空或漆皮化变体。",
+        "garment_forms": [
+          "form.qipao"
+        ],
+        "style_themes": [
+          "theme.east_asian_traditional"
+        ],
+        "wearing_contexts": [
+          "context.formal_fashion",
+          "context.cosplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thighhighs"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.opera_gloves"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "立领斜襟盘扣固定上半身，两侧开叉高度直接决定腿部曲线暴露比例。",
+        "visual_notes": "丝绸缎面提花纹样随胸腰曲面自然流动，高开叉摆片动态极富韵律。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-SWM-01",
+      "entry_id": "SWM-01",
+      "names": {
+        "zh": "微型比基尼",
+        "ja": "マイクロビキニ",
+        "en": "Micro Bikini"
+      },
+      "category": "SWM",
+      "source_entry": "data/03-swimwear/SWM-01-micro-bikini.md",
+      "expected_image_path": "../images/03-swimwear/SWM-01.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "上下布料面积压缩至极限的系带比基尼，强调纤细绑定感与大面积肤色留白。",
+        "garment_forms": [
+          "form.bikini"
+        ],
+        "style_themes": [
+          "theme.minimalist_swimwear"
+        ],
+        "wearing_contexts": [
+          "context.swimwear"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.wet"
+          }
+        ],
+        "anatomy_notes": "极小三角布片配合细绳颈带、背带与胯侧系结。",
+        "visual_notes": "细绳对皮肤的轻微压痕与湿水后的局部半透是常见表现手法。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-SWM-02",
+      "entry_id": "SWM-02",
+      "names": {
+        "zh": "弹弓泳装（V字泳装）",
+        "ja": "スリングショット水着",
+        "en": "Slingshot Swimsuit"
+      },
+      "category": "SWM",
+      "source_entry": "data/03-swimwear/SWM-02-slingshot-swimsuit.md",
+      "expected_image_path": "../images/03-swimwear/SWM-02.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "仅由两条自裆部向上经胸前绕肩的 V 字窄布带组成，无横向围带结构。",
+        "garment_forms": [
+          "form.one_piece_swimsuit"
+        ],
+        "style_themes": [
+          "theme.minimalist_swimwear"
+        ],
+        "wearing_contexts": [
+          "context.swimwear"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.wet"
+          }
+        ],
+        "anatomy_notes": "弹性布带依靠纵向拉伸张力贴合躯干，两侧完全无遮挡。",
+        "visual_notes": "极强的几何对称性与拉伸感，能最大化突出躯干纵向比例。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-SWM-03",
+      "entry_id": "SWM-03",
+      "names": {
+        "zh": "O环金属比基尼",
+        "ja": "Oリングビキニ",
+        "en": "O-Ring Bikini"
+      },
+      "category": "SWM",
+      "source_entry": "data/03-swimwear/SWM-03-o-ring-bikini.md",
+      "expected_image_path": "../images/03-swimwear/SWM-03.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "胸前与胯侧采用金属圆环衔接布料，兼具泳装清爽感与轻微束缚感。",
+        "garment_forms": [
+          "form.bikini"
+        ],
+        "style_themes": [
+          "theme.hardware_accent"
+        ],
+        "wearing_contexts": [
+          "context.swimwear"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.o_ring"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.o_ring"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "connection",
+            "tag_id": "connection.o_ring"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.leather"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.choker"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "金属圆环作为受力节点，连接多条呈放射状分散的窄布片。",
+        "visual_notes": "布料在圆环边缘形成集中放射褶皱，冷硬金属高光与温软肌肤对比鲜明。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-SWM-04",
+      "entry_id": "SWM-04",
+      "names": {
+        "zh": "前拉链高开叉泳装",
+        "ja": "前ファスナー競泳水着",
+        "en": "Front-Zip Competition Swimsuit"
+      },
+      "category": "SWM",
+      "source_entry": "data/03-swimwear/SWM-04-front-zip-swimsuit.md",
+      "expected_image_path": "../images/03-swimwear/SWM-04.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "高光泽紧身弹性竞泳面料叠加前中拉链，兼顾专业感与“渐进式开口”张力。",
+        "garment_forms": [
+          "form.one_piece_swimsuit"
+        ],
+        "style_themes": [
+          "theme.sport_technical"
+        ],
+        "wearing_contexts": [
+          "context.swimwear"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.unzipped"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.wet"
+          }
+        ],
+        "anatomy_notes": "宽肩带、高开叉腿口与沿胸骨延伸的拉链头构成核心视觉。",
+        "visual_notes": "强弹性面料呈现湿润镜面高光，拉链微拉处布料向两侧自然翻折张开。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-LIN-01",
+      "entry_id": "LIN-01",
+      "names": {
+        "zh": "娃娃装透视睡裙",
+        "ja": "ベビードール",
+        "en": "Babydoll Lingerie"
+      },
+      "category": "LIN",
+      "source_entry": "data/04-lingerie/LIN-01-babydoll.md",
+      "expected_image_path": "../images/04-lingerie/LIN-01.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "胸下高腰收褶、下摆蓬松透明的吊带短睡裙，兼具柔和氛围与若隐若现的透视感。",
+        "garment_forms": [
+          "form.sleep_dress"
+        ],
+        "style_themes": [
+          "theme.lingerie"
+        ],
+        "wearing_contexts": [
+          "context.sleepwear",
+          "context.lingerie"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.garter"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "蕾丝杯面承托上部，下接半透明雪纺或网纱短摆。",
+        "visual_notes": "薄纱褶皱重叠处透明度下降形成深色层次，单层处透出肤色轮廓。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-LIN-02",
+      "entry_id": "LIN-02",
+      "names": {
+        "zh": "鱼骨束腰吊袜套装",
+        "ja": "コルセット & ガーターベルト",
+        "en": "Corset & Garter Set"
+      },
+      "category": "LIN",
+      "source_entry": "data/04-lingerie/LIN-02-corset-garter.md",
+      "expected_image_path": "../images/04-lingerie/LIN-02.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "带纵向鱼骨支撑与背部交叉绑带的紧身胸衣，配合吊袜带与长筒袜强化古典仪式感。",
+        "garment_forms": [
+          "form.corset",
+          "form.garter_set"
+        ],
+        "style_themes": [
+          "theme.lingerie",
+          "theme.corset"
+        ],
+        "wearing_contexts": [
+          "context.lingerie"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.strapless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.strapless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.strapless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.strapless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.satin"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.leather"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.garter"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thighhighs"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.choker"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "纵向骨线收束腰围并托高胸型；下摆垂出 4~6 根吊袜扣带连接袜口。",
+        "visual_notes": "袜口与扣夹处的大腿微凹勒肉感，是同人作画中最经典的细节表现点。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-LIN-03",
+      "entry_id": "LIN-03",
+      "names": {
+        "zh": "连体网衣/全包丝袜衣",
+        "ja": "ボディストッキング",
+        "en": "Bodystocking"
+      },
+      "category": "LIN",
+      "source_entry": "data/04-lingerie/LIN-03-bodystocking.md",
+      "expected_image_path": "../images/04-lingerie/LIN-03.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "从颈肩延伸至足尖的一体式镂空网格/薄纱衣，兼具包裹感与大面积透肉视觉。",
+        "garment_forms": [
+          "form.bodystocking"
+        ],
+        "style_themes": [
+          "theme.lingerie",
+          "theme.fishnet"
+        ],
+        "wearing_contexts": [
+          "context.lingerie"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.crotchless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.crotchless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.fishnet"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.crotchless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.crotchless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.fishnet"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.sheer"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.lace"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.torn"
+          }
+        ],
+        "anatomy_notes": "无独立接缝，常在胸前或裆部预留几何开口。",
+        "visual_notes": "网格纹理跟随全身三维起伏自然缩放，能够极强地勾勒身体等高线。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-FAN-01",
+      "entry_id": "FAN-01",
+      "names": {
+        "zh": "经典魅魔装",
+        "ja": "サキュバス衣装",
+        "en": "Succubus Outfit"
+      },
+      "category": "FAN",
+      "source_entry": "data/05-fantasy/FAN-01-succubus-outfit.md",
+      "expected_image_path": "../images/05-fantasy/FAN-01.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "恶魔角、蝠翼、心形尾搭配漆皮/乳胶紧身衣与长靴，幻想系成人同人的绝对主流。",
+        "garment_forms": [
+          "form.bodysuit"
+        ],
+        "style_themes": [
+          "theme.fantasy_demon"
+        ],
+        "wearing_contexts": [
+          "context.cosplay",
+          "context.roleplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.strapless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.strapless"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.highleg"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.strapless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.highleg"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.strapless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.leather"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.choker"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.opera_gloves"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thigh_boots"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "蝙蝠翼形抹胸边缘、收腰皮质胸衣与过膝尖跟长靴形成凌厉轮廓。",
+        "visual_notes": "大面积高反光黑紫材质配鲜红/粉紫边缘反光，轻松营造迷幻夜景氛围。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-FAN-02",
+      "entry_id": "FAN-02",
+      "names": {
+        "zh": "科幻紧身战斗服",
+        "ja": "プラグスーツ / ボディスーツ",
+        "en": "Sci-Fi Plugsuit / Catsuit"
+      },
+      "category": "FAN",
+      "source_entry": "data/05-fantasy/FAN-02-plugsuit.md",
+      "expected_image_path": "../images/05-fantasy/FAN-02.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "全包裹零冗余紧身衣，虽露出度低，却通过分区线条与极致光泽强化人体曲线。",
+        "garment_forms": [
+          "form.catsuit"
+        ],
+        "style_themes": [
+          "theme.science_fiction"
+        ],
+        "wearing_contexts": [
+          "context.cosplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thigh_boots"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thigh_boots"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.unzipped"
+          }
+        ],
+        "anatomy_notes": "肩部装甲饰件、流线型拼色分割与脊椎/前胸拉链结构。",
+        "visual_notes": "全包材质的镜面高光条带沿着肌肉走向自然延伸，雕塑感极强。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-BND-01",
+      "entry_id": "BND-01",
+      "names": {
+        "zh": "皮革绑带拘束具",
+        "ja": "ボディハーネス",
+        "en": "Body Harness"
+      },
+      "category": "BND",
+      "source_entry": "data/06-bondage/BND-01-body-harness.md",
+      "expected_image_path": "../images/06-bondage/BND-01.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "由纵横交错的窄皮革带与金属环扣构成的几何框架，可外搭于衬衫/内衣或直接穿戴。",
+        "garment_forms": [
+          "form.harness"
+        ],
+        "style_themes": [
+          "theme.bondage"
+        ],
+        "wearing_contexts": [
+          "context.fetishwear"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.o_ring"
+          },
+          {
+            "dimension": "connection",
+            "tag_id": "connection.o_ring"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.leather"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.harness"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.o_ring"
+          },
+          {
+            "dimension": "connection",
+            "tag_id": "connection.o_ring"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.leather"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.pvc"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.harness"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.choker"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thigh_boots"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "胸围横带、肩部斜带、腰胯环带通过金属 O 环/日字扣联动。",
+        "visual_notes": "硬质黑带切割柔和曲线，同时带出清晰的勒压凹凸与五金星点反光。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-BND-02",
+      "entry_id": "BND-02",
+      "names": {
+        "zh": "全包乳胶衣",
+        "ja": "ラテックススーツ",
+        "en": "Latex Catsuit"
+      },
+      "category": "BND",
+      "source_entry": "data/06-bondage/BND-02-latex-catsuit.md",
+      "expected_image_path": "../images/06-bondage/BND-02.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "以镜面级高反光与极度贴合为特征的乳胶连体衣，核心美学聚焦于光影与材质包裹。",
+        "garment_forms": [
+          "form.catsuit"
+        ],
+        "style_themes": [
+          "theme.latex"
+        ],
+        "wearing_contexts": [
+          "context.fetishwear",
+          "context.cosplay"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.crotchless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.crotchless"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.front_zip"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.crotchless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.crotchless"
+          },
+          {
+            "dimension": "closure",
+            "tag_id": "closure.front_zip"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.latex"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.opera_gloves"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thigh_boots"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.unzipped"
+          }
+        ],
+        "anatomy_notes": "一体剪裁几乎无褶皱，仅在关节弯曲处出现锐利紧凑的短折痕。",
+        "visual_notes": "大面积连续强高光与纯黑暗部交替，几乎可用金属/玻璃的菲涅尔反射思路刻画。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-TRD-01",
+      "entry_id": "TRD-01",
+      "names": {
+        "zh": "童贞杀手毛衣",
+        "ja": "童貞を殺すセーター",
+        "en": "Virgin Killer Sweater"
+      },
+      "category": "TRD",
+      "source_entry": "data/07-trend/TRD-01-virgin-killer-sweater.md",
+      "expected_image_path": "../images/07-trend/TRD-01.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "无袖高领粗针织结构，正面保守温暖而背面与侧乳大面积暴露的经典网络流行款。",
+        "garment_forms": [
+          "form.sweater"
+        ],
+        "style_themes": [
+          "theme.viral_knitwear"
+        ],
+        "wearing_contexts": [
+          "context.casual_fashion",
+          "context.trend_fashion"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.backless"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.sideboob"
+          },
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.halterneck"
+          },
+          {
+            "dimension": "silhouette",
+            "tag_id": "sil.halterneck"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.backless"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.sideboob"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.ribbed_knit"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.thighhighs"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "高领仅连接前片长条织面，背部依靠腰臀以下环形罗纹固定。",
+        "visual_notes": "粗针织罗纹在胸部曲面被拉伸变宽，温暖毛茸质感与大面积裸露反差极强。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "task_id": "IMG-TRD-02",
+      "entry_id": "TRD-02",
+      "names": {
+        "zh": "胸前开洞高领毛衣",
+        "ja": "穴あきタートルネック",
+        "en": "Keyhole Turtleneck Sweater"
+      },
+      "category": "TRD",
+      "source_entry": "data/07-trend/TRD-02-keyhole-turtleneck.md",
+      "expected_image_path": "../images/07-trend/TRD-02.webp",
+      "asset_status": "missing_not_created",
+      "rights_status": "pending_source_and_license_review",
+      "visual_review_status": "not_started",
+      "brief": {
+        "summary": "常规日常高领紧身毛衣仅在胸前开出钥匙孔、水滴或心形镂空，集中强化聚拢视觉。",
+        "garment_forms": [
+          "form.sweater"
+        ],
+        "style_themes": [
+          "theme.viral_knitwear"
+        ],
+        "wearing_contexts": [
+          "context.casual_fashion",
+          "context.trend_fashion"
+        ],
+        "must_show_features": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.ribbed_knit"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.pantyhose"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "tag_inventory": [
+          {
+            "dimension": "legacy_cut",
+            "tag_id": "cut.keyhole"
+          },
+          {
+            "dimension": "opening",
+            "tag_id": "opening.keyhole"
+          },
+          {
+            "dimension": "material",
+            "tag_id": "mat.ribbed_knit"
+          },
+          {
+            "dimension": "accessory",
+            "tag_id": "acc.pantyhose"
+          },
+          {
+            "dimension": "state",
+            "tag_id": "st.intact"
+          }
+        ],
+        "anatomy_notes": "高领与长袖完整包裹手臂与脖颈，全衣唯一开口聚焦于胸中。",
+        "visual_notes": "纵向针织条纹围绕开口向两侧弧形绕开，强化立体膨出感。",
+        "instruction": "以明确成年角色、非露骨、时装目录式服装展示为默认；忠实呈现词条已有结构，不得凭空添加与标签矛盾的构造。",
+        "coverage_constraints": [
+          "关键身体部位保持不透明服装覆盖",
+          "不描绘裸体或露点",
+          "采用中性时装展示姿态，不采用露骨性行为或性挑逗动作"
+        ]
+      },
+      "acceptance_checks": [
+        "服装主轮廓清晰且与词条一致",
+        "3–5 个关键结构特征可被观察到",
+        "人体姿态、关节、手足与服装连接处结构可信",
+        "材质光影与标签相符，背景不干扰轮廓",
+        "无明显生成伪影、畸形、穿模或文字水印",
+        "已记录创作者/生成来源、日期、许可与衍生使用条件",
+        "人工视觉审核通过后才标记为 complete"
+      ],
+      "provenance": {
+        "creator_or_model": null,
+        "created_at": null,
+        "source_prompt_or_brief": null,
+        "license": null,
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    }
+  ]
+}

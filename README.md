@@ -7,9 +7,9 @@
 - 22 个服装词条，7 个兼容目录分类
 - 35 个旧版结构标签 + 10 个规范化结构标签 + 48 个三维分类值（服装形态 / 风格主题 / 使用语境）
 - Draft 2020-12 JSON Schema / 标签与三维分类注册表校验
-- P3/P4/P5 语义治理：93 个节点、41 条受治理显式别名、352 个规范化检索词项、12 组多义词项、16 条带来源账本的待审核关系边
+- P3–P6 语义治理：93 个节点、41 条受治理显式别名、352 个规范化检索词项、12 组多义词项、16 条待审核关系边；P6 建立 57 项证据审阅队列
 - 别名与关系图扩展的可解释检索（含组合筛选、可解释路径及可选向量适配协议；默认非向量）
-- 本地 Web 图鉴与 AI JSON 索引（schema_version 3.4.0）
+- 本地 Web 图鉴与 AI JSON 索引（schema_version 3.4.0）；P6 内部评测集 65 条案例，按语言与类型分层统计
 - WebP 服装参考图资产（持续补齐中）
 
 ## 快速开始
@@ -29,13 +29,15 @@ python3 scripts/build_index.py  # 内部会再次执行校验；失败时不会�
 python3 scripts/query_atlas.py "奶牛纹比基尼" --form form.bikini --theme theme.cow_print --context context.swimwear --mode AND
 python3 scripts/query_atlas.py --path-from "比基尼" --path-to "泳装" --max-depth 2
 python3 scripts/audit_semantics.py  # 多义别名、别名审校与关系来源状态审计
-python3 scripts/evaluate_retrieval.py --output dist/retrieval_eval.json  # 内部检索回归评测
+python3 scripts/evaluate_retrieval.py --output dist/retrieval_eval.json  # 65 条分层内部检索回归评测
+python3 scripts/build_evidence_review_queue.py  # 生成 41 别名 + 16 关系的人工审阅队列
+python3 scripts/build_asset_queue.py  # 生成 19 张缺失配图任务队列
 python3 scripts/audit_images.py
 python3 scripts/build_asset_manifest.py
 python3 -m unittest discover -s tests -v
 ```
 
-本地浏览器打开 `web/index.html` 即可查看图鉴。AI/RAG 工作流可读取 `dist/atlas_ai.json`；配图状态可读取 `dist/asset_manifest.json`。
+本地浏览器打开 `web/index.html` 即可查看图鉴。AI/RAG 工作流可读取 `dist/atlas_ai.json`；配图状态可读取 `dist/asset_manifest.json`；待审核知识项可读取 `dist/evidence_review_queue.json`；缺失配图任务可读取 `dist/asset_production_queue.json`。
 
 ## 项目文档
 
@@ -52,6 +54,11 @@ python3 -m unittest discover -s tests -v
 - `docs/P3_SEMANTIC_NETWORK.md`：P3 别名、生命周期、关系图与可解释检索契约
 - `docs/P4_RETRIEVAL.md`：组合筛选、最短关系路径、多义别名诊断与可插拔向量检索协议
 - `docs/P5_TRUST_AND_EVAL.md`：别名审校、关系来源账本、可信度门禁与检索评测
+- `docs/P6_EVIDENCE_AND_ASSETS.md`：P6 术语来源审阅、65 条分层评测和配图制作任务队列
+- `docs/P6_RELEASE_REPORT.md`：P6 发布验收与兼容性报告
+- `docs/P6_TERMINOLOGY_SOURCE_NOTES.md`：日文服装术语的候选来源与审阅限制
+- `research/terminology_sources.json`：结构化候选来源登记册
+- `research/terminology_candidate_assessments.json`：候选概念与待回答的审核问题
 
 ## 约束
 
